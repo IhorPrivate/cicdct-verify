@@ -1,0 +1,15 @@
+@use 'variables' as v;
+
+.model-badge {
+  display: inline-block;
+  padding: v.$space-xs v.$space-md;
+  font-size: v.$font-size-small;
+  font-weight: 600;
+  color: #ffffff;
+  background: v.$color-success;
+  border-radius: 999px;
+
+  &--unavailable {
+    background: v.$color-muted;
+  }
+}

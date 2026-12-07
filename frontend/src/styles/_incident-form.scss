@@ -1,0 +1,41 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+.incident-form {
+  @include m.card;
+  display: flex;
+  flex-direction: column;
+  gap: v.$space-sm;
+
+  &__heading {
+    margin: 0 0 v.$space-sm;
+    font-size: v.$font-size-h2;
+  }
+
+  &__label {
+    font-weight: 600;
+  }
+
+  &__input {
+    font: inherit;
+    color: v.$color-text;
+    padding: v.$space-sm v.$space-md;
+    border: 2px solid v.$color-border;
+    border-radius: v.$radius;
+    @include m.focus-ring;
+  }
+
+  &__textarea {
+    resize: vertical;
+  }
+
+  &__submit {
+    @include m.button(v.$color-primary, v.$color-primary-dark);
+    align-self: flex-start;
+    margin-top: v.$space-sm;
+
+    @include m.narrow {
+      align-self: stretch;
+    }
+  }
+}

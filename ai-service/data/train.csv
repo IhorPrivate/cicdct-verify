@@ -1,0 +1,151 @@
+category,text
+DEPLOYMENT,Kubernetes rollout is stuck, the new replica set cannot start since the readiness probe never passes.
+SECURITY,Okta logs show a new device enrolled for the CFO without any approval request.
+DATABASE,Replication lag on the orders replica has grown past ten minutes since the nightly batch started.
+STORAGE,File uploads fail with no space left on device even though the dashboard claims there is room.
+STORAGE,The shared drive for the design team is almost full and the capacity forecast shows two weeks left.
+DATABASE,MongoDB aggregation on the audit collection is using a collection scan and pegging CPU on the primary.
+DATABASE,Autovacuum is not keeping up and the bloated orders table is slowing every select noticeably.
+DEPLOYMENT,A wrong config file was pushed to production and the app started pointing at the staging backend.
+NETWORK,The load balancer marks half of the web nodes unhealthy although the nodes respond fine locally.
+DEPLOYMENT,Our staging environment runs a different version than production, so the release tests there proved nothing.
+NETWORK,Asymmetric routing after the new router went in means replies take a different path and get dropped.
+SECURITY,Ransomware note found on a file share, several workstations show encrypted documents with a strange extension.
+SECURITY,An employee reports a USB stick found in the parking lot was plugged into a company computer.
+DEPLOYMENT,Docker image build fails with a dependency resolution error since the base image tag changed.
+DATABASE,The standby cannot catch up because the WAL receiver keeps restarting with a timeline mismatch error.
+STORAGE,Snapshot of the virtual machine disk cannot be deleted and keeps growing in the datastore.
+SECURITY,Multiple failed logins followed by a success for the admin account from an unfamiliar country at 3 a.m.
+SECURITY,A service account suddenly gained domain admin rights and nobody remembers approving the change.
+DATABASE,Cassandra read latency spiked for the sessions keyspace after a node was added and compaction started.
+SECURITY,Password spraying against the VPN portal triggered lockouts for dozens of employees in the sales team.
+DEPLOYMENT,Feature flag defaults were shipped as enabled and an unfinished feature went live to every customer.
+DEPLOYMENT,Helm upgrade timed out and the release is stuck in pending-upgrade status.
+NETWORK,Our CDN edge is serving errors for one region and the origin shield cannot be reached.
+DEPLOYMENT,Rolling update took down all instances at once because the max unavailable setting was wrong.
+SECURITY,The audit shows an S3 bucket policy changed to allow public read of customer exports.
+STORAGE,Kernel logs show I/O errors on the second disk of the RAID array and it is degraded.
+NETWORK,Remote staff cannot connect to the VPN, the tunnel establishes and then drops after about thirty seconds.
+DEPLOYMENT,The CI pipeline cannot publish the artifact because the version number already exists in the repository.
+SECURITY,Suspicious PowerShell commands launched from Word on the accountant's machine are connecting to an unknown host.
+STORAGE,Tape library reports a mount failure and the weekly full backup did not complete.
+NETWORK,Reverse proxy keeps closing keepalive connections early, so clients see connection reset by peer errors.
+NETWORK,Requests from the checkout service to the inventory service time out after five seconds, latency is spiking.
+SECURITY,Our WAF is blocking a spike of credential stuffing requests aimed at the login endpoint.
+DATABASE,The PostgreSQL connection pool is exhausted and the API returns too many clients errors on every request.
+NETWORK,Peering with the cloud provider was reset and latency to the managed services jumped to three hundred milliseconds.
+DEPLOYMENT,The hotfix was merged but never deployed because the release job skipped the production stage.
+DEPLOYMENT,After the rollout the application cannot find its secrets because the sealed secret was not applied.
+STORAGE,The NFS mount on the application hosts went stale after the storage array was restarted.
+NETWORK,Traceroute from the build agents dies at the second hop and outbound connections to the artifact host time out.
+DEPLOYMENT,The cutover finished but the service version endpoint still reports the previous release number.
+DATABASE,Deadlock detected between two transactions updating the invoices and payments tables, one was rolled back.
+NETWORK,A switch port is flapping every few seconds and the connected rack loses connectivity repeatedly.
+NETWORK,DNS lookups for the internal payments service intermittently fail with SERVFAIL from the resolver.
+DEPLOYMENT,The Ansible playbook for the app rollout failed on the third host and the fleet is on mixed versions.
+STORAGE,Nightly backup of the file server failed because the target volume has no free space left.
+DEPLOYMENT,After the blue green switch the old version is still receiving traffic and the new one is idle.
+DATABASE,After the upgrade, SELECT statements with a LIKE filter ignore the trigram index and crawl.
+DEPLOYMENT,Serverless function release fails with package too large after the new library was added.
+SECURITY,Someone sent a malicious macro document pretending to be an invoice, three people opened it.
+SECURITY,Anomalous privilege escalation on a Linux host, a normal user ran sudo to a root shell via a kernel exploit.
+STORAGE,Our Glacier restore request for the old archives is taking days instead of hours.
+NETWORK,Domain name stopped resolving after the registrar moved the nameservers and the TTL has not expired.
+SECURITY,Certificate for the admin portal was issued by an unknown authority and browsers show a man in the middle warning.
+DATABASE,Max connections reached on the RDS instance after the new microservice opened a pool of two hundred.
+NETWORK,The internal DNS zone for the staging environment returns the old IP address after the record was updated.
+STORAGE,Users are blocked from uploading files since the S3 bucket reached the quota set by the finance team.
+DEPLOYMENT,The canary rollout showed a rise in errors, so it was paused at ten percent.
+NETWORK,A BGP route change sent traffic through the backup carrier and round trip time doubled.
+NETWORK,The NAT gateway ran out of ports and outbound calls from the cluster fail randomly.
+DATABASE,The migration that adds a NOT NULL column to the customers table has been running for two hours.
+NETWORK,The DHCP server ran out of leases and new devices on the guest VLAN get no address.
+STORAGE,The backup retention policy deleted snapshots that were still needed for the audit.
+DATABASE,A long running UPDATE is holding a row lock and every other transaction on the accounts table is waiting.
+DEPLOYMENT,The release to production failed at the migration step and the pipeline stopped before switching traffic.
+SECURITY,A phishing email impersonating the CEO was clicked by several finance employees and credentials were entered.
+DATABASE,Stored procedure that calculates monthly totals now runs for twenty minutes after the statistics were refreshed.
+SECURITY,Unauthorized changes to the firewall rules were made by an account that does not belong to the infrastructure team.
+DATABASE,Primary key sequence on the tickets table is out of sync and inserts fail with duplicate key violations.
+DEPLOYMENT,Our pipeline promoted an untested build to production because the approval gate was misconfigured.
+SECURITY,Brute force attempts against the SSH port are coming from thousands of addresses in a botnet range.
+DEPLOYMENT,A tag was moved after release so the artifact in production does not match the source code.
+STORAGE,Replication of the bucket to the secondary region is behind by several terabytes.
+NETWORK,Users in the Singapore region report the site loads extremely slowly, traceroute shows a hop with high latency.
+STORAGE,The attached EBS volume does not show up after reboot, fstab fails to mount it.
+NETWORK,Service mesh sidecars report upstream connect errors and retries between the order and shipping services.
+DEPLOYMENT,Pods are in CrashLoopBackOff after the new image went out, the logs show a missing environment variable.
+SECURITY,SQL injection attempts are visible in the web logs and one payload returned data from the users table.
+SECURITY,Attackers defaced the marketing site after exploiting an outdated CMS plugin that was never patched.
+DEPLOYMENT,Reverting the release did not help, the previous image tag was deleted from the registry.
+DATABASE,Read replica returns stale rows to the dashboard, so users see old balances for several minutes.
+STORAGE,Backup job reports success but the restore test showed the archive is empty.
+STORAGE,Azure file share is mounted read only after the connection dropped and the client never remounted it.
+STORAGE,Ceph cluster shows slow requests and a placement group is stuck inactive after an OSD failure.
+STORAGE,Filesystem check on the data volume found errors and mounted it read only.
+NETWORK,Cross region traffic through the transit gateway is throttled and file syncs run at a fraction of normal speed.
+NETWORK,Cannot reach the office printer subnet from the VPN, the route to it is missing.
+DEPLOYMENT,Deploy script overwrote the production properties file with the development values.
+NETWORK,Health checks from the load balancer are timing out on the second availability zone only.
+NETWORK,MTU mismatch over the site to site tunnel causes large packets to be dropped while pings succeed.
+STORAGE,We ran out of space on the data partition, and Elasticsearch switched all indices to read only.
+SECURITY,The EDR agent quarantined a suspicious binary on the laptop of a developer who visited a fake download site.
+STORAGE,Object storage returns 503 slow down errors when we upload many small files at once.
+SECURITY,The vulnerability scanner flagged a critical remote code execution flaw in the version of Log4j we run.
+DATABASE,Temp tablespace keeps growing from a huge sort in the monthly analytics query.
+SECURITY,Session cookies were stolen through a cross site scripting bug on the comment form.
+DATABASE,Slow query log shows a full table scan on the events table after yesterday's schema change.
+SECURITY,Unusual outbound traffic from the build server suggests a cryptominer was installed through a compromised plugin.
+DATABASE,HikariCP reports connection timeout after thirty seconds, all pooled connections are stuck in idle in transaction.
+DEPLOYMENT,We rolled back version 2.14 after users reported blank pages immediately following the evening deploy.
+SECURITY,An attacker used a stolen API token to download internal documents from the wiki overnight.
+STORAGE,Deleted files are still taking space because a process holds the open file handles.
+NETWORK,TCP connections from the batch server hang in SYN_SENT when reaching the partner endpoint.
+STORAGE,The external disk is not recognized after being plugged in and dmesg reports an unknown partition table.
+SECURITY,SIEM alert: impossible travel, the same user signed in from Kyiv and from Lagos within ten minutes.
+DEPLOYMENT,GitLab runner fails the build stage with a missing credentials error for the container registry.
+STORAGE,Persistent volume claim is stuck in Pending because no volume matches the requested size.
+DATABASE,Oracle session count hit the configured maximum and new logins are rejected with ORA-00018.
+STORAGE,SMART warns the drive is about to fail with growing reallocated sector counts.
+SECURITY,The pen test revealed that the internal admin panel is reachable without authentication.
+DEPLOYMENT,Compilation error in the frontend bundle broke the build for the whole release candidate.
+STORAGE,The root filesystem on the log server is at one hundred percent and services cannot write anything.
+NETWORK,Ingress controller returns 504 gateway timeout for upstream pods that are healthy and running.
+STORAGE,Restore from last week's backup fails with a checksum mismatch in the archive.
+STORAGE,Disk latency on the shared SAN has risen to two hundred milliseconds and virtual machines are slow.
+SECURITY,Customer reports someone else logged into their account and changed the recovery email address.
+STORAGE,Write throughput on the NVMe volume dropped to a tenth of normal after the firmware update.
+NETWORK,Bandwidth on the uplink is saturated at one gigabit and interactive sessions feel sluggish.
+NETWORK,The firewall change blocked port 8443 between the application subnet and the API gateway.
+STORAGE,Docker overlay directory has consumed all inodes and no new files can be created.
+DEPLOYMENT,The new container starts and exits immediately with code 137 right after the version bump.
+SECURITY,Dependabot raised a high severity CVE in the web framework and the exploit is already public.
+DATABASE,Query on the reports page takes forty seconds because the planner stopped using the index on created_at.
+DATABASE,Our ETL job holds an exclusive lock on the ledger table, so the finance app cannot insert new entries.
+DATABASE,MySQL primary failed over to the standby but the application kept writing to the old master.
+NETWORK,Ping to the gateway shows jitter above two hundred milliseconds and video calls are unusable.
+SECURITY,A former contractor's account is still active and was used to access the HR system last night.
+SECURITY,Multi factor authentication prompts are flooding a user's phone, which looks like an MFA fatigue attack.
+STORAGE,A runaway process wrote a forty gigabyte core dump into tmp and filled the partition.
+NETWORK,After the subnet resize two servers share the same IP and keep losing connections to each other.
+NETWORK,Packet loss of around eight percent between the Frankfurt office and the main data center since this morning.
+DATABASE,A missing foreign key index makes the delete on the parent table scan millions of child rows.
+DEPLOYMENT,Mobile app release was rejected in review and the rollout to the store has to be redone.
+DATABASE,Prepared statement cache is leaking and the JDBC driver throws out of memory when the batch runs.
+SECURITY,An engineer committed an AWS access key to a public repository and it was scraped within minutes.
+DATABASE,Node dropped out of the Galera cluster and the remaining members refuse writes because quorum is lost.
+DEPLOYMENT,ArgoCD shows the application out of sync and refuses to apply the manifest from the release branch.
+DEPLOYMENT,Release notes mention a schema change but the pipeline never ran the required script.
+DATABASE,Point in time restore of the customer schema into staging finished but several tables have zero rows.
+DATABASE,We need to rebuild the fragmented index on the products table because lookups got ten times slower.
+NETWORK,IPv6 clients cannot reach the website while IPv4 users are fine, the AAAA record points to a dead address.
+STORAGE,User home directories hit their quota and people cannot save documents on the shared drive.
+DATABASE,Transactions are rolling back with lock wait timeout exceeded on the inventory table during the sales peak.
+DEPLOYMENT,The Jenkins build is red because the unit tests fail on the main branch after the last merge.
+DATABASE,Query timeouts began after someone dropped the composite index on user id and status.
+STORAGE,The media archive volume is showing corrupted files after an unclean shutdown of the NAS.
+DATABASE,The ORM generates an N+1 pattern and the page now fires four hundred queries against the users table.
+DATABASE,The Flyway migration failed halfway with a duplicate column error and the schema version is now inconsistent.
+DEPLOYMENT,Terraform apply for the release environment failed halfway and left the stack in a half created state.
+NETWORK,Wi-Fi on the third floor keeps disconnecting and laptops lose their IP address lease repeatedly.
+SECURITY,A secrets scanner found plaintext database passwords in the config of a container image pushed last week.

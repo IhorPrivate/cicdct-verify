@@ -1,0 +1,51 @@
+category,text
+STORAGE,Thin provisioned LUN ran out of backing capacity and the hypervisor paused several guests.
+NETWORK,Round trip time between the two availability zones jumped from one to forty milliseconds.
+STORAGE,Incremental backups take longer every night and the window now overlaps with business hours.
+DEPLOYMENT,Container fails to start after the update because the entrypoint script lost its executable permission.
+SECURITY,A zero day exploit for our VPN appliance was announced and the vendor recommends immediate isolation.
+DATABASE,Connection pool in the billing service keeps leaking connections after an exception in the repository layer.
+DEPLOYMENT,Release 5.2 went out with the debug profile enabled in the production config, so the pipeline needs a redeploy.
+NETWORK,Intermittent timeouts when the mobile app calls the API, the carrier side shows high packet loss.
+DEPLOYMENT,The scheduled maintenance release was cancelled midway and left half of the nodes on the new version.
+DATABASE,Query plan regressed after the statistics update and the join on shipments now uses a nested loop.
+DEPLOYMENT,The nightly build is broken because someone changed the Gradle wrapper version without updating the CI image.
+DATABASE,Replica promotion left two writable masters and now the order ids diverge between them.
+DATABASE,The schema migration to split the address column locked the table for the entire lunch hour.
+NETWORK,Port forwarding on the edge router disappeared after a reboot and the remote desk system is unreachable.
+STORAGE,Logrotate stopped working and the var partition on the web server filled with huge old logs.
+DATABASE,Our Redshift query queue is backed up and dashboards wait minutes for simple aggregations.
+DATABASE,The nightly job fails with ORA-01555 snapshot too old while reading the large transactions table.
+DEPLOYMENT,The deployment job hangs on waiting for rollout to finish, one pod stays pending after the update.
+NETWORK,A misconfigured route table sends traffic for the private subnet to the internet gateway.
+STORAGE,The shared bucket has millions of leftover temporary objects and the monthly cost for keeping them doubled.
+DEPLOYMENT,The pipeline fails at the linting stage after the new rule set was added to the template.
+SECURITY,Several accounts show logins from Tor exit nodes right after the vendor reported a data breach.
+DEPLOYMENT,Our deploy to the Azure app service failed with a zip deploy conflict and the site shows the old build.
+NETWORK,Our site to site VPN to the warehouse dropped overnight and the backup link is not carrying traffic.
+NETWORK,After the switch upgrade multicast traffic is dropped, so the cluster nodes lose connectivity to each other.
+SECURITY,Someone created a new IAM user with full permissions and generated access keys at midnight.
+SECURITY,We received an extortion email claiming the attackers hold our customer list and threatening to publish it.
+SECURITY,A malicious npm package with a name similar to ours was installed by a developer.
+SECURITY,The antivirus detected a keylogger on the reception computer and the user admitted installing a free tool.
+SECURITY,Forged emails are getting through because the SPF and DMARC records for our domain are missing.
+STORAGE,Files written to the mounted share vanish after a few minutes because the mount silently went away.
+DATABASE,Adding the unique constraint failed because duplicate emails already exist in the accounts table.
+DATABASE,SQL Server reports blocking chains with one head blocker on the sessions table since morning.
+SECURITY,A support agent shared a customer's password reset link in a public chat channel by mistake.
+SECURITY,The scanner found an exposed Jenkins instance with default credentials reachable from the internet.
+DEPLOYMENT,A bad merge reverted the fix, so the latest build reintroduced the bug we closed last week.
+SECURITY,Spear phishing text messages asking staff to approve a fake payroll change are circulating today.
+STORAGE,Read errors from the SSD holding the data volume appeared in the system journal this morning.
+STORAGE,LVM volume group has no free extents so the logical volume cannot be extended.
+NETWORK,Frequent TCP retransmits on the link to the backup site make transfers crawl.
+NETWORK,Users behind the corporate proxy get connection refused when opening the customer portal.
+STORAGE,The CIFS share shows access denied after the quota was lowered for the marketing department.
+DEPLOYMENT,Wrong environment variable file was bundled in the container and the service connects to test endpoints.
+DEPLOYMENT,After promoting to production, the service restarts every minute with an out of date configuration error.
+DATABASE,Writes to the primary are blocked because a forgotten open transaction from a notebook session holds locks.
+STORAGE,Disk usage alarm on the build agent, the workspace directory holds terabytes of old artifacts.
+STORAGE,Cannot mount the USB backup drive, the system says wrong fs type or bad superblock.
+NETWORK,The load balancer is sending all requests to a single backend because session affinity got stuck.
+DATABASE,Index corruption error on the search table, the checksum failed when running the consistency check.
+NETWORK,The resolver cache returns NXDOMAIN for the new hostname even though the record exists in the zone.

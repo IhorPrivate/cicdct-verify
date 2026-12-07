@@ -1,0 +1,41 @@
+// Design tokens.
+
+$font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+$font-size-base: 1.25rem;
+$font-size-small: 1.05rem;
+$font-size-h1: 2.25rem;
+$font-size-h2: 1.6rem;
+$line-height: 1.5;
+
+$color-bg: #f4f6f8;
+$color-surface: #ffffff;
+$color-text: #111827;
+$color-muted: #4b5563;
+$color-border: #cbd2d9;
+$color-primary: #1d4ed8;
+$color-primary-dark: #1e3a8a;
+$color-danger: #b91c1c;
+$color-danger-dark: #7f1d1d;
+$color-danger-bg: #fde8e8;
+$color-success: #166534;
+$color-focus: #f59e0b;
+
+$space-xs: 0.25rem;
+$space-sm: 0.5rem;
+$space-md: 1rem;
+$space-lg: 1.5rem;
+$space-xl: 2.5rem;
+
+$radius: 0.5rem;
+$content-width: 52rem;
+$breakpoint-sm: 40rem;
+
+// One colour per category; text on the chip is white, so every colour has strong contrast.
+$category-colors: (
+  database: #1d4ed8,
+  network: #0f766e,
+  security: #b91c1c,
+  deployment: #7c3aed,
+  storage: #b45309,
+  unclassified: #4b5563,
+);

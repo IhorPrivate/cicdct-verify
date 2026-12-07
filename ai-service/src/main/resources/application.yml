@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: ai-service
+  # Return RFC 9457 application/problem+json for framework errors (400, 405 ...) too
+  mvc:
+    problemdetails:
+      enabled: true
+  # The ONNX model (all-MiniLM-L6-v2) is downloaded on first use and cached under
+  # spring.ai.embedding.transformer.cache.directory (stock Spring AI property; default kept).
+
+server:
+  port: 8082
+
+triage:
+  model:
+    dir: model            # TRIAGE_MODEL_DIR: where vector-store.json and metrics.json live
+    version: local        # TRIAGE_MODEL_VERSION: stamped into metrics.json and every prediction
+  data:
+    train: data/train.csv # TRIAGE_DATA_TRAIN
+    test: data/test.csv   # TRIAGE_DATA_TEST
+  knn:
+    k: 5                  # TRIAGE_KNN_K: neighbours that vote for a category
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    # SimpleVectorStore logs one INFO line per embedded document
+    org.springframework.ai.vectorstore.SimpleVectorStore: WARN

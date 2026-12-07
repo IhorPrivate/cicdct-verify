@@ -1,0 +1,18 @@
+# Build output
+target/
+dist/
+node_modules/
+
+# Trained model artifacts (produced by `ai-service ... train`, never committed)
+model/
+
+# Maven wrapper download
+.mvn/wrapper/maven-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store

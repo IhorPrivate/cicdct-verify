@@ -1,0 +1,42 @@
+@use 'variables' as v;
+
+@mixin card {
+  background: v.$color-surface;
+  border: 1px solid v.$color-border;
+  border-radius: v.$radius;
+  padding: v.$space-lg;
+}
+
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 3px solid v.$color-focus;
+    outline-offset: 2px;
+  }
+}
+
+@mixin button($bg, $bg-hover) {
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  background: $bg;
+  border: none;
+  border-radius: v.$radius;
+  padding: v.$space-sm v.$space-lg;
+  cursor: pointer;
+  @include focus-ring;
+
+  &:hover:not(:disabled) {
+    background: $bg-hover;
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+@mixin narrow {
+  @media (max-width: v.$breakpoint-sm) {
+    @content;
+  }
+}

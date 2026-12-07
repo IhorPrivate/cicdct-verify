@@ -1,0 +1,62 @@
+@use 'sass:map';
+@use 'variables' as v;
+@use 'mixins' as m;
+
+.incident-item {
+  @include m.card;
+
+  &__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: v.$space-md;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 1.35rem;
+  }
+
+  &__description {
+    margin: v.$space-sm 0 v.$space-md;
+    white-space: pre-wrap;
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: v.$space-lg;
+    margin: 0 0 v.$space-md;
+    font-size: v.$font-size-small;
+
+    dt {
+      color: v.$color-muted;
+    }
+
+    dd {
+      margin: 0;
+      font-weight: 600;
+    }
+  }
+
+  &__delete {
+    @include m.button(v.$color-danger, v.$color-danger-dark);
+  }
+}
+
+.chip {
+  display: inline-block;
+  padding: v.$space-xs v.$space-md;
+  font-size: v.$font-size-small;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  border-radius: 999px;
+  background: map.get(v.$category-colors, unclassified);
+
+  @each $name, $color in v.$category-colors {
+    &--#{$name} {
+      background: $color;
+    }
+  }
+}

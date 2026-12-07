@@ -1,0 +1,52 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+@use 'error-banner';
+@use 'model-badge';
+@use 'incident-form';
+@use 'incident-list';
+@use 'incident-item';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: v.$font-family;
+  font-size: v.$font-size-base;
+  line-height: v.$line-height;
+  color: v.$color-text;
+  background: v.$color-bg;
+}
+
+.app {
+  max-width: v.$content-width;
+  margin: 0 auto;
+  padding: v.$space-xl v.$space-md;
+
+  &__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: v.$space-md;
+    margin-bottom: v.$space-lg;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: v.$font-size-h1;
+  }
+
+  &__main {
+    display: flex;
+    flex-direction: column;
+    gap: v.$space-xl;
+  }
+
+  @include m.narrow {
+    padding: v.$space-lg v.$space-sm;
+  }
+}

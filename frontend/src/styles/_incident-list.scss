@@ -1,0 +1,21 @@
+@use 'variables' as v;
+
+.incident-list {
+  &__heading {
+    margin: 0 0 v.$space-md;
+    font-size: v.$font-size-h2;
+  }
+
+  &__status {
+    color: v.$color-muted;
+  }
+
+  &__items {
+    display: flex;
+    flex-direction: column;
+    gap: v.$space-md;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}

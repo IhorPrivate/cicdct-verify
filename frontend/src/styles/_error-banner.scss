@@ -1,0 +1,30 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+.error-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: v.$space-md;
+  padding: v.$space-md v.$space-lg;
+  color: v.$color-danger;
+  background: v.$color-danger-bg;
+  border: 2px solid v.$color-danger;
+  border-radius: v.$radius;
+
+  &__message {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  &__close {
+    font: inherit;
+    font-size: 1.75rem;
+    line-height: 1;
+    color: v.$color-danger;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    @include m.focus-ring;
+  }
+}
