@@ -53,13 +53,23 @@ trap collect EXIT
 step "Start Gitea"
 (cd platform && docker compose up -d gitea) || die "gitea container"
 
-step "Bootstrap Gitea"
+step "Bootstrap Gitea, starting where a failed first push left off: user and EMPTY repository exist"
+wait_for "Gitea" 120 curl -fs "$gitea_url/api/healthz" || die "Gitea did not come up"
+docker exec -u git gitea gitea admin user create --admin --username ci-admin --email ci-admin@example.com \
+    --password "$(openssl rand -hex 12)" --must-change-password=false || die "pre-creating the user"
+pre_token=$(docker exec -u git gitea gitea admin user generate-access-token --username ci-admin \
+    --token-name pre-bootstrap --scopes all --raw) || die "pre-creating a token"
+curl -fsS -o /dev/null -H "Authorization: token $pre_token" -H 'Content-Type: application/json' \
+    -d '{"name":"incident-triage","default_branch":"main"}' "$gitea_url/api/v1/user/repos" ||
+    die "pre-creating the empty repository"
 platform/bootstrap.sh || die "bootstrap.sh"
 set -a
 # shellcheck source=/dev/null
 . platform/.env
 set +a
 repo_api=$gitea_url/api/v1/repos/$GITEA_ADMIN_USER/incident-triage
+check "bootstrap pushed into the empty repository: main is the local HEAD" \
+    [ "$(gitea_api "$repo_api/branches/main" | jq -r .commit.id)" = "$(git rev-parse HEAD)" ]
 
 step "Start Jenkins (image build installs the plugins)"
 (cd platform && docker compose up -d --build jenkins) || die "jenkins container"

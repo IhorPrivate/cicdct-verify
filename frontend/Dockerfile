@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # Build the SPA with Node, serve the static files with an unprivileged nginx.
 
-# Debian-based node: the TypeScript and Vite native binaries target glibc
+# Debian-based Node image
 FROM node:22-slim AS build
 WORKDIR /app
 # Dependencies before sources: this npm ci layer is reused until package*.json changes

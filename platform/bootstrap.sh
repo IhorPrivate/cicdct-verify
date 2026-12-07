@@ -40,15 +40,16 @@ status=$(curl -s -o /dev/null -w '%{http_code}' -X POST -H "Authorization: token
     -H 'Content-Type: application/json' -d "{\"name\":\"$REPO\",\"default_branch\":\"main\"}" \
     "$GITEA_URL/api/v1/user/repos")
 case $status in
-    201) echo "Repository $ADMIN_USER/$REPO created"; created=1 ;;
+    201) echo "Repository $ADMIN_USER/$REPO created" ;;
     409) echo "Repository $ADMIN_USER/$REPO exists" ;;
     *) echo "Creating the repository failed: HTTP $status" >&2; exit 1 ;;
 esac
 
-# The remote URL carries no secret; the token travels in a header for the first push only
+# The remote URL carries no secret; the token travels in a header for the first push only.
+# Push only into an EMPTY repository: a failed first push is retried, a used main is never touched.
 git remote add gitea "$GITEA_URL/$ADMIN_USER/$REPO.git" 2> /dev/null ||
     git remote set-url gitea "$GITEA_URL/$ADMIN_USER/$REPO.git"
-if [ -n "${created:-}" ]; then
+if api "$GITEA_URL/api/v1/repos/$ADMIN_USER/$REPO" | jq -e '.empty' > /dev/null; then
     auth=$(printf '%s:%s' "$ADMIN_USER" "$TOKEN" | base64 | tr -d '\n')
     git -c http.extraHeader="Authorization: Basic $auth" push gitea HEAD:refs/heads/main
 fi

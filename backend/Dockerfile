@@ -1,6 +1,7 @@
 # syntax=docker/dockerfile:1
 # One Dockerfile, three targets: build -> test (the CI gate) -> runtime (what we ship).
 
+# Base image tags float; production pins a digest (image@sha256:...)
 FROM eclipse-temurin:25-jdk AS build
 WORKDIR /src
 COPY mvnw pom.xml ./

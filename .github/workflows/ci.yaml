@@ -17,6 +17,7 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# Action tags such as @v7 float; production pins each action to a commit SHA
 jobs:
   java:
     name: test (${{ matrix.service }})
