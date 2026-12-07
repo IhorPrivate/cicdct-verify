@@ -3,11 +3,10 @@
 
 FROM eclipse-temurin:25-jdk AS build
 WORKDIR /src
-# Wrapper and pom first: this layer is reused until the dependencies change
 COPY mvnw pom.xml ./
 COPY .mvn .mvn
-RUN --mount=type=cache,target=/root/.m2 ./mvnw -B -ntp dependency:go-offline
 COPY src src
+# ~/.m2 is a BuildKit cache on the build host: dependencies download once, not on every build
 RUN --mount=type=cache,target=/root/.m2 ./mvnw -B -ntp package -DskipTests
 
 # `docker build --target test .` runs the tests and the coverage check on the same sources
@@ -24,13 +23,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends curl \
     && mkdir /model /cache && chown app:app /model /cache
 WORKDIR /app
 COPY --from=build /src/target/ai-service.jar app.jar
-# The dataset ships with the image: the image alone can retrain (CT)
+# The dataset ships with the image: CT needs the image plus the embedding model download
 COPY data data
 # Runtime downloads (ONNX model, DJL native libraries) go to one cache volume, not to HOME
 ENV TRIAGE_MODEL_DIR=/model \
     SPRING_AI_EMBEDDING_TRANSFORMER_CACHE_DIRECTORY=/cache/onnx \
     DJL_CACHE_DIR=/cache/djl
-VOLUME ["/model", "/cache"]
 USER app
 EXPOSE 8082
 # Long start period: a cold cache means downloading the embedding model and native libraries

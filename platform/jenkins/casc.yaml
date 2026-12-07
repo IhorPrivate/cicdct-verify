@@ -1,7 +1,7 @@
 # Jenkins Configuration as Code: applied on every start. ${VAR} values come from the environment.
 jenkins:
   systemMessage: "Incident Triage CI/CD/CT: configured as code, do not edit in the UI"
-  numExecutors: 2
+  numExecutors: 1   # one build at a time: deployments to the shared stack never overlap
   securityRealm:
     local:
       allowsSignup: false

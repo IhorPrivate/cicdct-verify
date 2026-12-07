@@ -3,11 +3,10 @@
 
 FROM eclipse-temurin:25-jdk AS build
 WORKDIR /src
-# Wrapper and pom first: this layer is reused until the dependencies change
 COPY mvnw pom.xml ./
 COPY .mvn .mvn
-RUN --mount=type=cache,target=/root/.m2 ./mvnw -B -ntp dependency:go-offline
 COPY src src
+# ~/.m2 is a BuildKit cache on the build host: dependencies download once, not on every build
 RUN --mount=type=cache,target=/root/.m2 ./mvnw -B -ntp package -DskipTests
 
 # `docker build --target test .` runs the tests and the coverage check on the same sources

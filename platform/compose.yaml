@@ -1,6 +1,9 @@
 # Lecture platform: Gitea (Git server) and Jenkins (CI server) as containers on one Docker host.
 # Order: docker compose up -d gitea -> ./bootstrap.sh -> docker compose up -d --build jenkins
-# Values like GITEA_TOKEN come from .env, which bootstrap.sh writes.
+# Values like GITEA_TOKEN come from .env, which bootstrap.sh writes. Lecture stand only: the token
+# (all scopes) and the one password for Gitea and Jenkins are environment variables of the Jenkins
+# controller, so every `sh` step of every build can read them.
+# Ports listen on localhost only: a Jenkins holding the Docker socket must not face the classroom LAN.
 name: platform
 
 services:
@@ -14,10 +17,11 @@ services:
       GITEA__server__DISABLE_SSH: "true"
       GITEA__service__DISABLE_REGISTRATION: "true"
       GITEA__webhook__ALLOWED_HOST_LIST: jenkins      # webhooks may call the Jenkins container only
+      GITEA__actions__ENABLED: "false"                # Jenkins is the CI here: no runner, no pending checks
     volumes:
       - gitea-data:/data
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     restart: unless-stopped
 
   jenkins:
@@ -37,7 +41,7 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock      # Docker-outside-of-Docker
       - /opt/mlops/models:/opt/mlops/models            # SAME path: the host daemon mounts it into builds
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     depends_on:
       - gitea
     restart: unless-stopped

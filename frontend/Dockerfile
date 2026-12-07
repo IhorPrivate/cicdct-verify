@@ -4,10 +4,12 @@
 # Debian-based node: the TypeScript and Vite native binaries target glibc
 FROM node:22-slim AS build
 WORKDIR /app
+# Dependencies before sources: this npm ci layer is reused until package*.json changes
 COPY package.json package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm npm ci
 COPY . .
-RUN npm run typecheck && npm run build
+# The build script type-checks first (tsc -b && vite build)
+RUN npm run build
 
 # nginx as a non-root user, listening on 8080
 FROM nginx/nginx-unprivileged:1.30-alpine AS runtime

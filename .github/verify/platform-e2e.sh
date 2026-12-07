@@ -151,4 +151,25 @@ check "Jenkins build #2 result is SUCCESS (got: ${result:-never started})" [ "$r
 check "build #2 was started by the webhook" by_webhook 2
 check "deployed model is PR-$pr-2" sh -c "curl -fsS http://localhost:8081/api/model | jq -e '.modelVersion == \"PR-$pr-2\"'"
 
+step "Gitea Actions are off: no action runs, no pending status on the pull request head"
+runs=$(docker exec -u git gitea sqlite3 /data/gitea/gitea.db 'SELECT count(*) FROM action_run;' 2>&1)
+check "no Gitea Actions runs (count: $runs)" [ "$runs" = 0 ]
+combined=$(gitea_api "$repo_api/commits/$(git rev-parse HEAD)/status")
+echo "$combined" | jq -c '[.statuses[] | {context, status: (.status // .state)}]'
+check "only finished statuses on the PR head" \
+    jq -e '[.statuses[] | .status // .state] | length > 0 and all(. != "pending")' <<< "$combined"
+
+step "bootstrap.sh re-runs: never overwrites main, the password in .env always works"
+main_sha() { gitea_api "$repo_api/branches/main" | jq -r .commit.id; }
+gitea_login() { curl -fsS -o /dev/null -u "$GITEA_ADMIN_USER:$1" "$gitea_url/api/v1/user"; }
+main_before=$(main_sha)
+platform/bootstrap.sh > "$log_dir/bootstrap-rerun.log" 2>&1 || fail "bootstrap.sh re-run with .env"
+check "re-run with .env: main unchanged" [ "$(main_sha)" = "$main_before" ]
+check "re-run with .env: the password still logs in" gitea_login "$GITEA_ADMIN_PASSWORD"
+mv platform/.env "$(mktemp -d)/"   # outside the published logs
+platform/bootstrap.sh >> "$log_dir/bootstrap-rerun.log" 2>&1 || fail "bootstrap.sh re-run without .env"
+new_password=$(sed -n 's/^GITEA_ADMIN_PASSWORD=//p' platform/.env)
+check "re-run without .env: main unchanged" [ "$(main_sha)" = "$main_before" ]
+check "re-run without .env: the new password logs in" gitea_login "$new_password"
+
 exit "$failed"

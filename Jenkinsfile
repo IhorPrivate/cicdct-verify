@@ -1,10 +1,12 @@
 // CI/CD/CT for Incident Triage. Jenkins drives the HOST Docker daemon through the mounted socket,
 // so every path in `docker run -v` and in compose is a host path.
+// Lecture shortcut: the head of an unmerged pull request is deployed to the only environment and
+// main is never built. In production the PR is only gated; deployments come from main.
 pipeline {
     agent any
     options {
         timestamps()
-        disableConcurrentBuilds()   // one shared deployment: never two at once
+        disableConcurrentBuilds()   // one build at a time per pull request (each PR is its own job)
         timeout(time: 60, unit: 'MINUTES')
     }
     environment {
@@ -28,8 +30,8 @@ pipeline {
         }
         stage('CT') {
             steps {
-                // The daemon creates $MODEL_DIR as root: root only hands it to the app user,
-                // training itself runs non-root. triage-cache keeps the downloads for CD too.
+                // Docker creates $MODEL_DIR owned by root: step 1 gives it to the app user,
+                // step 2 trains as that user. Downloads stay in the triage-cache volume.
                 sh '''
                     docker run --rm --user 0 --entrypoint install -v "$MODEL_DIR:/model" \
                         "incident-triage/ai-service:$TAG" -d -o app -g app /model
@@ -50,7 +52,9 @@ pipeline {
         }
         stage('CD') {
             steps {
-                // TAG and MODEL_DIR come from the environment; --wait blocks until all are healthy
+                // TAG and MODEL_DIR come from the environment; --wait blocks until all are healthy.
+                // From here the new version is live: a red build now is an outage, with no automatic
+                // rollback (the previous tag's images and model directory are still there).
                 sh 'docker compose -f compose.yaml up -d --wait'
             }
         }
@@ -70,11 +74,6 @@ pipeline {
                         echo "Smoke test FAILED: the deployed model is not $TAG"; exit 1; }
                 '''
             }
-        }
-    }
-    post {
-        always {
-            echo "${currentBuild.currentResult}: images incident-triage/*:${env.TAG}, model ${env.MODEL_DIR}"
         }
     }
 }

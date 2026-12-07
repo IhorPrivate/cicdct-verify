@@ -2,18 +2,16 @@
 FROM jenkins/jenkins:lts-jdk21
 
 USER root
-# Docker CLI with buildx (BuildKit cache mounts) and compose; the daemon is the host's
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl jq \
-    && install -m 0755 -d /etc/apt/keyrings \
-    && curl -fsSL https://download.docker.com/linux/debian/gpg -o /etc/apt/keyrings/docker.asc \
-    && echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/debian $(. /etc/os-release && echo "$VERSION_CODENAME") stable" \
-        > /etc/apt/sources.list.d/docker.list \
-    && apt-get update && apt-get install -y --no-install-recommends \
-        docker-ce-cli docker-buildx-plugin docker-compose-plugin \
+RUN apt-get update && apt-get install -y --no-install-recommends curl jq \
     && rm -rf /var/lib/apt/lists/*
+# Docker CLI with the compose and buildx (BuildKit) plugins; the daemon is the host's
+COPY --from=docker:cli /usr/local/bin/docker /usr/local/bin/docker
+COPY --from=docker:cli /usr/local/libexec/docker/cli-plugins /usr/local/libexec/docker/cli-plugins
+RUN docker --version && docker compose version && docker buildx version
 USER jenkins
 
-# Plugins are resolved at build time, so every start is identical
+# Plugins are resolved when the image is built: starts of one image are identical, but a rebuild
+# picks up newer plugins and base images (nothing here is pinned)
 COPY --chown=jenkins:jenkins plugins.txt /usr/share/jenkins/ref/plugins.txt
 RUN jenkins-plugin-cli -f /usr/share/jenkins/ref/plugins.txt
 

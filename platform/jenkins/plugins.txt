@@ -1,3 +1,4 @@
+# Unpinned: each image build installs the latest versions
 configuration-as-code
 job-dsl
 gitea
