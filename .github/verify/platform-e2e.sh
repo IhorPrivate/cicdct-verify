@@ -172,7 +172,7 @@ mv platform/.env "$(mktemp -d)/"   # outside the published logs
 bootstrap_clean >> "$log_dir/bootstrap-rerun.log" 2>&1 || fail "bootstrap.sh re-run without .env"
 new_password=$(sed -n 's/^GITEA_ADMIN_PASSWORD=//p' platform/.env)
 check "re-run without .env: a new password was set" [ "$new_password" != "$GITEA_ADMIN_PASSWORD" ]
-check "re-run without .env: the old password no longer logs in" ! gitea_login "$GITEA_ADMIN_PASSWORD"
+check "re-run without .env: the old password no longer logs in" sh -c "! curl -fsS -o /dev/null -u '$GITEA_ADMIN_USER:$GITEA_ADMIN_PASSWORD' $gitea_url/api/v1/user"
 check "re-run without .env: main unchanged" [ "$(main_sha)" = "$main_before" ]
 check "re-run without .env: the new password logs in" gitea_login "$new_password"
 
