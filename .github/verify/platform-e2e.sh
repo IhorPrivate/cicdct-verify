@@ -18,7 +18,7 @@ check() { # $1 description, rest: command that must succeed
     local what=$1; shift
     if "$@"; then pass "$what"; else fail "$what"; fi
 }
-jenkins() { curl -fsS -u "$GITEA_ADMIN_USER:$GITEA_ADMIN_PASSWORD" "$jenkins_url/$1"; }
+jenkins() { curl -fsSg -u "$GITEA_ADMIN_USER:$GITEA_ADMIN_PASSWORD" "$jenkins_url/$1"; }
 gitea_api() { curl -fsS -H "Authorization: token $GITEA_TOKEN" -H 'Content-Type: application/json' "$@"; }
 scan_jenkins() { # POST needs a CSRF crumb bound to the session cookie
     local jar crumb
@@ -105,8 +105,13 @@ wait_build() {
     # Elapsed time per console line (Timestamper), then the stage boundaries only
     jenkins "$pr_job/$n/timestamps/?elapsed=HH:mm:ss&appendLog" > "$log_dir/jenkins-PR-$pr-$n-elapsed.log" 2>&1
     echo "----- PR-$pr #$n console log -----"; cat "$log_dir/jenkins-PR-$pr-$n.log"; echo "----- end -----"
-    echo "Stage boundaries of PR-$pr #$n (elapsed since build start):"
-    grep -E '\[Pipeline\] (\{ \(|// stage)|Finished:' "$log_dir/jenkins-PR-$pr-$n-elapsed.log" || true
+    echo "Stage durations of PR-$pr #$n (first to last timestamped line of each stage):"
+    awk 'function sec(t, a) { split(t, a, ":"); return a[1] * 3600 + a[2] * 60 + a[3] }
+        /\[Pipeline\] \{ \(/ { st = $0; sub(/.*\{ \(/, "", st); sub(/\).*/, "", st); order[++k] = st; next }
+        /^[0-9][0-9]:[0-9][0-9]:[0-9][0-9]/ && st != "" { if (!(st in first)) first[st] = sec($1); last[st] = sec($1) }
+        END { for (i = 1; i <= k; i++) if (order[i] in first)
+                  printf "  %-30s %4ds (starts at +%ds)\n", order[i], last[order[i]] - first[order[i]], first[order[i]] }' \
+        "$log_dir/jenkins-PR-$pr-$n-elapsed.log" | tee "$log_dir/jenkins-PR-$pr-$n-stages.txt"
     jenkins "$pr_job/$n/api/json?tree=duration,actions[causes[_class,shortDescription]]" |
         tee "$log_dir/jenkins-PR-$pr-$n-build.json" | jq -c '{durationSec: (.duration / 1000), causes: [.actions[].causes[]?]}'
 }
