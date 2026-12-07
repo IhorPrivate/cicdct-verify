@@ -1,0 +1,74 @@
+# Harness: proves the lecture pipeline on a GitHub runner. Results are read from the ci-logs branch.
+name: verify
+
+on:
+  push:
+    branches-ignore: [ci-logs]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash   # bash -eo pipefail: a failing script is not hidden by `| tee`
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v7
+      - name: Jenkinsfile stages on the runner, then the negative gate path
+        run: |
+          mkdir -p logs
+          TAG=verify-1 .github/verify/verify.sh . 2>&1 | tee logs/pipeline.log
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: logs-pipeline
+          path: logs/
+
+  platform-e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0   # full history: a shallow clone cannot be pushed to a new remote
+      - name: Gitea + Jenkins build a pull request end to end
+        run: |
+          mkdir -p logs
+          LOG_DIR=logs .github/verify/platform-e2e.sh . 2>&1 | tee logs/platform-e2e.log
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: logs-platform-e2e
+          path: logs/
+
+  publish-logs:
+    if: always()
+    needs: [pipeline, platform-e2e]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: out
+      - name: Force-push the logs as the only commit of ci-logs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PIPELINE: ${{ needs.pipeline.result }}
+          PLATFORM_E2E: ${{ needs.platform-e2e.result }}
+        run: |
+          cd out || exit 1
+          url="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}"
+          git init -q -b ci-logs
+          # Keep ci/ written by report.yaml: the CI workflow usually finishes first
+          if git fetch -q --depth 1 "$url" ci-logs; then git checkout -q FETCH_HEAD -- ci 2> /dev/null || true; fi
+          printf '%s\n' "sha=$GITHUB_SHA" "run=$GITHUB_RUN_ID" \
+            "pipeline=$PIPELINE" "platform-e2e=$PLATFORM_E2E" > results.txt
+          cat results.txt
+          git add -A
+          git -c user.name=ci -c user.email=ci@example.com commit -qm "verify logs for $GITHUB_SHA"
+          git push -qf "$url" HEAD:ci-logs

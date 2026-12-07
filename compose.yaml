@@ -1,0 +1,42 @@
+# Application stack. Images are built once by the pipeline and only referenced here (no build:),
+# so the deployment runs exactly what was tested. Healthchecks come from each image's HEALTHCHECK.
+# Usage: TAG=... MODEL_DIR=/abs/path docker compose up -d --wait
+name: incident-triage
+
+services:
+  ai-service:
+    image: incident-triage/ai-service:${TAG:?set TAG to the image tag to deploy}
+    environment:
+      TRIAGE_MODEL_DIR: /model
+    volumes:
+      - ${MODEL_DIR:?set MODEL_DIR to the trained model directory}:/model:ro  # the model that passed the gate
+      - cache:/cache         # warm downloads from the CT stage
+    ports:
+      - "8082:8082"
+    restart: unless-stopped
+
+  backend:
+    image: incident-triage/backend:${TAG}
+    environment:
+      TRIAGE_AI_BASE_URL: http://ai-service:8082
+    ports:
+      - "8081:8081"
+    depends_on:
+      ai-service:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    image: incident-triage/frontend:${TAG}
+    ports:
+      - "8090:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  # Created by the CT stage (docker run -v triage-cache:/cache) and shared with it
+  cache:
+    name: triage-cache
+    external: true

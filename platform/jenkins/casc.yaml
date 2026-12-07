@@ -1,0 +1,59 @@
+# Jenkins Configuration as Code: applied on every start. ${VAR} values come from the environment.
+jenkins:
+  systemMessage: "Incident Triage CI/CD/CT: configured as code, do not edit in the UI"
+  numExecutors: 2
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: "${JENKINS_ADMIN_ID}"
+          password: "${JENKINS_ADMIN_PASSWORD}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - giteaAccessToken:
+              scope: GLOBAL
+              id: gitea-token
+              description: "Gitea API token (written by bootstrap.sh)"
+              token: "${GITEA_TOKEN}"
+
+unclassified:
+  # Webhook URLs are built from this; Gitea reaches Jenkins by container name
+  location:
+    url: "http://jenkins:8080/"
+  giteaServers:
+    servers:
+      - displayName: gitea
+        serverUrl: "http://gitea:3000"       # how Jenkins reaches Gitea
+        aliasUrl: "http://localhost:3000"    # how Gitea names itself in webhook payloads (ROOT_URL)
+        manageHooks: true                    # Jenkins creates the repository webhook itself
+        credentialsId: gitea-token
+
+# Job DSL: one multibranch job that discovers pull requests only (no branch builds)
+jobs:
+  - script: |
+      multibranchPipelineJob('incident-triage') {
+        branchSources {
+          branchSource {
+            source {
+              giteaSCMSource {
+                id('incident-triage')
+                serverUrl('http://gitea:3000')
+                repoOwner('${GITEA_ADMIN_USER:-ci-admin}')
+                repository('incident-triage')
+                credentialsId('gitea-token')
+                traits {
+                  giteaPullRequestDiscovery {
+                    strategyId(2)   // build the PR head as pushed
+                  }
+                }
+              }
+            }
+          }
+        }
+      }

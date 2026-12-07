@@ -1,0 +1,2 @@
+# Written by bootstrap.sh: holds the Gitea token and admin password
+.env

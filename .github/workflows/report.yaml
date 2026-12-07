@@ -1,0 +1,38 @@
+# Harness: appends the CI workflow's conclusion and failed-step logs to the ci-logs branch.
+name: report
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions:
+  contents: write   # push to ci-logs
+  actions: read     # gh run view --log-failed
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Append the CI result to ci-logs (other files stay)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+        run: |
+          url="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}"
+          git init -q report && cd report || exit 1
+          # verify.yaml may force-push ci-logs meanwhile: rebuild on the latest tip and retry
+          for attempt in 1 2 3 4 5; do
+            if git fetch -q --depth 1 "$url" ci-logs; then git checkout -q -B ci-logs FETCH_HEAD
+            else git checkout -q --orphan ci-logs; fi
+            mkdir -p ci
+            printf '%s\n' "sha=$SHA" "run=$RUN_ID" "conclusion=$CONCLUSION" > ci/result.txt
+            gh run view "$RUN_ID" -R "$GITHUB_REPOSITORY" > ci/summary.txt 2>&1 || true
+            gh run view "$RUN_ID" -R "$GITHUB_REPOSITORY" --log-failed > ci/failed-steps.log 2>&1 || true
+            git add -A
+            git -c user.name=ci -c user.email=ci@example.com commit -qm "CI $CONCLUSION for $SHA" || true
+            git push -q "$url" HEAD:ci-logs && break
+            echo "push rejected (attempt $attempt), retrying"; sleep 15
+          done
