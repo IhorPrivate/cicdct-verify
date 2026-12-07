@@ -36,7 +36,7 @@ public class DatasetRepository {
         List<LabeledExample> examples = new ArrayList<>();
         boolean headerChecked = false;
         for (int i = 0; i < lines.size(); i++) {
-            String line = lines.get(i).replace("﻿", "").strip();
+            String line = lines.get(i).replace("\uFEFF", "").strip();
             if (line.isEmpty()) {
                 continue;
             }

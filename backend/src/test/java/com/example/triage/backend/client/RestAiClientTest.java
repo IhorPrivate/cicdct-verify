@@ -56,11 +56,11 @@ class RestAiClientTest {
     @Test
     void classifyReturnsUnclassifiedOnServerErrorAndConnectionFailure() {
         server.expect(requestTo(BASE_URL + "/api/classify")).andRespond(withServiceUnavailable());
-        assertThat(client.classify("first")).isEqualTo(Classification.unclassified());
-
         server.expect(requestTo(BASE_URL + "/api/classify")).andRespond(request -> {
             throw new IOException("Connection refused");
         });
+
+        assertThat(client.classify("first")).isEqualTo(Classification.unclassified());
         assertThat(client.classify("second")).isEqualTo(Classification.unclassified());
 
         server.verify();
@@ -76,11 +76,11 @@ class RestAiClientTest {
                                 + "\"perCategoryAccuracy\":{\"DATABASE\":1.0,\"NETWORK\":0.9}}",
                         MediaType.APPLICATION_JSON));
 
+        server.expect(requestTo(BASE_URL + "/api/model")).andRespond(withServiceUnavailable());
+
         Optional<ModelInfo> info = client.modelInfo();
 
         assertThat(info).contains(new ModelInfo("local", "2026-12-07T10:15:30Z", 0.94, 150, 50));
-
-        server.expect(requestTo(BASE_URL + "/api/model")).andRespond(withServiceUnavailable());
         assertThat(client.modelInfo()).isEmpty();
 
         server.verify();
