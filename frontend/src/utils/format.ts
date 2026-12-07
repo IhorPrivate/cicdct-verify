@@ -33,7 +33,7 @@ export function toIncidentView(incident: Incident): IncidentView {
     id: incident.id,
     title: incident.title,
     description: incident.description,
-    categoryLabel: toCategory(incident.category),
+    categoryLabel: incident.category,
     categoryModifier: categoryModifier(incident.category),
     confidenceText: formatPercent(incident.confidence),
     modelVersion: incident.modelVersion,

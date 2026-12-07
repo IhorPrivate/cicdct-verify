@@ -23,6 +23,8 @@ public class AiServiceApplication {
             // Batch mode: no web server, train profile activates TrainingRunner; a failure propagates and ends the JVM non-zero
             app.setWebApplicationType(WebApplicationType.NONE);
             app.setAdditionalProfiles(TRAIN_ARGUMENT);
+            // Lazy: only TrainingRunner and its dependencies are created, not the serving beans
+            app.setLazyInitialization(true);
             ConfigurableApplicationContext ctx = app.run(args);
             System.exit(SpringApplication.exit(ctx));
         }

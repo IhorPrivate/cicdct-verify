@@ -5,8 +5,15 @@ spring:
   mvc:
     problemdetails:
       enabled: true
-  # The ONNX model (all-MiniLM-L6-v2) is downloaded on first use and cached under
-  # spring.ai.embedding.transformer.cache.directory (stock Spring AI property; default kept).
+  # On first use the ONNX model (all-MiniLM-L6-v2) and its tokenizer are downloaded and cached in
+  # the directory below (the Spring AI default is a new temp directory per start); DJL caches its
+  # native libraries under ~/.djl.ai. Later starts work offline.
+  # Override with SPRING_AI_EMBEDDING_TRANSFORMER_CACHE_DIRECTORY.
+  ai:
+    embedding:
+      transformer:
+        cache:
+          directory: ${user.home}/.cache/incident-triage/onnx
 
 server:
   port: 8082

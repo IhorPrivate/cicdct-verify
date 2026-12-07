@@ -27,8 +27,8 @@ frontend ──/api──▶ backend ──/api/classify──▶ ai-service ─
 ## The model
 
 `ai-service` does not call any external AI API. It embeds text locally with the
-`all-MiniLM-L6-v2` sentence-transformer (ONNX, downloaded once on first use, about 90 MB) and
-classifies by k-nearest neighbours over an index of labelled examples.
+`all-MiniLM-L6-v2` sentence-transformer and classifies by k-nearest neighbours over an index of
+labelled examples.
 
 * Training data: `ai-service/data/train.csv`, hold-out data: `ai-service/data/test.csv`.
 * `train` mode builds the index, evaluates it on the hold-out set and writes two files into the
@@ -36,12 +36,16 @@ classifies by k-nearest neighbours over an index of labelled examples.
   `vector-store.json` (the index) and `metrics.json` (accuracy and sizes).
 * Without a trained model the service starts, but answers `503` and reports `DOWN` in
   `/actuator/health`.
+* On first use the ONNX model and its tokenizer (about 90 MB) are downloaded and cached under
+  `~/.cache/incident-triage/onnx`; DJL caches its native libraries under `~/.djl.ai`.
+  Later starts work offline.
 
 ## Prerequisites
 
 * JDK 25 (Maven is downloaded by the wrapper)
 * Node.js 22
-* Internet access on the first run (Maven and npm dependencies, the ONNX model)
+* Internet access on the first run (Maven and npm dependencies, the ONNX model and tokenizer,
+  DJL native libraries); later runs work offline
 
 ## Run locally
 
@@ -91,9 +95,9 @@ curl -s localhost:8082/actuator/health
 ## Tests
 
 ```bash
-cd backend    && ./mvnw verify      # unit and MockMvc tests, JaCoCo report in target/site/jacoco
-cd ai-service && ./mvnw verify      # tests use a fake embedding model: no download, no network
-cd frontend   && npm run typecheck && npm run build
+(cd backend    && ./mvnw verify)    # unit and MockMvc tests, JaCoCo report in target/site/jacoco
+(cd ai-service && ./mvnw verify)    # tests use a fake embedding model: no download, no network
+(cd frontend   && npm run typecheck && npm run build)
 ```
 
 ## Configuration
@@ -104,4 +108,6 @@ cd frontend   && npm run typecheck && npm run build
 | `TRIAGE_MODEL_DIR` | ai-service | `model` | Where the model is read from / written to |
 | `TRIAGE_MODEL_VERSION` | ai-service | `local` | Label stored in `metrics.json` by `train` |
 | `TRIAGE_DATA_TRAIN`, `TRIAGE_DATA_TEST` | ai-service | `data/train.csv`, `data/test.csv` | Datasets |
+| `TRIAGE_KNN_K` | ai-service | `5` | Neighbours that vote for a category |
+| `SPRING_AI_EMBEDDING_TRANSFORMER_CACHE_DIRECTORY` | ai-service | `~/.cache/incident-triage/onnx` | Where the ONNX model and tokenizer are cached |
 | `BACKEND_URL` | frontend (dev server) | `http://localhost:8081` | Proxy target for `/api` |

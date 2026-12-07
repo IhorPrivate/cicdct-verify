@@ -39,12 +39,11 @@ public class ClassifierService {
             try {
                 SimpleVectorStore candidate = SimpleVectorStore.builder(embeddingModel).build();
                 candidate.load(modelRepository.vectorStoreFile());
-                loadedMetrics = modelRepository.loadMetrics().orElse(null);
-                loadedStore = loadedMetrics == null ? null : candidate;
+                loadedMetrics = modelRepository.loadMetrics().orElseThrow();
+                loadedStore = candidate;
             } catch (RuntimeException ex) {
                 // A broken artifact must not stop the service: it starts and answers 503 until retrained
                 log.warn("Cannot load model from {}: {}", modelRepository.directory().toAbsolutePath(), ex.getMessage());
-                loadedMetrics = null;
             }
         } else {
             log.warn("No model in {}: classification answers 503 until the model is trained",

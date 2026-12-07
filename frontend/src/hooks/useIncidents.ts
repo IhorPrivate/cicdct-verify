@@ -23,17 +23,20 @@ export function useIncidents(): UseIncidents {
 
   const [incidents, setIncidents] = useState<Incident[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loaded, setLoaded] = useState(false);
   const [deletingId, setDeletingId] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
     setLoading(true);
+    setLoaded(false);
     service
       .list()
       .then((list) => {
         if (active) {
           setIncidents(list);
+          setLoaded(true);
           setError(null);
         }
       })
@@ -86,7 +89,7 @@ export function useIncidents(): UseIncidents {
   return {
     items,
     loading,
-    isEmpty: !loading && items.length === 0,
+    isEmpty: !loading && loaded && items.length === 0,
     deletingId,
     error,
     create,

@@ -31,7 +31,7 @@ public class DatasetRepository {
         try {
             lines = Files.readAllLines(csv, StandardCharsets.UTF_8);
         } catch (IOException ex) {
-            throw new UncheckedIOException("Cannot read dataset " + csv, ex);
+            throw new UncheckedIOException("Cannot read dataset " + csv.toAbsolutePath(), ex);
         }
         List<LabeledExample> examples = new ArrayList<>();
         boolean headerChecked = false;
