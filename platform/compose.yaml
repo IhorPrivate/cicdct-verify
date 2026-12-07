@@ -29,7 +29,7 @@ services:
       JENKINS_ADMIN_PASSWORD: ${GITEA_ADMIN_PASSWORD:-}
       GITEA_ADMIN_USER: ${GITEA_ADMIN_USER:-}
       GITEA_TOKEN: ${GITEA_TOKEN:-}
-    # Membership in the host's docker group grants the socket, nothing more
+    # The host's docker group opens the socket: root-equivalent on the host, a lab-only shortcut
     group_add:
       - "${DOCKER_GID:-0}"
     volumes:
