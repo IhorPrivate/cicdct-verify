@@ -8,6 +8,11 @@ on:
 permissions:
   contents: read
 
+# A newer push supersedes the running check (and keeps it from overwriting ci-logs later)
+concurrency:
+  group: verify
+  cancel-in-progress: true
+
 defaults:
   run:
     shell: bash   # bash -eo pipefail: a failing script is not hidden by `| tee`
