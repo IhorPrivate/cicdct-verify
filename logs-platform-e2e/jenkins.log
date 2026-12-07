@@ -1,0 +1,40 @@
+Running from: /usr/share/jenkins/jenkins.war
+webroot: /var/jenkins_home/war
+2026-12-07 07:58:51.619+0000 [id=1]	INFO	winstone.Logger#logInternal: Beginning extraction from war file
+2026-12-07 07:58:51.984+0000 [id=1]	WARNING	o.e.j.ee9.nested.ContextHandler#setContextPath: Empty contextPath
+2026-12-07 07:58:52.028+0000 [id=1]	INFO	org.eclipse.jetty.server.Server#doStart: jetty-12.1.14; built: 2026-10-02T05:48:05.032Z; git: 15cecbd757a2f6b0fdc6a8944f4c6d0020b17da0; jvm 21.0.13.1+2-LTS
+2026-12-07 07:58:52.293+0000 [id=1]	INFO	o.e.j.e.w.StandardDescriptorProcessor#visitServlet: NO JSP Support for /, did not find org.eclipse.jetty.ee9.jsp.JettyJspServlet
+2026-12-07 07:58:52.333+0000 [id=1]	INFO	o.e.j.s.DefaultSessionIdManager#doStart: Session workerName=node0
+2026-12-07 07:58:52.589+0000 [id=1]	INFO	hudson.WebAppMain#contextInitialized: Jenkins home directory: /var/jenkins_home found at: EnvVars.masterEnvVars.get("JENKINS_HOME")
+2026-12-07 07:58:52.653+0000 [id=1]	INFO	o.e.j.s.handler.ContextHandler#doStart: Started oeje9n.ContextHandler$CoreContextHandler@12d1f1d4{Jenkins v2.580.3,/,b=file:///var/jenkins_home/war/,a=AVAILABLE,h=oeje9n.ContextHandler$CoreContextHandler$CoreToNestedHandler@75fa1be3{STARTED}}
+2026-12-07 07:58:52.661+0000 [id=1]	INFO	o.e.j.server.AbstractConnector#doStart: Started oejs.ServerConnector@76889e60{HTTP/1.1, (http/1.1)}{0.0.0.0:8080}
+2026-12-07 07:58:52.661+0000 [id=1]	INFO	org.eclipse.jetty.server.Server#doStart: Started oejs.Server@6c15e8c7{STARTING}[12.1.14,sto=0] @635ms
+2026-12-07 07:58:52.662+0000 [id=34]	INFO	winstone.Logger#logInternal: Winstone Servlet Engine running: controlPort=disabled
+2026-12-07 07:58:52.740+0000 [id=33]	INFO	jenkins.model.Jenkins#<init>: Starting version 2.580.3
+2026-12-07 07:58:52.793+0000 [id=42]	INFO	jenkins.InitReactorRunner$1#onAttained: Started initialization
+2026-12-07 07:58:53.548+0000 [id=45]	INFO	jenkins.InitReactorRunner$1#onAttained: Listed all plugins
+2026-12-07 07:58:55.090+0000 [id=46]	INFO	jenkins.InitReactorRunner$1#onAttained: Prepared all plugins
+2026-12-07 07:58:55.109+0000 [id=41]	INFO	jenkins.InitReactorRunner$1#onAttained: Started all plugins
+2026-12-07 07:58:55.111+0000 [id=41]	INFO	jenkins.InitReactorRunner$1#onAttained: Augmented all extensions
+2026-12-07 07:58:55.743+0000 [id=43]	INFO	jenkins.InitReactorRunner$1#onAttained: System config loaded
+Processing provided DSL script
+2026-12-07 07:58:57.103+0000 [id=43]	INFO	j.j.plugin.JenkinsJobManagement#createOrUpdateConfig: createOrUpdateConfig for incident-triage
+2026-12-07 07:58:57.531+0000 [id=43]	INFO	jenkins.InitReactorRunner$1#onAttained: System config adapted
+2026-12-07 07:58:57.531+0000 [id=43]	INFO	jenkins.InitReactorRunner$1#onAttained: Loaded all jobs
+2026-12-07 07:58:57.532+0000 [id=46]	INFO	jenkins.InitReactorRunner$1#onAttained: Configuration for all jobs updated
+2026-12-07 07:58:57.546+0000 [id=71]	INFO	hudson.util.Retrier#start: Attempt #1 to do the action check updates server
+2026-12-07 07:58:57.564+0000 [id=46]	WARNING	hudson.model.User$AllUsers#scanAll: entry for ci-admin in /var/jenkins_home/users/ciadmin_1967f06afe3a089bc3082cfef53a3775d408f7746926ad680063a722a7b4d9f3 duplicates one seen earlier for ci-admin
+2026-12-07 07:58:57.600+0000 [id=43]	INFO	jenkins.InitReactorRunner$1#onAttained: Completed initialization
+2026-12-07 07:58:57.613+0000 [id=33]	INFO	hudson.lifecycle.Lifecycle#onReady: Jenkins is fully up and running
+2026-12-07 07:59:00.291+0000 [id=71]	INFO	h.m.DownloadService$Downloadable#load: Obtained the updated data file for hudson.tasks.Maven.MavenInstaller
+2026-12-07 07:59:00.292+0000 [id=71]	INFO	hudson.util.Retrier#start: Performed the action check updates server successfully at the attempt #1
+2026-12-07 07:59:03.686+0000 [id=62]	INFO	o.j.p.g.GiteaNotifier$JobScheduledListener$1#run: Looking up repository ci-admin/incident-triage
+2026-12-07 07:59:03.694+0000 [id=62]	INFO	o.j.p.g.GiteaNotifier$JobScheduledListener$1#run: Querying the current revision of pull request #1...
+2026-12-07 07:59:03.709+0000 [id=62]	INFO	o.j.p.g.GiteaNotifier$JobScheduledListener$1#run: Current revision of pull request #1 is be51cefa91bda01f12e439b2e10c77cda5c6d3c6
+2026-12-07 07:59:03.709+0000 [id=62]	INFO	o.j.p.g.GiteaNotifier$JobScheduledListener$1#run: Notifying pull request pending build incident-triage/PR-1
+2026-12-07 07:59:03.728+0000 [id=62]	INFO	o.j.p.g.GiteaNotifier$JobScheduledListener$1#run: incident-triage/PR-1 Notified
+2026-12-07 08:01:34.766+0000 [id=189]	INFO	o.j.p.g.GiteaNotifier$JobScheduledListener$1#run: Looking up repository ci-admin/incident-triage
+2026-12-07 08:01:34.773+0000 [id=189]	INFO	o.j.p.g.GiteaNotifier$JobScheduledListener$1#run: Querying the current revision of pull request #1...
+2026-12-07 08:01:34.788+0000 [id=189]	INFO	o.j.p.g.GiteaNotifier$JobScheduledListener$1#run: Current revision of pull request #1 is 56e80a757fa15e30b63f8a61ebf6ebdd440fb890
+2026-12-07 08:01:34.788+0000 [id=189]	INFO	o.j.p.g.GiteaNotifier$JobScheduledListener$1#run: Notifying pull request pending build incident-triage/PR-1
+2026-12-07 08:01:34.801+0000 [id=189]	INFO	o.j.p.g.GiteaNotifier$JobScheduledListener$1#run: incident-triage/PR-1 Notified

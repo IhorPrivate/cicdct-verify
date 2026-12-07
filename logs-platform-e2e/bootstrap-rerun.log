@@ -1,0 +1,10 @@
+Waiting for Gitea at http://localhost:3000 ...
+User ci-admin exists, setting the password from .env (or a new one)
+ci-admin's password has been successfully updated!
+Repository ci-admin/incident-triage exists
+Done. Gitea and Jenkins login: ci-admin / 394bee049c2ace7f18299559 (saved in platform/.env)
+Waiting for Gitea at http://localhost:3000 ...
+User ci-admin exists, setting the password from .env (or a new one)
+ci-admin's password has been successfully updated!
+Repository ci-admin/incident-triage exists
+Done. Gitea and Jenkins login: ci-admin / 5a68ab9f69ce83b05f9c00b0 (saved in platform/.env)
