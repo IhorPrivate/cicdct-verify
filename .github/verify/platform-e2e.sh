@@ -162,13 +162,17 @@ check "only finished statuses on the PR head" \
 step "bootstrap.sh re-runs: never overwrites main, the password in .env always works"
 main_sha() { gitea_api "$repo_api/branches/main" | jq -r .commit.id; }
 gitea_login() { curl -fsS -o /dev/null -u "$GITEA_ADMIN_USER:$1" "$gitea_url/api/v1/user"; }
+# Like a fresh shell: nothing from this script's environment, only what bootstrap.sh reads itself
+bootstrap_clean() { env -u GITEA_ADMIN_USER -u GITEA_ADMIN_PASSWORD -u GITEA_TOKEN -u DOCKER_GID platform/bootstrap.sh; }
 main_before=$(main_sha)
-platform/bootstrap.sh > "$log_dir/bootstrap-rerun.log" 2>&1 || fail "bootstrap.sh re-run with .env"
+bootstrap_clean > "$log_dir/bootstrap-rerun.log" 2>&1 || fail "bootstrap.sh re-run with .env"
 check "re-run with .env: main unchanged" [ "$(main_sha)" = "$main_before" ]
 check "re-run with .env: the password still logs in" gitea_login "$GITEA_ADMIN_PASSWORD"
 mv platform/.env "$(mktemp -d)/"   # outside the published logs
-platform/bootstrap.sh >> "$log_dir/bootstrap-rerun.log" 2>&1 || fail "bootstrap.sh re-run without .env"
+bootstrap_clean >> "$log_dir/bootstrap-rerun.log" 2>&1 || fail "bootstrap.sh re-run without .env"
 new_password=$(sed -n 's/^GITEA_ADMIN_PASSWORD=//p' platform/.env)
+check "re-run without .env: a new password was set" [ "$new_password" != "$GITEA_ADMIN_PASSWORD" ]
+check "re-run without .env: the old password no longer logs in" ! gitea_login "$GITEA_ADMIN_PASSWORD"
 check "re-run without .env: main unchanged" [ "$(main_sha)" = "$main_before" ]
 check "re-run without .env: the new password logs in" gitea_login "$new_password"
 
