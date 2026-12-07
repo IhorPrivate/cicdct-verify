@@ -18,7 +18,7 @@ jobs:
           node-version: '22'
       - name: build and smoke
         run: |
-          mkdir -p /tmp/logs; L=/tmp/logs; S=$L/summary.txt
+          set +e; mkdir -p /tmp/logs; L=/tmp/logs; S=$L/summary.txt
           for s in backend ai-service; do
             if [ -d $s/src/test ]; then goal=verify; else goal="package -DskipTests"; fi
             (cd $s && ./mvnw -B -ntp $goal) > $L/$s-maven.log 2>&1; echo "$s maven($goal) exit=$?" >> $S
