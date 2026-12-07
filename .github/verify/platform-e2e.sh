@@ -68,8 +68,10 @@ set -a
 . platform/.env
 set +a
 repo_api=$gitea_url/api/v1/repos/$GITEA_ADMIN_USER/incident-triage
-check "bootstrap pushed into the empty repository: main is the local HEAD" \
-    [ "$(gitea_api "$repo_api/branches/main" | jq -r .commit.id)" = "$(git rev-parse HEAD)" ]
+main_sha() { gitea_api "$repo_api/branches/main" | jq -r .commit.id; }
+main_is_head() { [ "$(main_sha)" = "$(git rev-parse HEAD)" ]; }
+# Gitea indexes a pushed branch asynchronously (HTTP 500 for a moment): allow it a minute
+check "bootstrap pushed into the empty repository: main is the local HEAD" wait_for "main in Gitea" 60 main_is_head
 
 step "Start Jenkins (image build installs the plugins)"
 (cd platform && docker compose up -d --build jenkins) || die "jenkins container"
@@ -170,7 +172,6 @@ check "only finished statuses on the PR head" \
     jq -e '[.statuses[] | .status // .state] | length > 0 and all(. != "pending")' <<< "$combined"
 
 step "bootstrap.sh re-runs: never overwrites main, the password in .env always works"
-main_sha() { gitea_api "$repo_api/branches/main" | jq -r .commit.id; }
 gitea_login() { curl -fsS -o /dev/null -u "$GITEA_ADMIN_USER:$1" "$gitea_url/api/v1/user"; }
 # Like a fresh shell: nothing from this script's environment, only what bootstrap.sh reads itself
 bootstrap_clean() { env -u GITEA_ADMIN_USER -u GITEA_ADMIN_PASSWORD -u GITEA_TOKEN -u DOCKER_GID platform/bootstrap.sh; }
