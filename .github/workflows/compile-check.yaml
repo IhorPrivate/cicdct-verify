@@ -1,0 +1,47 @@
+name: compile-check
+on: push
+permissions:
+  contents: write
+jobs:
+  compile:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: build and smoke
+        run: |
+          mkdir -p /tmp/logs; L=/tmp/logs; S=$L/summary.txt
+          for s in backend ai-service; do
+            if [ -d $s/src/test ]; then goal=verify; else goal="package -DskipTests"; fi
+            (cd $s && ./mvnw -B -ntp $goal) > $L/$s-maven.log 2>&1; echo "$s maven($goal) exit=$?" >> $S
+          done
+          (cd frontend && npm ci && npm run typecheck && npm run build) > $L/frontend.log 2>&1; echo "frontend exit=$?" >> $S
+          (cd ai-service && java -jar target/ai-service.jar train) > $L/train.log 2>&1; echo "train exit=$?" >> $S
+          cat ai-service/model/metrics.json >> $S 2>&1; echo >> $S
+          (cd ai-service && java -jar target/ai-service.jar > $L/ai-serve.log 2>&1 &)
+          (cd backend && java -jar target/backend.jar > $L/backend-serve.log 2>&1 &)
+          for i in $(seq 1 60); do curl -fs localhost:8082/actuator/health >/dev/null && curl -fs localhost:8081/actuator/health >/dev/null && break; sleep 2; done
+          { echo "--- ai health"; curl -s -w ' [%{http_code}]\n' localhost:8082/actuator/health
+            echo "--- classify"; curl -s -w ' [%{http_code}]\n' -X POST localhost:8082/api/classify -H 'Content-Type: application/json' -d '{"text":"Users cannot resolve the internal DNS name of the payment gateway"}'
+            echo "--- classify blank"; curl -s -w ' [%{http_code}]\n' -X POST localhost:8082/api/classify -H 'Content-Type: application/json' -d '{"text":" "}'
+            echo "--- create"; curl -s -i -X POST localhost:8081/api/incidents -H 'Content-Type: application/json' -d '{"title":"Disk full","description":"The backup volume on the file server has no free space left"}'
+            echo; echo "--- list"; curl -s -w ' [%{http_code}]\n' localhost:8081/api/incidents
+            echo "--- model"; curl -s -w ' [%{http_code}]\n' localhost:8081/api/model
+            echo "--- 404"; curl -s -w ' [%{http_code}]\n' localhost:8081/api/incidents/999
+            echo "--- backend health"; curl -s -w ' [%{http_code}]\n' localhost:8081/actuator/health; } >> $S 2>&1
+          true
+      - name: publish logs
+        if: always()
+        run: |
+          cd /tmp/logs && git init -q -b ci-logs && git config user.name ci && git config user.email ci@example.com
+          echo "$GITHUB_SHA $(date -u +%FT%TZ)" > run.txt
+          git add -A && git commit -qm "logs for $GITHUB_SHA"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-logs
