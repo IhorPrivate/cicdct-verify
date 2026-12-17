@@ -1,0 +1,2167 @@
+
+=== [05:45:26] Start Gitea ===
+ Image gitea/gitea:1.26 Pulling 
+ 5430853ae8b9 Pulling fs layer 0B
+ 158ce905db82 Pulling fs layer 0B
+ 6a0ac1617861 Pulling fs layer 0B
+ 66169479e384 Pulling fs layer 0B
+ 2b805271861e Pulling fs layer 0B
+ 5430853ae8b9 Downloading 4.194MB
+ 2b805271861e Download complete 0B
+ 5430853ae8b9 Downloading 41.94MB
+ 66169479e384 Downloading 4.194MB
+ 6a0ac1617861 Download complete 0B
+ 158ce905db82 Download complete 0B
+ 6a0ac1617861 Extracting 1B
+ 5430853ae8b9 Download complete 0B
+ 66169479e384 Download complete 0B
+ 6a0ac1617861 Extracting 1B
+ 0589bd5cb858 Download complete 0B
+ 6a0ac1617861 Pull complete 0B
+ 66169479e384 Extracting 1B
+ 66169479e384 Extracting 1B
+ 2b805271861e Pull complete 0B
+ 158ce905db82 Pull complete 0B
+ 5430853ae8b9 Extracting 1B
+ 66169479e384 Pull complete 0B
+ 5430853ae8b9 Extracting 1B
+ 5430853ae8b9 Extracting 1B
+ 5430853ae8b9 Extracting 1B
+ 5430853ae8b9 Pull complete 0B
+ Image gitea/gitea:1.26 Pulled 
+ Network platform_default Creating 
+ Network platform_default Created 
+ Volume platform_gitea-data Creating 
+ Volume platform_gitea-data Created 
+ Container gitea Creating 
+ Container gitea Created 
+ Container gitea Starting 
+ Container gitea Started 
+
+=== [05:45:29] Bootstrap Gitea, starting where a failed first push left off: user and EMPTY repository exist ===
+  waiting for Gitea (0s)
+New user 'ci-admin' has been successfully created!
+Waiting for Gitea at http://localhost:3000 ...
+User ci-admin exists, setting the password from .env (or a new one)
+ci-admin's password has been successfully updated!
+Repository ci-admin/incident-triage exists
+remote: . Processing 1 references        
+remote: Processed 1 references in total        
+To http://localhost:3000/ci-admin/incident-triage.git
+ * [new branch]      HEAD -> main
+Done. Gitea and Jenkins login: ci-admin / b0b6dd21e94f765528f73b6d (saved in platform/.env)
+  waiting for main in Gitea (0s)
+PASS: bootstrap pushed into the empty repository: main is the local HEAD
+
+=== [05:45:50] Start Jenkins (image build installs the plugins) ===
+ Image platform/jenkins:local Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 588B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.11kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/jenkins/jenkins:lts-jdk21
+#3 ...
+
+#4 [auth] jenkins/jenkins:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#5 [auth] library/docker:pull token for registry-1.docker.io
+#5 DONE 0.0s
+
+#6 [internal] load metadata for docker.io/library/docker:cli
+#6 ...
+
+#3 [internal] load metadata for docker.io/jenkins/jenkins:lts-jdk21
+#3 DONE 0.8s
+
+#6 [internal] load metadata for docker.io/library/docker:cli
+#6 DONE 0.8s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 2B done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 2.21kB done
+#8 DONE 0.0s
+
+#9 [stage-0 1/8] FROM docker.io/jenkins/jenkins:lts-jdk21@sha256:161ec15b027ea80911256552191034bf2aaede1aa39dd06ca1fef60d9b585be5
+#9 resolve docker.io/jenkins/jenkins:lts-jdk21@sha256:161ec15b027ea80911256552191034bf2aaede1aa39dd06ca1fef60d9b585be5 done
+#9 DONE 0.1s
+
+#10 FROM docker.io/library/docker:cli@sha256:cc8dfc3346c62e18fef4a763004e6a4a09edbe23c2796b5a531bc416fea27439
+#10 resolve docker.io/library/docker:cli@sha256:cc8dfc3346c62e18fef4a763004e6a4a09edbe23c2796b5a531bc416fea27439 done
+#10 sha256:cea192cd8a993b49faae9ce21d3f2c7989dc42d14390a6aac216d7d3da6cb144 112B / 112B 0.1s done
+#10 sha256:115fa98e1dbece30ea9f28bceb84ac3aab399feaee5104f3a42d4aca11b2bcaa 1.01kB / 1.01kB 0.1s done
+#10 sha256:4b39c762daae8d2d24e341c0a8dad713463d7e65e1ec6890a7d76d45529f4045 11.85MB / 11.85MB 0.3s done
+#10 sha256:6c6bb1d036a36911c3f2d25ba112e4cd90ea1c9828027540b4924ae8d2fd6c5c 537B / 537B 0.2s done
+#10 sha256:3872be361f136e4c5457a456e0a0c04b5fdc2c010073cf16426778eb0ead1b10 0B / 24.05MB 0.2s
+#10 sha256:3872be361f136e4c5457a456e0a0c04b5fdc2c010073cf16426778eb0ead1b10 24.05MB / 24.05MB 0.3s done
+#10 sha256:8ace60afa32652585cbce02336959b37d238d481edc68035f749976a2c31fbc0 464B / 464B 0.1s done
+#10 sha256:d93431a2b4dbcbe6c54ef8006e76c5f21fad9ac936aac5e230c04c9e0bc27b8b 11.28MB / 11.28MB 0.2s done
+#10 sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1 3.87MB / 3.87MB 0.1s done
+#10 extracting sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1
+#10 extracting sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1 0.1s done
+#10 sha256:5c41fb06268a90a057fddfa5ce39e666631c1412ade117818818623e61f26667 8.57MB / 8.57MB 0.1s done
+#10 extracting sha256:5c41fb06268a90a057fddfa5ce39e666631c1412ade117818818623e61f26667
+#10 extracting sha256:5c41fb06268a90a057fddfa5ce39e666631c1412ade117818818623e61f26667 0.1s done
+#10 extracting sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 done
+#10 extracting sha256:8ace60afa32652585cbce02336959b37d238d481edc68035f749976a2c31fbc0 done
+#10 extracting sha256:d93431a2b4dbcbe6c54ef8006e76c5f21fad9ac936aac5e230c04c9e0bc27b8b
+#10 extracting sha256:d93431a2b4dbcbe6c54ef8006e76c5f21fad9ac936aac5e230c04c9e0bc27b8b 0.2s done
+#10 DONE 0.9s
+
+#9 [stage-0 1/8] FROM docker.io/jenkins/jenkins:lts-jdk21@sha256:161ec15b027ea80911256552191034bf2aaede1aa39dd06ca1fef60d9b585be5
+#9 sha256:79c032990002e30998cea99f0cdf0f370fe66043be7da3a0d2266b46443e2689 391B / 391B 0.1s done
+#9 sha256:910e8e656100d1f9d600682a6c338606d1d2d942cba33602c36a13d3a50bd590 1.29kB / 1.29kB 0.1s done
+#9 sha256:45aa6e0a51af794264cbb882499269913866927d5f1efe49690447632afafb8a 2.71kB / 2.71kB 0.1s done
+#9 sha256:a6dd1c05fbba4f9028078a11f143cbb625d2408921eb8207bfa1dd1ad301276f 33.55MB / 49.41MB 0.3s
+#9 sha256:148574c5c1ad7c0ead78a7e9b67e763941e014551c027a2dfe35706ccba0af5d 11.53MB / 53.92MB 0.3s
+#9 sha256:693ec166f2a997b8649cceb79fb93168e278cdd86889874382ae8a50f9f220eb 18.87MB / 72.36MB 0.3s
+#9 sha256:071cbf5e24b4c7232fabb26cb5387cecf698165c0ffab2f45356675eec450fcc 6.58MB / 6.58MB 0.2s done
+#9 sha256:a6dd1c05fbba4f9028078a11f143cbb625d2408921eb8207bfa1dd1ad301276f 49.41MB / 49.41MB 0.4s done
+#9 sha256:148574c5c1ad7c0ead78a7e9b67e763941e014551c027a2dfe35706ccba0af5d 40.89MB / 53.92MB 0.5s
+#9 sha256:693ec166f2a997b8649cceb79fb93168e278cdd86889874382ae8a50f9f220eb 57.67MB / 72.36MB 0.5s
+#9 sha256:e4abba0072b01a1368bfafd078906e61955815e98c49144e8922fba9e00c57af 184B / 184B 0.1s done
+#9 extracting sha256:a6dd1c05fbba4f9028078a11f143cbb625d2408921eb8207bfa1dd1ad301276f
+#9 sha256:dd87087cb19787eae0639024609047ff80997262f2c60986004ed6f2b33f710f 188B / 188B 0.1s done
+#9 sha256:45d5f38eebe72a4f498b741c1bce74e11886cb4dee98387edc52c2386f66d63c 1.23kB / 1.23kB 0.1s done
+#9 sha256:148574c5c1ad7c0ead78a7e9b67e763941e014551c027a2dfe35706ccba0af5d 53.92MB / 53.92MB 0.5s done
+#9 sha256:693ec166f2a997b8649cceb79fb93168e278cdd86889874382ae8a50f9f220eb 72.36MB / 72.36MB 0.5s done
+#9 sha256:ca840ec633acd72525c25eed93169e247b70cfa27cdb57ff18260591d18f798d 2.10MB / 5.63MB 0.2s
+#9 sha256:ca840ec633acd72525c25eed93169e247b70cfa27cdb57ff18260591d18f798d 5.63MB / 5.63MB 0.2s done
+#9 sha256:2118bec983eeb3dc2317c86bcbc7435e7fd8a3f7a6e08eee58140a717d910050 59.19MB / 59.19MB 0.3s
+#9 ...
+
+#10 FROM docker.io/library/docker:cli@sha256:cc8dfc3346c62e18fef4a763004e6a4a09edbe23c2796b5a531bc416fea27439
+#10 extracting sha256:3872be361f136e4c5457a456e0a0c04b5fdc2c010073cf16426778eb0ead1b10 0.4s done
+#10 extracting sha256:4b39c762daae8d2d24e341c0a8dad713463d7e65e1ec6890a7d76d45529f4045 0.1s done
+#10 DONE 1.5s
+
+#9 [stage-0 1/8] FROM docker.io/jenkins/jenkins:lts-jdk21@sha256:161ec15b027ea80911256552191034bf2aaede1aa39dd06ca1fef60d9b585be5
+#9 sha256:2118bec983eeb3dc2317c86bcbc7435e7fd8a3f7a6e08eee58140a717d910050 59.19MB / 59.19MB 0.3s done
+#9 ...
+
+#10 FROM docker.io/library/docker:cli@sha256:cc8dfc3346c62e18fef4a763004e6a4a09edbe23c2796b5a531bc416fea27439
+#10 extracting sha256:6c6bb1d036a36911c3f2d25ba112e4cd90ea1c9828027540b4924ae8d2fd6c5c done
+#10 extracting sha256:115fa98e1dbece30ea9f28bceb84ac3aab399feaee5104f3a42d4aca11b2bcaa done
+#10 extracting sha256:cea192cd8a993b49faae9ce21d3f2c7989dc42d14390a6aac216d7d3da6cb144 done
+#10 DONE 1.5s
+
+#9 [stage-0 1/8] FROM docker.io/jenkins/jenkins:lts-jdk21@sha256:161ec15b027ea80911256552191034bf2aaede1aa39dd06ca1fef60d9b585be5
+#9 extracting sha256:a6dd1c05fbba4f9028078a11f143cbb625d2408921eb8207bfa1dd1ad301276f 0.8s done
+#9 DONE 1.7s
+
+#9 [stage-0 1/8] FROM docker.io/jenkins/jenkins:lts-jdk21@sha256:161ec15b027ea80911256552191034bf2aaede1aa39dd06ca1fef60d9b585be5
+#9 extracting sha256:2118bec983eeb3dc2317c86bcbc7435e7fd8a3f7a6e08eee58140a717d910050
+#9 extracting sha256:2118bec983eeb3dc2317c86bcbc7435e7fd8a3f7a6e08eee58140a717d910050 0.7s done
+#9 DONE 2.3s
+
+#9 [stage-0 1/8] FROM docker.io/jenkins/jenkins:lts-jdk21@sha256:161ec15b027ea80911256552191034bf2aaede1aa39dd06ca1fef60d9b585be5
+#9 extracting sha256:ca840ec633acd72525c25eed93169e247b70cfa27cdb57ff18260591d18f798d 0.1s done
+#9 extracting sha256:45d5f38eebe72a4f498b741c1bce74e11886cb4dee98387edc52c2386f66d63c done
+#9 extracting sha256:e4abba0072b01a1368bfafd078906e61955815e98c49144e8922fba9e00c57af done
+#9 extracting sha256:dd87087cb19787eae0639024609047ff80997262f2c60986004ed6f2b33f710f done
+#9 extracting sha256:071cbf5e24b4c7232fabb26cb5387cecf698165c0ffab2f45356675eec450fcc 0.0s done
+#9 extracting sha256:693ec166f2a997b8649cceb79fb93168e278cdd86889874382ae8a50f9f220eb
+#9 extracting sha256:693ec166f2a997b8649cceb79fb93168e278cdd86889874382ae8a50f9f220eb 0.4s done
+#9 DONE 2.8s
+
+#9 [stage-0 1/8] FROM docker.io/jenkins/jenkins:lts-jdk21@sha256:161ec15b027ea80911256552191034bf2aaede1aa39dd06ca1fef60d9b585be5
+#9 extracting sha256:148574c5c1ad7c0ead78a7e9b67e763941e014551c027a2dfe35706ccba0af5d 0.1s done
+#9 extracting sha256:45aa6e0a51af794264cbb882499269913866927d5f1efe49690447632afafb8a done
+#9 extracting sha256:910e8e656100d1f9d600682a6c338606d1d2d942cba33602c36a13d3a50bd590 done
+#9 extracting sha256:79c032990002e30998cea99f0cdf0f370fe66043be7da3a0d2266b46443e2689 done
+#9 DONE 2.9s
+
+#11 [stage-0 2/8] RUN apt-get update && apt-get install -y --no-install-recommends curl jq     && rm -rf /var/lib/apt/lists/*
+#11 0.117 Get:1 http://deb.debian.org/debian trixie InRelease [140 kB]
+#11 0.140 Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+#11 0.149 Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+#11 0.158 Get:4 http://deb.debian.org/debian trixie/main amd64 Packages [9679 kB]
+#11 0.213 Get:5 http://deb.debian.org/debian trixie-updates/main amd64 Packages [1108 B]
+#11 0.230 Get:6 http://deb.debian.org/debian-security trixie-security/main amd64 Packages [331 kB]
+#11 0.798 Fetched 10.2 MB in 1s (14.6 MB/s)
+#11 0.798 Reading package lists...
+#11 1.179 Reading package lists...
+#11 1.559 Building dependency tree...
+#11 1.630 Reading state information...
+#11 1.748 curl is already the newest version (8.14.1-2+deb13u7).
+#11 1.748 The following additional packages will be installed:
+#11 1.748   libjq1 libonig5
+#11 1.780 The following NEW packages will be installed:
+#11 1.781   jq libjq1 libonig5
+#11 1.812 0 upgraded, 3 newly installed, 0 to remove and 10 not upgraded.
+#11 1.812 Need to get 436 kB of archives.
+#11 1.812 After this operation, 1271 kB of additional disk space will be used.
+#11 1.812 Get:1 http://deb.debian.org/debian trixie/main amd64 libonig5 amd64 6.9.9-1+b1 [189 kB]
+#11 1.841 Get:2 http://deb.debian.org/debian trixie/main amd64 libjq1 amd64 1.7.1-6+deb13u4 [168 kB]
+#11 1.843 Get:3 http://deb.debian.org/debian trixie/main amd64 jq amd64 1.7.1-6+deb13u4 [78.9 kB]
+#11 1.924 debconf: unable to initialize frontend: Dialog
+#11 1.924 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#11 1.924 debconf: falling back to frontend: Readline
+#11 1.929 debconf: unable to initialize frontend: Readline
+#11 1.929 debconf: (This frontend requires a controlling tty.)
+#11 1.929 debconf: falling back to frontend: Teletype
+#11 1.932 debconf: unable to initialize frontend: Teletype
+#11 1.932 debconf: (This frontend requires a controlling tty.)
+#11 1.932 debconf: falling back to frontend: Noninteractive
+#11 2.317 Fetched 436 kB in 0s (7196 kB/s)
+#11 2.325 Selecting previously unselected package libonig5:amd64.
+#11 2.325 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 9621 files and directories currently installed.)
+#11 2.329 Preparing to unpack .../libonig5_6.9.9-1+b1_amd64.deb ...
+#11 2.330 Unpacking libonig5:amd64 (6.9.9-1+b1) ...
+#11 2.345 Selecting previously unselected package libjq1:amd64.
+#11 2.346 Preparing to unpack .../libjq1_1.7.1-6+deb13u4_amd64.deb ...
+#11 2.346 Unpacking libjq1:amd64 (1.7.1-6+deb13u4) ...
+#11 2.359 Selecting previously unselected package jq.
+#11 2.360 Preparing to unpack .../jq_1.7.1-6+deb13u4_amd64.deb ...
+#11 2.360 Unpacking jq (1.7.1-6+deb13u4) ...
+#11 2.371 Setting up libonig5:amd64 (6.9.9-1+b1) ...
+#11 2.372 Setting up libjq1:amd64 (1.7.1-6+deb13u4) ...
+#11 2.373 Setting up jq (1.7.1-6+deb13u4) ...
+#11 2.374 Processing triggers for libc-bin (2.41-12+deb13u4) ...
+#11 DONE 4.0s
+
+#12 [stage-0 3/8] COPY --from=docker:cli /usr/local/bin/docker /usr/local/bin/docker
+#12 DONE 0.2s
+
+#13 [stage-0 4/8] COPY --from=docker:cli /usr/local/libexec/docker/cli-plugins /usr/local/libexec/docker/cli-plugins
+#13 DONE 0.5s
+
+#14 [stage-0 5/8] RUN docker --version && docker compose version && docker buildx version
+#14 0.089 Docker version 29.10.2, build 57d3ebd
+#14 0.116 Docker Compose version v5.8.1
+#14 0.153 github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25
+#14 DONE 0.2s
+
+#15 [stage-0 6/8] COPY --chown=jenkins:jenkins plugins.txt /usr/share/jenkins/ref/plugins.txt
+#15 DONE 0.0s
+
+#16 [stage-0 7/8] RUN jenkins-plugin-cli -f /usr/share/jenkins/ref/plugins.txt
+#16 7.517 Done
+#16 DONE 7.6s
+
+#17 [stage-0 8/8] COPY casc.yaml /usr/share/jenkins/casc.yaml
+#17 DONE 0.0s
+
+#18 exporting to image
+#18 exporting layers
+#18 exporting layers 3.2s done
+#18 exporting manifest sha256:ef4c267269bec42353decf07b75564971e3db941c556cbe5ac0c46c78cc23ad1 done
+#18 exporting config sha256:46fd6d4d2671f13162631241da319eb7d8a5897b284bf5dd8eb9c219fc120b51 done
+#18 exporting attestation manifest sha256:951b6db2b33f26775cc6e7161c2e98cc8977de11dd28b5849a93149f1a7452c7 done
+#18 exporting manifest list sha256:f3415200161af5bae8f0abc99b684736c485281321bd3bb36cef8b811d7f481c done
+#18 naming to docker.io/platform/jenkins:local done
+#18 unpacking to docker.io/platform/jenkins:local
+#18 unpacking to docker.io/platform/jenkins:local 0.6s done
+#18 DONE 3.8s
+
+#19 resolving provenance for metadata file
+#19 DONE 0.0s
+ Image platform/jenkins:local Built 
+ Volume platform_jenkins-home Creating 
+ Volume platform_jenkins-home Created 
+ Container gitea Running 
+ Container jenkins Creating 
+ Container jenkins Created 
+ Container jenkins Starting 
+ Container jenkins Started 
+  waiting for Jenkins (0s)
+PASS: Jenkins is up and the multibranch job exists
+PASS: Jenkins registered a webhook in Gitea
+
+=== [05:46:21] Open a pull request with a harmless data change ===
+Switched to a new branch 'e2e-1797486326'
+remote: 
+remote: Create a new pull request for 'e2e-1797486326':        
+remote:   http://localhost:3000/ci-admin/incident-triage/pulls/new/e2e-1797486326        
+remote: 
+remote: . Processing 1 references        
+remote: Processed 1 references in total        
+To http://localhost:3000/ci-admin/incident-triage.git
+ * [new branch]      e2e-1797486326 -> e2e-1797486326
+Pull request #1 opened
+
+=== [05:46:21] Wait for Jenkins build PR-1 #1 (up to 60 min) ===
+  [05:46:22] PR-1 #1: not started
+  [05:46:52] PR-1 #1: BUILDING
+  [05:47:22] PR-1 #1: BUILDING
+  [05:47:52] PR-1 #1: BUILDING
+  [05:48:22] PR-1 #1: BUILDING
+  [05:48:52] PR-1 #1: SUCCESS
+----- PR-1 #1 console log -----
+Pull request #1 opened
+Looking up repository ci-admin/incident-triage
+Querying the current revision of pull request #1...
+Current revision of pull request #1 is 86e822c21babd9e5295dcadc768c1c0ad557d633
+Obtained Jenkinsfile from 86e822c21babd9e5295dcadc768c1c0ad557d633
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/incident-triage_PR-1
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+The recommended git tool is: NONE
+using credential gitea-token
+Cloning the remote Git repository
+Cloning with configured refspecs honoured and without tags
+Cloning repository http://gitea:3000/ci-admin/incident-triage.git
+ > git init /var/jenkins_home/workspace/incident-triage_PR-1 # timeout=10
+Fetching upstream changes from http://gitea:3000/ci-admin/incident-triage.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+using GIT_ASKPASS to set credentials Gitea API token (written by bootstrap.sh)
+ > git fetch --no-tags --force --progress -- http://gitea:3000/ci-admin/incident-triage.git +refs/pull/1/head:refs/remotes/origin/PR-1 # timeout=10
+ > git config remote.origin.url http://gitea:3000/ci-admin/incident-triage.git # timeout=10
+ > git config --add remote.origin.fetch +refs/pull/1/head:refs/remotes/origin/PR-1 # timeout=10
+ > git config remote.origin.url http://gitea:3000/ci-admin/incident-triage.git # timeout=10
+Fetching without tags
+Fetching upstream changes from http://gitea:3000/ci-admin/incident-triage.git
+using GIT_ASKPASS to set credentials Gitea API token (written by bootstrap.sh)
+ > git fetch --no-tags --force --progress -- http://gitea:3000/ci-admin/incident-triage.git +refs/pull/1/head:refs/remotes/origin/PR-1 # timeout=10
+Checking out Revision 86e822c21babd9e5295dcadc768c1c0ad557d633 (e2e-1797486326)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 86e822c21babd9e5295dcadc768c1c0ad557d633 # timeout=10
+Commit message: "e2e: add a training example"
+First time build. Skipping changelog.
+[Gitea] Notifying pull request build status: PENDING Build started...
+[Gitea] Notified
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] timeout
+[2026-12-17T05:46:34.966Z] Timeout set to expire in 1 hr 0 min
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (CI)
+[Pipeline] sh
+[2026-12-17T05:46:35.276Z] + docker build --target test backend
+[2026-12-17T05:46:35.527Z] #0 building with "default" instance using docker driver
+[2026-12-17T05:46:35.527Z] 
+[2026-12-17T05:46:35.527Z] #1 [internal] load build definition from Dockerfile
+[2026-12-17T05:46:35.527Z] #1 transferring dockerfile: 1.23kB done
+[2026-12-17T05:46:35.527Z] #1 DONE 0.0s
+[2026-12-17T05:46:35.527Z] 
+[2026-12-17T05:46:35.527Z] #2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+[2026-12-17T05:46:36.078Z] #2 DONE 0.7s
+[2026-12-17T05:46:36.078Z] 
+[2026-12-17T05:46:36.078Z] #3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+[2026-12-17T05:46:36.078Z] #3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 done
+[2026-12-17T05:46:36.078Z] #3 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 15.19MB / 15.19MB 0.1s done
+[2026-12-17T05:46:36.328Z] #3 extracting sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 0.1s done
+[2026-12-17T05:46:36.328Z] #3 DONE 0.3s
+[2026-12-17T05:46:36.579Z] 
+[2026-12-17T05:46:36.579Z] #4 [internal] load metadata for docker.io/library/eclipse-temurin:25-jdk
+[2026-12-17T05:46:37.129Z] #4 DONE 0.7s
+[2026-12-17T05:46:37.129Z] 
+[2026-12-17T05:46:37.129Z] #5 [internal] load .dockerignore
+[2026-12-17T05:46:37.130Z] #5 transferring context: 155B done
+[2026-12-17T05:46:37.130Z] #5 DONE 0.0s
+[2026-12-17T05:46:37.130Z] 
+[2026-12-17T05:46:37.130Z] #6 [internal] load build context
+[2026-12-17T05:46:37.130Z] #6 transferring context: 55.95kB done
+[2026-12-17T05:46:37.130Z] #6 DONE 0.0s
+[2026-12-17T05:46:37.130Z] 
+[2026-12-17T05:46:37.130Z] #7 [build 1/6] FROM docker.io/library/eclipse-temurin:25-jdk@sha256:a3004be8af9de358fb952d3535a3c3475d16d32430b9dff29f91a6fb8f9c8677
+[2026-12-17T05:46:37.130Z] #7 resolve docker.io/library/eclipse-temurin:25-jdk@sha256:a3004be8af9de358fb952d3535a3c3475d16d32430b9dff29f91a6fb8f9c8677 done
+[2026-12-17T05:46:37.130Z] #7 sha256:3437706dd8a54043225b54398a8b49e4e992c9f73c37e611f9838b5312bf0a43 2.46kB / 2.46kB 0.1s done
+[2026-12-17T05:46:37.380Z] #7 sha256:061e132f606220c8d42ae98242ab863bbc69f6f6c8c843fe203da74664d22264 407B / 407B 0.1s done
+[2026-12-17T05:46:37.380Z] #7 sha256:d627c6cd40c82281880435422a2d3dab09b2c8beec4fbda1e5c24122ebf01b77 0B / 92.74MB 0.2s
+[2026-12-17T05:46:37.380Z] #7 sha256:fd084133ce32f16284de9158b0ec183b9511cf3361ee55591e0d762b184bd6fd 0B / 16.08MB 0.2s
+[2026-12-17T05:46:37.380Z] #7 sha256:07873f573b71b12308b6c7fe38318dd9970613a2c6bc77b3bfe5cb60a7bee04f 0B / 42.17MB 0.2s
+[2026-12-17T05:46:37.380Z] #7 sha256:d627c6cd40c82281880435422a2d3dab09b2c8beec4fbda1e5c24122ebf01b77 19.92MB / 92.74MB 0.3s
+[2026-12-17T05:46:37.380Z] #7 sha256:fd084133ce32f16284de9158b0ec183b9511cf3361ee55591e0d762b184bd6fd 16.08MB / 16.08MB 0.3s done
+[2026-12-17T05:46:37.631Z] #7 sha256:d627c6cd40c82281880435422a2d3dab09b2c8beec4fbda1e5c24122ebf01b77 68.16MB / 92.74MB 0.5s
+[2026-12-17T05:46:37.631Z] #7 sha256:07873f573b71b12308b6c7fe38318dd9970613a2c6bc77b3bfe5cb60a7bee04f 42.17MB / 42.17MB 0.3s done
+[2026-12-17T05:46:37.631Z] #7 extracting sha256:07873f573b71b12308b6c7fe38318dd9970613a2c6bc77b3bfe5cb60a7bee04f
+[2026-12-17T05:46:37.631Z] #7 sha256:d627c6cd40c82281880435422a2d3dab09b2c8beec4fbda1e5c24122ebf01b77 92.74MB / 92.74MB 0.6s done
+[2026-12-17T05:46:38.182Z] #7 extracting sha256:07873f573b71b12308b6c7fe38318dd9970613a2c6bc77b3bfe5cb60a7bee04f 0.6s done
+[2026-12-17T05:46:38.182Z] #7 DONE 1.1s
+[2026-12-17T05:46:38.433Z] 
+[2026-12-17T05:46:38.433Z] #7 [build 1/6] FROM docker.io/library/eclipse-temurin:25-jdk@sha256:a3004be8af9de358fb952d3535a3c3475d16d32430b9dff29f91a6fb8f9c8677
+[2026-12-17T05:46:38.433Z] #7 extracting sha256:061e132f606220c8d42ae98242ab863bbc69f6f6c8c843fe203da74664d22264 done
+[2026-12-17T05:46:38.433Z] #7 extracting sha256:fd084133ce32f16284de9158b0ec183b9511cf3361ee55591e0d762b184bd6fd
+[2026-12-17T05:46:38.433Z] #7 extracting sha256:fd084133ce32f16284de9158b0ec183b9511cf3361ee55591e0d762b184bd6fd 0.2s done
+[2026-12-17T05:46:38.433Z] #7 DONE 1.3s
+[2026-12-17T05:46:38.433Z] 
+[2026-12-17T05:46:38.433Z] #7 [build 1/6] FROM docker.io/library/eclipse-temurin:25-jdk@sha256:a3004be8af9de358fb952d3535a3c3475d16d32430b9dff29f91a6fb8f9c8677
+[2026-12-17T05:46:38.433Z] #7 extracting sha256:d627c6cd40c82281880435422a2d3dab09b2c8beec4fbda1e5c24122ebf01b77
+[2026-12-17T05:46:39.345Z] #7 extracting sha256:d627c6cd40c82281880435422a2d3dab09b2c8beec4fbda1e5c24122ebf01b77 0.9s done
+[2026-12-17T05:46:39.345Z] #7 DONE 2.2s
+[2026-12-17T05:46:39.345Z] 
+[2026-12-17T05:46:39.345Z] #7 [build 1/6] FROM docker.io/library/eclipse-temurin:25-jdk@sha256:a3004be8af9de358fb952d3535a3c3475d16d32430b9dff29f91a6fb8f9c8677
+[2026-12-17T05:46:39.345Z] #7 extracting sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 done
+[2026-12-17T05:46:39.345Z] #7 extracting sha256:3437706dd8a54043225b54398a8b49e4e992c9f73c37e611f9838b5312bf0a43 done
+[2026-12-17T05:46:39.345Z] #7 DONE 2.2s
+[2026-12-17T05:46:39.345Z] 
+[2026-12-17T05:46:39.345Z] #8 [build 2/6] WORKDIR /src
+[2026-12-17T05:46:40.257Z] #8 DONE 0.9s
+[2026-12-17T05:46:40.257Z] 
+[2026-12-17T05:46:40.257Z] #9 [build 3/6] COPY mvnw pom.xml ./
+[2026-12-17T05:46:40.257Z] #9 DONE 0.0s
+[2026-12-17T05:46:40.257Z] 
+[2026-12-17T05:46:40.257Z] #10 [build 4/6] COPY .mvn .mvn
+[2026-12-17T05:46:40.257Z] #10 DONE 0.0s
+[2026-12-17T05:46:40.257Z] 
+[2026-12-17T05:46:40.257Z] #11 [build 5/6] COPY src src
+[2026-12-17T05:46:40.257Z] #11 DONE 0.0s
+[2026-12-17T05:46:40.257Z] 
+[2026-12-17T05:46:40.257Z] #12 [build 6/6] RUN --mount=type=cache,target=/root/.m2 ./mvnw -B -ntp package -DskipTests
+[2026-12-17T05:46:42.120Z] #12 1.970 [INFO] Scanning for projects...
+[2026-12-17T05:46:42.671Z] #12 2.516 [INFO] Loaded 24926 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[2026-12-17T05:46:44.533Z] #12 3.949 [INFO] 
+[2026-12-17T05:46:44.533Z] #12 3.949 [INFO] ---------------------< com.example.triage:backend >---------------------
+[2026-12-17T05:46:44.533Z] #12 3.949 [INFO] Building incident-triage-backend 0.0.1-SNAPSHOT
+[2026-12-17T05:46:44.533Z] #12 3.949 [INFO]   from pom.xml
+[2026-12-17T05:46:44.533Z] #12 3.949 [INFO] --------------------------------[ jar ]---------------------------------
+[2026-12-17T05:46:45.877Z] #12 5.490 [INFO] 
+[2026-12-17T05:46:45.877Z] #12 5.490 [INFO] --- jacoco:0.8.14:prepare-agent (prepare-agent) @ backend ---
+[2026-12-17T05:46:46.428Z] #12 6.189 [INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[2026-12-17T05:46:46.678Z] #12 6.508 [INFO] argLine set to -javaagent:/root/.m2/repository/org/jacoco/org.jacoco.agent/0.8.14/org.jacoco.agent-0.8.14-runtime.jar=destfile=/src/target/jacoco.exec,excludes=com/example/triage/backend/BackendApplication.class
+[2026-12-17T05:46:46.929Z] #12 6.508 [INFO] 
+[2026-12-17T05:46:46.929Z] #12 6.508 [INFO] --- resources:3.5.0:resources (default-resources) @ backend ---
+[2026-12-17T05:46:46.929Z] #12 6.744 [INFO] Copying 1 resource from src/main/resources to target/classes
+[2026-12-17T05:46:47.180Z] #12 6.750 [INFO] Copying 0 resource from src/main/resources to target/classes
+[2026-12-17T05:46:47.180Z] #12 6.751 [INFO] 
+[2026-12-17T05:46:47.180Z] #12 6.751 [INFO] --- compiler:3.15.0:compile (default-compile) @ backend ---
+[2026-12-17T05:46:47.180Z] #12 7.056 [INFO] Recompiling the module because of changed source code.
+[2026-12-17T05:46:47.431Z] #12 7.062 [INFO] Compiling 16 source files with javac [debug parameters release 25] to target/classes
+[2026-12-17T05:46:47.982Z] #12 7.633 [INFO] 
+[2026-12-17T05:46:47.984Z] #12 7.633 [INFO] --- resources:3.5.0:testResources (default-testResources) @ backend ---
+[2026-12-17T05:46:47.984Z] #12 7.638 [INFO] skip non existing resourceDirectory /src/src/test/resources
+[2026-12-17T05:46:47.984Z] #12 7.638 [INFO] 
+[2026-12-17T05:46:47.984Z] #12 7.639 [INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ backend ---
+[2026-12-17T05:46:47.984Z] #12 7.644 [INFO] Recompiling the module because of changed dependency.
+[2026-12-17T05:46:47.984Z] #12 7.645 [INFO] Compiling 8 source files with javac [debug parameters release 25] to target/test-classes
+[2026-12-17T05:46:48.236Z] #12 8.054 [INFO] 
+[2026-12-17T05:46:48.236Z] #12 8.054 [INFO] --- surefire:3.5.6:test (default-test) @ backend ---
+[2026-12-17T05:46:48.486Z] #12 8.339 [INFO] Tests are skipped.
+[2026-12-17T05:46:48.486Z] #12 8.339 [INFO] 
+[2026-12-17T05:46:48.486Z] #12 8.339 [INFO] --- jar:3.5.1:jar (default-jar) @ backend ---
+[2026-12-17T05:46:49.037Z] #12 8.757 [INFO] Building jar: /src/target/backend.jar
+[2026-12-17T05:46:49.038Z] #12 8.783 [INFO] 
+[2026-12-17T05:46:49.038Z] #12 8.783 [INFO] --- spring-boot:4.1.3:repackage (repackage) @ backend ---
+[2026-12-17T05:46:50.381Z] #12 10.06 [INFO] Loaded 50 auto-discovered prefixes for remote repository ow2-snapshot (prefixes-ow2-snapshot.txt)
+[2026-12-17T05:46:50.632Z] #12 10.35 [INFO] Replacing main artifact /src/target/backend.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[2026-12-17T05:46:50.632Z] #12 10.35 [INFO] The original artifact has been renamed to /src/target/backend.jar.original
+[2026-12-17T05:46:50.632Z] #12 10.35 [INFO] ------------------------------------------------------------------------
+[2026-12-17T05:46:50.632Z] #12 10.35 [INFO] BUILD SUCCESS
+[2026-12-17T05:46:50.632Z] #12 10.35 [INFO] ------------------------------------------------------------------------
+[2026-12-17T05:46:50.632Z] #12 10.35 [INFO] Total time:  8.406 s
+[2026-12-17T05:46:50.632Z] #12 10.35 [INFO] Finished at: 2026-12-17T05:46:50Z
+[2026-12-17T05:46:50.632Z] #12 10.35 [INFO] ------------------------------------------------------------------------
+[2026-12-17T05:46:50.883Z] #12 DONE 10.4s
+[2026-12-17T05:46:50.883Z] 
+[2026-12-17T05:46:50.883Z] #13 [test 1/1] RUN --mount=type=cache,target=/root/.m2 ./mvnw -B -ntp verify
+[2026-12-17T05:46:51.795Z] #13 1.015 [INFO] Scanning for projects...
+[2026-12-17T05:46:51.795Z] #13 1.121 [INFO] Loaded 24926 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[2026-12-17T05:46:52.046Z] #13 1.313 [INFO] 
+[2026-12-17T05:46:52.046Z] #13 1.313 [INFO] ---------------------< com.example.triage:backend >---------------------
+[2026-12-17T05:46:52.046Z] #13 1.313 [INFO] Building incident-triage-backend 0.0.1-SNAPSHOT
+[2026-12-17T05:46:52.046Z] #13 1.313 [INFO]   from pom.xml
+[2026-12-17T05:46:52.046Z] #13 1.313 [INFO] --------------------------------[ jar ]---------------------------------
+[2026-12-17T05:46:52.301Z] #13 1.600 [INFO] 
+[2026-12-17T05:46:52.301Z] #13 1.600 [INFO] --- jacoco:0.8.14:prepare-agent (prepare-agent) @ backend ---
+[2026-12-17T05:46:52.551Z] #13 1.634 [INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[2026-12-17T05:46:53.103Z] #13 2.439 [INFO] argLine set to -javaagent:/root/.m2/repository/org/jacoco/org.jacoco.agent/0.8.14/org.jacoco.agent-0.8.14-runtime.jar=destfile=/src/target/jacoco.exec,excludes=com/example/triage/backend/BackendApplication.class
+[2026-12-17T05:46:53.354Z] #13 2.439 [INFO] 
+[2026-12-17T05:46:53.354Z] #13 2.439 [INFO] --- resources:3.5.0:resources (default-resources) @ backend ---
+[2026-12-17T05:46:53.354Z] #13 2.502 [INFO] Copying 1 resource from src/main/resources to target/classes
+[2026-12-17T05:46:53.354Z] #13 2.512 [INFO] Copying 0 resource from src/main/resources to target/classes
+[2026-12-17T05:46:53.354Z] #13 2.512 [INFO] 
+[2026-12-17T05:46:53.354Z] #13 2.512 [INFO] --- compiler:3.15.0:compile (default-compile) @ backend ---
+[2026-12-17T05:46:53.354Z] #13 2.602 [INFO] Nothing to compile - all classes are up to date.
+[2026-12-17T05:46:53.354Z] #13 2.604 [INFO] 
+[2026-12-17T05:46:53.354Z] #13 2.604 [INFO] --- resources:3.5.0:testResources (default-testResources) @ backend ---
+[2026-12-17T05:46:53.354Z] #13 2.606 [INFO] skip non existing resourceDirectory /src/src/test/resources
+[2026-12-17T05:46:53.354Z] #13 2.606 [INFO] 
+[2026-12-17T05:46:53.354Z] #13 2.606 [INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ backend ---
+[2026-12-17T05:46:53.354Z] #13 2.615 [INFO] Nothing to compile - all classes are up to date.
+[2026-12-17T05:46:53.354Z] #13 2.615 [INFO] 
+[2026-12-17T05:46:53.354Z] #13 2.615 [INFO] --- surefire:3.5.6:test (default-test) @ backend ---
+[2026-12-17T05:46:53.354Z] #13 2.716 [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[2026-12-17T05:46:53.904Z] #13 3.156 [INFO] 
+[2026-12-17T05:46:53.904Z] #13 3.156 [INFO] -------------------------------------------------------
+[2026-12-17T05:46:53.904Z] #13 3.156 [INFO]  T E S T S
+[2026-12-17T05:46:53.904Z] #13 3.156 [INFO] -------------------------------------------------------
+[2026-12-17T05:46:54.816Z] #13 4.089 [INFO] Running com.example.triage.backend.config.AiClientPropertiesTest
+[2026-12-17T05:46:54.816Z] #13 4.288 [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.170 s -- in com.example.triage.backend.config.AiClientPropertiesTest
+[2026-12-17T05:46:55.067Z] #13 4.293 [INFO] Running com.example.triage.backend.controller.IncidentControllerTest
+[2026-12-17T05:46:55.317Z] #13 4.598 05:46:55.080 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.example.triage.backend.controller.IncidentControllerTest]: IncidentControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+[2026-12-17T05:46:55.568Z] #13 4.797 05:46:55.245 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.example.triage.backend.BackendApplication for test class com.example.triage.backend.controller.IncidentControllerTest
+[2026-12-17T05:46:55.568Z] #13 4.899 05:46:55.381 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.example.triage.backend.controller.IncidentControllerTest]: IncidentControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+[2026-12-17T05:46:55.568Z] #13 4.899 05:46:55.385 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.example.triage.backend.BackendApplication for test class com.example.triage.backend.controller.IncidentControllerTest
+[2026-12-17T05:46:55.819Z] #13 5.298 
+[2026-12-17T05:46:56.070Z] #13 5.298   .   ____          _            __ _ _
+[2026-12-17T05:46:56.070Z] #13 5.298  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+[2026-12-17T05:46:56.070Z] #13 5.300 ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+[2026-12-17T05:46:56.070Z] #13 5.302  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+[2026-12-17T05:46:56.070Z] #13 5.302   '  |____| .__|_| |_|_| |_\__, | / / / /
+[2026-12-17T05:46:56.071Z] #13 5.302  =========|_|==============|___/=/_/_/_/
+[2026-12-17T05:46:56.071Z] #13 5.303 
+[2026-12-17T05:46:56.071Z] #13 5.303  :: Spring Boot ::                (v4.1.3)
+[2026-12-17T05:46:56.071Z] #13 5.303 
+[2026-12-17T05:46:56.322Z] #13 5.398 2026-12-17T05:46:55.895Z  INFO 200 --- [backend] [           main] c.e.t.b.c.IncidentControllerTest         : Starting IncidentControllerTest using Java 25.0.5.1 with PID 200 (started by root in /src)
+[2026-12-17T05:46:56.322Z] #13 5.416 2026-12-17T05:46:55.899Z  INFO 200 --- [backend] [           main] c.e.t.b.c.IncidentControllerTest         : No active profile set, falling back to 1 default profile: "default"
+[2026-12-17T05:46:57.123Z] #13 6.302 Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+[2026-12-17T05:46:57.123Z] #13 6.422 OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[2026-12-17T05:46:57.376Z] #13 6.501 WARNING: A Java agent has been loaded dynamically (/root/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.17/byte-buddy-agent-1.18.17.jar)
+[2026-12-17T05:46:57.376Z] #13 6.501 WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+[2026-12-17T05:46:57.376Z] #13 6.501 WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+[2026-12-17T05:46:57.376Z] #13 6.501 WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[2026-12-17T05:46:58.727Z] #13 7.808 2026-12-17T05:46:58.245Z  INFO 200 --- [backend] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+[2026-12-17T05:46:58.727Z] #13 7.809 2026-12-17T05:46:58.246Z  INFO 200 --- [backend] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+[2026-12-17T05:46:58.727Z] #13 7.809 2026-12-17T05:46:58.255Z  INFO 200 --- [backend] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+[2026-12-17T05:46:58.727Z] #13 7.809 2026-12-17T05:46:58.263Z  INFO 200 --- [backend] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 16 ms
+[2026-12-17T05:46:58.727Z] #13 7.809 2026-12-17T05:46:58.311Z  INFO 200 --- [backend] [           main] c.e.t.b.c.IncidentControllerTest         : Started IncidentControllerTest in 2.858 seconds (process running for 4.602)
+[2026-12-17T05:46:58.978Z] #13 8.214 [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.905 s -- in com.example.triage.backend.controller.IncidentControllerTest
+[2026-12-17T05:46:58.978Z] #13 8.215 [INFO] Running com.example.triage.backend.controller.ModelControllerTest
+[2026-12-17T05:46:58.978Z] #13 8.215 2026-12-17T05:46:58.719Z  INFO 200 --- [backend] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.triage.backend.controller.ModelControllerTest]: ModelControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+[2026-12-17T05:46:58.978Z] #13 8.223 2026-12-17T05:46:58.731Z  INFO 200 --- [backend] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.triage.backend.BackendApplication for test class com.example.triage.backend.controller.ModelControllerTest
+[2026-12-17T05:46:58.978Z] #13 8.223 2026-12-17T05:46:58.732Z  INFO 200 --- [backend] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.triage.backend.controller.ModelControllerTest]: ModelControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+[2026-12-17T05:46:58.978Z] #13 8.223 2026-12-17T05:46:58.733Z  INFO 200 --- [backend] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.triage.backend.BackendApplication for test class com.example.triage.backend.controller.ModelControllerTest
+[2026-12-17T05:46:58.978Z] #13 8.252 [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.042 s -- in com.example.triage.backend.controller.ModelControllerTest
+[2026-12-17T05:46:58.978Z] #13 8.253 [INFO] Running com.example.triage.backend.repository.InMemoryIncidentRepositoryTest
+[2026-12-17T05:46:58.978Z] #13 8.265 [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in com.example.triage.backend.repository.InMemoryIncidentRepositoryTest
+[2026-12-17T05:46:58.978Z] #13 8.265 [INFO] Running com.example.triage.backend.BackendApplicationTests
+[2026-12-17T05:46:58.978Z] #13 8.410 2026-12-17T05:46:58.779Z  INFO 200 --- [backend] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.triage.backend.BackendApplicationTests]: BackendApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+[2026-12-17T05:46:58.978Z] #13 8.410 2026-12-17T05:46:58.783Z  INFO 200 --- [backend] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.triage.backend.BackendApplication for test class com.example.triage.backend.BackendApplicationTests
+[2026-12-17T05:46:58.978Z] #13 8.410 2026-12-17T05:46:58.784Z  INFO 200 --- [backend] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.triage.backend.BackendApplicationTests]: BackendApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+[2026-12-17T05:46:58.979Z] #13 8.410 2026-12-17T05:46:58.785Z  INFO 200 --- [backend] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.triage.backend.BackendApplication for test class com.example.triage.backend.BackendApplicationTests
+[2026-12-17T05:46:58.979Z] #13 8.410 
+[2026-12-17T05:46:58.979Z] #13 8.410   .   ____          _            __ _ _
+[2026-12-17T05:46:58.979Z] #13 8.410  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+[2026-12-17T05:46:58.979Z] #13 8.410 ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+[2026-12-17T05:46:58.979Z] #13 8.410  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+[2026-12-17T05:46:58.979Z] #13 8.410   '  |____| .__|_| |_|_| |_\__, | / / / /
+[2026-12-17T05:46:58.979Z] #13 8.410  =========|_|==============|___/=/_/_/_/
+[2026-12-17T05:46:58.979Z] #13 8.410 
+[2026-12-17T05:46:58.979Z] #13 8.410  :: Spring Boot ::                (v4.1.3)
+[2026-12-17T05:46:58.979Z] #13 8.410 
+[2026-12-17T05:46:58.979Z] #13 8.410 2026-12-17T05:46:58.806Z  INFO 200 --- [backend] [           main] c.e.t.backend.BackendApplicationTests    : Starting BackendApplicationTests using Java 25.0.5.1 with PID 200 (started by root in /src)
+[2026-12-17T05:46:58.979Z] #13 8.410 2026-12-17T05:46:58.806Z  INFO 200 --- [backend] [           main] c.e.t.backend.BackendApplicationTests    : No active profile set, falling back to 1 default profile: "default"
+[2026-12-17T05:46:59.229Z] #13 8.572 2026-12-17T05:46:59.065Z  INFO 200 --- [backend] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+[2026-12-17T05:46:59.229Z] #13 8.575 2026-12-17T05:46:59.088Z  INFO 200 --- [backend] [           main] c.e.t.backend.BackendApplicationTests    : Started BackendApplicationTests in 0.299 seconds (process running for 5.379)
+[2026-12-17T05:46:59.229Z] #13 8.592 [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.316 s -- in com.example.triage.backend.BackendApplicationTests
+[2026-12-17T05:46:59.229Z] #13 8.596 [INFO] Running com.example.triage.backend.model.ClassificationTest
+[2026-12-17T05:46:59.229Z] #13 8.601 [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.example.triage.backend.model.ClassificationTest
+[2026-12-17T05:46:59.229Z] #13 8.604 [INFO] Running com.example.triage.backend.service.IncidentServiceTest
+[2026-12-17T05:46:59.230Z] #13 8.684 [INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.093 s -- in com.example.triage.backend.service.IncidentServiceTest
+[2026-12-17T05:46:59.230Z] #13 8.684 [INFO] Running com.example.triage.backend.client.RestAiClientTest
+[2026-12-17T05:46:59.481Z] #13 8.749 2026-12-17T05:46:59.265Z  WARN 200 --- [backend] [           main] c.e.triage.backend.client.RestAiClient   : ai-service model info unavailable: org.springframework.web.client.HttpServerErrorException$ServiceUnavailable: 503 Service Unavailable: [no body]
+[2026-12-17T05:46:59.481Z] #13 8.755 2026-12-17T05:46:59.270Z  WARN 200 --- [backend] [           main] c.e.triage.backend.client.RestAiClient   : ai-service classification failed; storing incident as UNCLASSIFIED: org.springframework.web.client.HttpServerErrorException$ServiceUnavailable: 503 Service Unavailable: [no body]
+[2026-12-17T05:46:59.481Z] #13 8.755 2026-12-17T05:46:59.271Z  WARN 200 --- [backend] [           main] c.e.triage.backend.client.RestAiClient   : ai-service classification failed; storing incident as UNCLASSIFIED: org.springframework.web.client.ResourceAccessException: I/O error on POST request for "http://ai.test/api/classify": Connection refused
+[2026-12-17T05:46:59.481Z] #13 8.778 [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.074 s -- in com.example.triage.backend.client.RestAiClientTest
+[2026-12-17T05:46:59.481Z] #13 8.838 [INFO] 
+[2026-12-17T05:46:59.481Z] #13 8.838 [INFO] Results:
+[2026-12-17T05:46:59.481Z] #13 8.838 [INFO] 
+[2026-12-17T05:46:59.731Z] #13 8.838 [INFO] Tests run: 24, Failures: 0, Errors: 0, Skipped: 0
+[2026-12-17T05:46:59.731Z] #13 8.838 [INFO] 
+[2026-12-17T05:46:59.731Z] #13 8.840 [INFO] 
+[2026-12-17T05:46:59.731Z] #13 8.840 [INFO] --- jar:3.5.1:jar (default-jar) @ backend ---
+[2026-12-17T05:46:59.731Z] #13 8.986 [INFO] Building jar: /src/target/backend.jar
+[2026-12-17T05:46:59.985Z] #13 9.031 [INFO] 
+[2026-12-17T05:46:59.985Z] #13 9.031 [INFO] --- spring-boot:4.1.3:repackage (repackage) @ backend ---
+[2026-12-17T05:46:59.985Z] #13 9.081 [INFO] Loaded 50 auto-discovered prefixes for remote repository ow2-snapshot (prefixes-ow2-snapshot.txt)
+[2026-12-17T05:46:59.985Z] #13 9.264 [INFO] Replacing main artifact /src/target/backend.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[2026-12-17T05:46:59.985Z] #13 9.264 [INFO] The original artifact has been renamed to /src/target/backend.jar.original
+[2026-12-17T05:46:59.985Z] #13 9.264 [INFO] 
+[2026-12-17T05:46:59.985Z] #13 9.264 [INFO] --- jacoco:0.8.14:report (report) @ backend ---
+[2026-12-17T05:46:59.985Z] #13 9.268 [INFO] Loading execution data file /src/target/jacoco.exec
+[2026-12-17T05:46:59.985Z] #13 9.313 [INFO] Analyzed bundle 'incident-triage-backend' with 13 classes
+[2026-12-17T05:46:59.985Z] #13 9.397 [INFO] 
+[2026-12-17T05:47:00.236Z] #13 9.397 [INFO] --- jacoco:0.8.14:check (check) @ backend ---
+[2026-12-17T05:47:00.236Z] #13 9.401 [INFO] Loading execution data file /src/target/jacoco.exec
+[2026-12-17T05:47:00.236Z] #13 9.410 [INFO] Analyzed bundle 'backend' with 13 classes
+[2026-12-17T05:47:00.236Z] #13 9.410 [INFO] All coverage checks have been met.
+[2026-12-17T05:47:00.236Z] #13 9.410 [INFO] ------------------------------------------------------------------------
+[2026-12-17T05:47:00.236Z] #13 9.410 [INFO] BUILD SUCCESS
+[2026-12-17T05:47:00.236Z] #13 9.410 [INFO] ------------------------------------------------------------------------
+[2026-12-17T05:47:00.236Z] #13 9.410 [INFO] Total time:  8.424 s
+[2026-12-17T05:47:00.236Z] #13 9.410 [INFO] Finished at: 2026-12-17T05:46:59Z
+[2026-12-17T05:47:00.236Z] #13 9.410 [INFO] ------------------------------------------------------------------------
+[2026-12-17T05:47:00.236Z] #13 DONE 9.5s
+[2026-12-17T05:47:00.236Z] 
+[2026-12-17T05:47:00.236Z] #14 exporting to image
+[2026-12-17T05:47:00.236Z] #14 exporting layers
+[2026-12-17T05:47:00.486Z] #14 exporting layers 0.5s done
+[2026-12-17T05:47:00.737Z] #14 exporting manifest sha256:c09f293fb505d505bb1b5943074e4990688adbe81c07b1171122752cbe9c4407 done
+[2026-12-17T05:47:00.737Z] #14 exporting config sha256:9a43e71cbe2853a2187ff89531b9ae7d5b41b5297b73cb9b3c541091b23685cc done
+[2026-12-17T05:47:00.737Z] #14 exporting attestation manifest sha256:850a9e28c189179c21a0aa06ec17a1460370b6d4b7b835779f3af1b3d8dad9f9 done
+[2026-12-17T05:47:00.737Z] #14 exporting manifest list sha256:b4daac02a9437f7c3ea7e99c3de9ea8f10f46e82658f0877e64be294f5ef39d1 done
+[2026-12-17T05:47:00.737Z] #14 naming to moby-dangling@sha256:b4daac02a9437f7c3ea7e99c3de9ea8f10f46e82658f0877e64be294f5ef39d1 done
+[2026-12-17T05:47:00.737Z] #14 unpacking to moby-dangling@sha256:b4daac02a9437f7c3ea7e99c3de9ea8f10f46e82658f0877e64be294f5ef39d1 0.1s done
+[2026-12-17T05:47:00.737Z] #14 DONE 0.6s
+[2026-12-17T05:47:00.737Z] + docker build -t incident-triage/backend:PR-1-1 backend
+[2026-12-17T05:47:00.988Z] #0 building with "default" instance using docker driver
+[2026-12-17T05:47:00.988Z] 
+[2026-12-17T05:47:00.988Z] #1 [internal] load build definition from Dockerfile
+[2026-12-17T05:47:00.988Z] #1 transferring dockerfile: 1.23kB done
+[2026-12-17T05:47:00.988Z] #1 DONE 0.0s
+[2026-12-17T05:47:00.988Z] 
+[2026-12-17T05:47:00.988Z] #2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+[2026-12-17T05:47:00.988Z] #2 DONE 0.1s
+[2026-12-17T05:47:01.238Z] 
+[2026-12-17T05:47:01.238Z] #3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+[2026-12-17T05:47:01.238Z] #3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 done
+[2026-12-17T05:47:01.238Z] #3 CACHED
+[2026-12-17T05:47:01.238Z] 
+[2026-12-17T05:47:01.238Z] #4 [internal] load metadata for docker.io/library/eclipse-temurin:25-jdk
+[2026-12-17T05:47:01.238Z] #4 DONE 0.1s
+[2026-12-17T05:47:01.238Z] 
+[2026-12-17T05:47:01.238Z] #5 [internal] load metadata for docker.io/library/eclipse-temurin:25-jre
+[2026-12-17T05:47:01.488Z] #5 DONE 0.5s
+[2026-12-17T05:47:01.739Z] 
+[2026-12-17T05:47:01.739Z] #6 [internal] load .dockerignore
+[2026-12-17T05:47:01.739Z] #6 transferring context: 155B done
+[2026-12-17T05:47:01.739Z] #6 DONE 0.0s
+[2026-12-17T05:47:01.739Z] 
+[2026-12-17T05:47:01.739Z] #7 [build 1/6] FROM docker.io/library/eclipse-temurin:25-jdk@sha256:a3004be8af9de358fb952d3535a3c3475d16d32430b9dff29f91a6fb8f9c8677
+[2026-12-17T05:47:01.739Z] #7 resolve docker.io/library/eclipse-temurin:25-jdk@sha256:a3004be8af9de358fb952d3535a3c3475d16d32430b9dff29f91a6fb8f9c8677 done
+[2026-12-17T05:47:01.739Z] #7 DONE 0.0s
+[2026-12-17T05:47:01.739Z] 
+[2026-12-17T05:47:01.739Z] #8 [internal] load build context
+[2026-12-17T05:47:01.739Z] #8 transferring context: 3.88kB done
+[2026-12-17T05:47:01.739Z] #8 DONE 0.0s
+[2026-12-17T05:47:01.739Z] 
+[2026-12-17T05:47:01.739Z] #9 [build 4/6] COPY .mvn .mvn
+[2026-12-17T05:47:01.739Z] #9 CACHED
+[2026-12-17T05:47:01.739Z] 
+[2026-12-17T05:47:01.739Z] #10 [build 5/6] COPY src src
+[2026-12-17T05:47:01.739Z] #10 CACHED
+[2026-12-17T05:47:01.739Z] 
+[2026-12-17T05:47:01.739Z] #11 [build 2/6] WORKDIR /src
+[2026-12-17T05:47:01.739Z] #11 CACHED
+[2026-12-17T05:47:01.739Z] 
+[2026-12-17T05:47:01.739Z] #12 [build 3/6] COPY mvnw pom.xml ./
+[2026-12-17T05:47:01.739Z] #12 CACHED
+[2026-12-17T05:47:01.739Z] 
+[2026-12-17T05:47:01.739Z] #13 [build 6/6] RUN --mount=type=cache,target=/root/.m2 ./mvnw -B -ntp package -DskipTests
+[2026-12-17T05:47:01.739Z] #13 CACHED
+[2026-12-17T05:47:01.739Z] 
+[2026-12-17T05:47:01.739Z] #14 [runtime 1/4] FROM docker.io/library/eclipse-temurin:25-jre@sha256:daac5882d913911e9e6a8636545b89fa774963a97a2f18f57825d288246ff15a
+[2026-12-17T05:47:01.739Z] #14 resolve docker.io/library/eclipse-temurin:25-jre@sha256:daac5882d913911e9e6a8636545b89fa774963a97a2f18f57825d288246ff15a done
+[2026-12-17T05:47:01.739Z] #14 sha256:298e56ea5cfc9bf11b5a742a9efb2eb4e527d56176ee4458b43f5afe808cb0c0 2.46kB / 2.46kB 0.1s done
+[2026-12-17T05:47:01.990Z] #14 sha256:246fc3f175b81b0ae9fe749f48cf9010f9358d4a71a877c48d5aab820f415c57 12.15MB / 12.15MB 0.1s done
+[2026-12-17T05:47:01.990Z] #14 extracting sha256:246fc3f175b81b0ae9fe749f48cf9010f9358d4a71a877c48d5aab820f415c57
+[2026-12-17T05:47:01.990Z] #14 sha256:01c096456c162461bf523c3c9a7a5d10ed17838a1fcfb3e0f605dc4993c00b3e 4.19MB / 63.11MB 0.2s
+[2026-12-17T05:47:01.990Z] #14 sha256:01c096456c162461bf523c3c9a7a5d10ed17838a1fcfb3e0f605dc4993c00b3e 59.77MB / 63.11MB 0.3s
+[2026-12-17T05:47:01.990Z] #14 extracting sha256:246fc3f175b81b0ae9fe749f48cf9010f9358d4a71a877c48d5aab820f415c57 0.2s done
+[2026-12-17T05:47:01.990Z] #14 sha256:01c096456c162461bf523c3c9a7a5d10ed17838a1fcfb3e0f605dc4993c00b3e 63.11MB / 63.11MB 0.3s done
+[2026-12-17T05:47:01.990Z] #14 extracting sha256:01c096456c162461bf523c3c9a7a5d10ed17838a1fcfb3e0f605dc4993c00b3e
+[2026-12-17T05:47:02.541Z] #14 extracting sha256:01c096456c162461bf523c3c9a7a5d10ed17838a1fcfb3e0f605dc4993c00b3e 0.6s done
+[2026-12-17T05:47:02.541Z] #14 DONE 1.0s
+[2026-12-17T05:47:02.791Z] 
+[2026-12-17T05:47:02.791Z] #14 [runtime 1/4] FROM docker.io/library/eclipse-temurin:25-jre@sha256:daac5882d913911e9e6a8636545b89fa774963a97a2f18f57825d288246ff15a
+[2026-12-17T05:47:02.791Z] #14 extracting sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 done
+[2026-12-17T05:47:02.791Z] #14 extracting sha256:298e56ea5cfc9bf11b5a742a9efb2eb4e527d56176ee4458b43f5afe808cb0c0 done
+[2026-12-17T05:47:02.791Z] #14 DONE 1.0s
+[2026-12-17T05:47:02.791Z] 
+[2026-12-17T05:47:02.791Z] #15 [runtime 2/4] RUN apt-get update && apt-get install -y --no-install-recommends curl     && rm -rf /var/lib/apt/lists/*     && useradd --system --user-group --uid 10001 app
+[2026-12-17T05:47:02.791Z] #15 0.237 Get:1 http://security.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+[2026-12-17T05:47:03.042Z] #15 0.387 Get:2 http://archive.ubuntu.com/ubuntu resolute InRelease [136 kB]
+[2026-12-17T05:47:03.292Z] #15 0.621 Get:3 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Packages [779 kB]
+[2026-12-17T05:47:03.542Z] #15 1.043 Get:4 http://archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+[2026-12-17T05:47:03.793Z] #15 1.298 Get:5 http://archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+[2026-12-17T05:47:04.043Z] #15 1.530 Get:6 http://archive.ubuntu.com/ubuntu resolute/multiverse amd64 Packages [352 kB]
+[2026-12-17T05:47:04.293Z] #15 1.742 Get:7 http://archive.ubuntu.com/ubuntu resolute/restricted amd64 Packages [189 kB]
+[2026-12-17T05:47:04.544Z] #15 1.828 Get:8 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages [20.1 MB]
+[2026-12-17T05:47:05.455Z] #15 2.795 Get:9 http://security.ubuntu.com/ubuntu resolute-security/restricted amd64 Packages [840 kB]
+[2026-12-17T05:47:05.705Z] #15 3.084 Get:10 http://archive.ubuntu.com/ubuntu resolute/main amd64 Packages [1,874 kB]
+[2026-12-17T05:47:05.705Z] #15 3.159 Get:11 http://archive.ubuntu.com/ubuntu resolute-updates/restricted amd64 Packages [873 kB]
+[2026-12-17T05:47:05.705Z] #15 3.222 Get:12 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [1,222 kB]
+[2026-12-17T05:47:05.955Z] #15 3.275 Get:13 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [615 kB]
+[2026-12-17T05:47:05.955Z] #15 3.302 Get:14 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 Packages [40.9 kB]
+[2026-12-17T05:47:05.955Z] #15 3.303 Get:15 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Packages [3,308 B]
+[2026-12-17T05:47:08.438Z] #15 5.642 Get:16 http://security.ubuntu.com/ubuntu resolute-security/multiverse amd64 Packages [54.1 kB]
+[2026-12-17T05:47:08.438Z] #15 5.819 Get:17 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Packages [1,061 kB]
+[2026-12-17T05:47:12.561Z] #15 9.590 Fetched 28.6 MB in 9s (3,010 kB/s)
+[2026-12-17T05:47:12.812Z] #15 9.590 Reading package lists...
+[2026-12-17T05:47:13.362Z] #15 10.11 Reading package lists...
+[2026-12-17T05:47:13.362Z] #15 10.64 Building dependency tree...
+[2026-12-17T05:47:13.362Z] #15 10.72 Reading state information...
+[2026-12-17T05:47:13.362Z] #15 10.75 Solving dependencies...
+[2026-12-17T05:47:13.362Z] #15 10.86 The following additional packages will be installed:
+[2026-12-17T05:47:13.613Z] #15 10.86   libcurl4t64 libgnutls30t64 libgssapi-krb5-2 libhogweed6t64 libidn2-0
+[2026-12-17T05:47:13.613Z] #15 10.86   libk5crypto3 libkeyutils1 libkrb5-3 libkrb5support0 libldap-common libldap2
+[2026-12-17T05:47:13.613Z] #15 10.86   libnettle8t64 libnghttp2-14 libpsl5t64 librtmp1 libsasl2-2
+[2026-12-17T05:47:13.613Z] #15 10.86   libsasl2-modules-db libssh2-1t64 libunistring5
+[2026-12-17T05:47:13.613Z] #15 10.86 Suggested packages:
+[2026-12-17T05:47:13.613Z] #15 10.86   gnutls-bin krb5-doc krb5-user
+[2026-12-17T05:47:13.613Z] #15 10.86 Recommended packages:
+[2026-12-17T05:47:13.613Z] #15 10.86   bash-completion krb5-locales publicsuffix libsasl2-modules
+[2026-12-17T05:47:13.613Z] #15 10.88 The following NEW packages will be installed:
+[2026-12-17T05:47:13.613Z] #15 10.88   curl libcurl4t64 libgnutls30t64 libgssapi-krb5-2 libhogweed6t64 libidn2-0
+[2026-12-17T05:47:13.613Z] #15 10.88   libk5crypto3 libkeyutils1 libkrb5-3 libkrb5support0 libldap-common libldap2
+[2026-12-17T05:47:13.613Z] #15 10.88   libnettle8t64 libnghttp2-14 libpsl5t64 librtmp1 libsasl2-2
+[2026-12-17T05:47:13.613Z] #15 10.88   libsasl2-modules-db libssh2-1t64 libunistring5
+[2026-12-17T05:47:13.863Z] #15 11.22 0 upgraded, 20 newly installed, 0 to remove and 29 not upgraded.
+[2026-12-17T05:47:13.863Z] #15 11.22 Need to get 4,051 kB of archives.
+[2026-12-17T05:47:13.863Z] #15 11.22 After this operation, 11.0 MB of additional disk space will be used.
+[2026-12-17T05:47:13.863Z] #15 11.22 Get:1 http://archive.ubuntu.com/ubuntu resolute/main amd64 libnettle8t64 amd64 3.10.2-1 [185 kB]
+[2026-12-17T05:47:14.774Z] #15 12.29 Get:2 http://archive.ubuntu.com/ubuntu resolute/main amd64 libhogweed6t64 amd64 3.10.2-1 [201 kB]
+[2026-12-17T05:47:15.325Z] #15 12.77 Get:3 http://archive.ubuntu.com/ubuntu resolute/main amd64 libunistring5 amd64 1.3-2build1 [610 kB]
+[2026-12-17T05:47:15.876Z] #15 13.27 Get:4 http://archive.ubuntu.com/ubuntu resolute/main amd64 libidn2-0 amd64 2.3.8-4build1 [67.6 kB]
+[2026-12-17T05:47:16.126Z] #15 13.31 Get:5 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libgnutls30t64 amd64 3.8.12-2ubuntu1.1 [1,029 kB]
+[2026-12-17T05:47:17.037Z] #15 14.29 Get:6 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libkrb5support0 amd64 1.22.1-2ubuntu4.3 [34.8 kB]
+[2026-12-17T05:47:17.037Z] #15 14.32 Get:7 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libk5crypto3 amd64 1.22.1-2ubuntu4.3 [82.0 kB]
+[2026-12-17T05:47:17.037Z] #15 14.42 Get:8 http://archive.ubuntu.com/ubuntu resolute/main amd64 libkeyutils1 amd64 1.6.3-6ubuntu3 [10.6 kB]
+[2026-12-17T05:47:17.288Z] #15 14.43 Get:9 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libkrb5-3 amd64 1.22.1-2ubuntu4.3 [361 kB]
+[2026-12-17T05:47:17.288Z] #15 14.82 Get:10 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libgssapi-krb5-2 amd64 1.22.1-2ubuntu4.3 [147 kB]
+[2026-12-17T05:47:17.538Z] #15 14.94 Get:11 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libnghttp2-14 amd64 1.68.0-2ubuntu0.3 [71.2 kB]
+[2026-12-17T05:47:17.538Z] #15 14.98 Get:12 http://archive.ubuntu.com/ubuntu resolute/main amd64 libpsl5t64 amd64 0.21.2-1.1build2 [59.5 kB]
+[2026-12-17T05:47:17.538Z] #15 15.03 Get:13 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libsasl2-modules-db amd64 2.1.28+dfsg1-9ubuntu3.1 [18.5 kB]
+[2026-12-17T05:47:17.538Z] #15 15.07 Get:14 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libsasl2-2 amd64 2.1.28+dfsg1-9ubuntu3.1 [54.0 kB]
+[2026-12-17T05:47:17.789Z] #15 15.10 Get:15 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libldap-common all 2.6.13+dfsg-0ubuntu0.26.04.1 [25.8 kB]
+[2026-12-17T05:47:17.789Z] #15 15.11 Get:16 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libldap2 amd64 2.6.13+dfsg-0ubuntu0.26.04.1 [194 kB]
+[2026-12-17T05:47:17.789Z] #15 15.25 Get:17 http://archive.ubuntu.com/ubuntu resolute/main amd64 librtmp1 amd64 2.4+20151223.gitfa8646d.1-3 [59.0 kB]
+[2026-12-17T05:47:18.039Z] #15 15.28 Get:18 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libssh2-1t64 amd64 1.11.1-1ubuntu0.26.04.4 [138 kB]
+[2026-12-17T05:47:18.039Z] #15 15.36 Get:19 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libcurl4t64 amd64 8.18.0-1ubuntu2.8 [430 kB]
+[2026-12-17T05:47:18.590Z] #15 15.89 Get:20 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 curl amd64 8.18.0-1ubuntu2.8 [273 kB]
+[2026-12-17T05:47:18.840Z] #15 16.17 debconf: unable to initialize frontend: Dialog
+[2026-12-17T05:47:18.841Z] #15 16.17 debconf: (TERM is not set, so the dialog frontend is not usable.)
+[2026-12-17T05:47:18.841Z] #15 16.17 debconf: falling back to frontend: Readline
+[2026-12-17T05:47:18.841Z] #15 16.17 debconf: unable to initialize frontend: Readline
+[2026-12-17T05:47:18.841Z] #15 16.17 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 20.)
+[2026-12-17T05:47:18.841Z] #15 16.17 debconf: falling back to frontend: Teletype
+[2026-12-17T05:47:18.841Z] #15 16.17 debconf: unable to initialize frontend: Teletype
+[2026-12-17T05:47:18.841Z] #15 16.17 debconf: (This frontend requires a controlling tty.)
+[2026-12-17T05:47:18.841Z] #15 16.17 debconf: falling back to frontend: Noninteractive
+[2026-12-17T05:47:19.391Z] #15 16.70 Fetched 4,051 kB in 5s (780 kB/s)
+[2026-12-17T05:47:19.391Z] #15 16.71 Selecting previously unselected package libnettle8t64:amd64.
+[2026-12-17T05:47:19.391Z] #15 16.71 (Reading database ... [2026-12-17T05:47:19.391Z] (Reading database ... 5%[2026-12-17T05:47:19.392Z] (Reading database ... 10%[2026-12-17T05:47:19.392Z] (Reading database ... 15%[2026-12-17T05:47:19.392Z] (Reading database ... 20%[2026-12-17T05:47:19.392Z] (Reading database ... 25%[2026-12-17T05:47:19.392Z] (Reading database ... 30%[2026-12-17T05:47:19.392Z] (Reading database ... 35%[2026-12-17T05:47:19.392Z] (Reading database ... 40%[2026-12-17T05:47:19.392Z] (Reading database ... 45%[2026-12-17T05:47:19.392Z] (Reading database ... 50%[2026-12-17T05:47:19.392Z] (Reading database ... 55%[2026-12-17T05:47:19.392Z] (Reading database ... 60%[2026-12-17T05:47:19.392Z] (Reading database ... 65%[2026-12-17T05:47:19.392Z] (Reading database ... 70%[2026-12-17T05:47:19.392Z] (Reading database ... 75%[2026-12-17T05:47:19.392Z] (Reading database ... 80%[2026-12-17T05:47:19.392Z] (Reading database ... 85%[2026-12-17T05:47:19.392Z] (Reading database ... 90%[2026-12-17T05:47:19.392Z] (Reading database ... 95%[2026-12-17T05:47:19.392Z] (Reading database ... 100%[2026-12-17T05:47:19.392Z] (Reading database ... 9790 files and directories currently installed.)
+[2026-12-17T05:47:19.392Z] #15 16.71 Preparing to unpack .../00-libnettle8t64_3.10.2-1_amd64.deb ...
+[2026-12-17T05:47:19.392Z] #15 16.71 Unpacking libnettle8t64:amd64 (3.10.2-1) ...
+[2026-12-17T05:47:19.392Z] #15 16.72 Selecting previously unselected package libhogweed6t64:amd64.
+[2026-12-17T05:47:19.392Z] #15 16.72 Preparing to unpack .../01-libhogweed6t64_3.10.2-1_amd64.deb ...
+[2026-12-17T05:47:19.392Z] #15 16.72 Unpacking libhogweed6t64:amd64 (3.10.2-1) ...
+[2026-12-17T05:47:19.392Z] #15 16.73 Selecting previously unselected package libunistring5:amd64.
+[2026-12-17T05:47:19.392Z] #15 16.73 Preparing to unpack .../02-libunistring5_1.3-2build1_amd64.deb ...
+[2026-12-17T05:47:19.392Z] #15 16.73 Unpacking libunistring5:amd64 (1.3-2build1) ...
+[2026-12-17T05:47:19.392Z] #15 16.74 Selecting previously unselected package libidn2-0:amd64.
+[2026-12-17T05:47:19.392Z] #15 16.74 Preparing to unpack .../03-libidn2-0_2.3.8-4build1_amd64.deb ...
+[2026-12-17T05:47:19.392Z] #15 16.74 Unpacking libidn2-0:amd64 (2.3.8-4build1) ...
+[2026-12-17T05:47:19.392Z] #15 16.75 Selecting previously unselected package libgnutls30t64:amd64.
+[2026-12-17T05:47:19.392Z] #15 16.75 Preparing to unpack .../04-libgnutls30t64_3.8.12-2ubuntu1.1_amd64.deb ...
+[2026-12-17T05:47:19.392Z] #15 16.75 Unpacking libgnutls30t64:amd64 (3.8.12-2ubuntu1.1) ...
+[2026-12-17T05:47:19.392Z] #15 16.77 Selecting previously unselected package libkrb5support0:amd64.
+[2026-12-17T05:47:19.392Z] #15 16.77 Preparing to unpack .../05-libkrb5support0_1.22.1-2ubuntu4.3_amd64.deb ...
+[2026-12-17T05:47:19.392Z] #15 16.77 Unpacking libkrb5support0:amd64 (1.22.1-2ubuntu4.3) ...
+[2026-12-17T05:47:19.392Z] #15 16.78 Selecting previously unselected package libk5crypto3:amd64.
+[2026-12-17T05:47:19.392Z] #15 16.78 Preparing to unpack .../06-libk5crypto3_1.22.1-2ubuntu4.3_amd64.deb ...
+[2026-12-17T05:47:19.392Z] #15 16.78 Unpacking libk5crypto3:amd64 (1.22.1-2ubuntu4.3) ...
+[2026-12-17T05:47:19.392Z] #15 16.79 Selecting previously unselected package libkeyutils1:amd64.
+[2026-12-17T05:47:19.392Z] #15 16.79 Preparing to unpack .../07-libkeyutils1_1.6.3-6ubuntu3_amd64.deb ...
+[2026-12-17T05:47:19.392Z] #15 16.79 Unpacking libkeyutils1:amd64 (1.6.3-6ubuntu3) ...
+[2026-12-17T05:47:19.392Z] #15 16.79 Selecting previously unselected package libkrb5-3:amd64.
+[2026-12-17T05:47:19.392Z] #15 16.79 Preparing to unpack .../08-libkrb5-3_1.22.1-2ubuntu4.3_amd64.deb ...
+[2026-12-17T05:47:19.392Z] #15 16.79 Unpacking libkrb5-3:amd64 (1.22.1-2ubuntu4.3) ...
+[2026-12-17T05:47:19.392Z] #15 16.80 Selecting previously unselected package libgssapi-krb5-2:amd64.
+[2026-12-17T05:47:19.392Z] #15 16.81 Preparing to unpack .../09-libgssapi-krb5-2_1.22.1-2ubuntu4.3_amd64.deb ...
+[2026-12-17T05:47:19.392Z] #15 16.81 Unpacking libgssapi-krb5-2:amd64 (1.22.1-2ubuntu4.3) ...
+[2026-12-17T05:47:19.392Z] #15 16.81 Selecting previously unselected package libnghttp2-14:amd64.
+[2026-12-17T05:47:19.392Z] #15 16.81 Preparing to unpack .../10-libnghttp2-14_1.68.0-2ubuntu0.3_amd64.deb ...
+[2026-12-17T05:47:19.392Z] #15 16.82 Unpacking libnghttp2-14:amd64 (1.68.0-2ubuntu0.3) ...
+[2026-12-17T05:47:19.392Z] #15 16.82 Selecting previously unselected package libpsl5t64:amd64.
+[2026-12-17T05:47:19.392Z] #15 16.82 Preparing to unpack .../11-libpsl5t64_0.21.2-1.1build2_amd64.deb ...
+[2026-12-17T05:47:19.392Z] #15 16.82 Unpacking libpsl5t64:amd64 (0.21.2-1.1build2) ...
+[2026-12-17T05:47:19.392Z] #15 16.83 Selecting previously unselected package libsasl2-modules-db:amd64.
+[2026-12-17T05:47:19.392Z] #15 16.83 Preparing to unpack .../12-libsasl2-modules-db_2.1.28+dfsg1-9ubuntu3.1_amd64.deb ...
+[2026-12-17T05:47:19.392Z] #15 16.83 Unpacking libsasl2-modules-db:amd64 (2.1.28+dfsg1-9ubuntu3.1) ...
+[2026-12-17T05:47:19.392Z] #15 16.84 Selecting previously unselected package libsasl2-2:amd64.
+[2026-12-17T05:47:19.392Z] #15 16.84 Preparing to unpack .../13-libsasl2-2_2.1.28+dfsg1-9ubuntu3.1_amd64.deb ...
+[2026-12-17T05:47:19.392Z] #15 16.84 Unpacking libsasl2-2:amd64 (2.1.28+dfsg1-9ubuntu3.1) ...
+[2026-12-17T05:47:19.392Z] #15 16.85 Selecting previously unselected package libldap-common.
+[2026-12-17T05:47:19.392Z] #15 16.85 Preparing to unpack .../14-libldap-common_2.6.13+dfsg-0ubuntu0.26.04.1_all.deb ...
+[2026-12-17T05:47:19.392Z] #15 16.85 Unpacking libldap-common (2.6.13+dfsg-0ubuntu0.26.04.1) ...
+[2026-12-17T05:47:19.392Z] #15 16.85 Selecting previously unselected package libldap2:amd64.
+[2026-12-17T05:47:19.392Z] #15 16.86 Preparing to unpack .../15-libldap2_2.6.13+dfsg-0ubuntu0.26.04.1_amd64.deb ...
+[2026-12-17T05:47:19.392Z] #15 16.86 Unpacking libldap2:amd64 (2.6.13+dfsg-0ubuntu0.26.04.1) ...
+[2026-12-17T05:47:19.392Z] #15 16.86 Selecting previously unselected package librtmp1:amd64.
+[2026-12-17T05:47:19.392Z] #15 16.87 Preparing to unpack .../16-librtmp1_2.4+20151223.gitfa8646d.1-3_amd64.deb ...
+[2026-12-17T05:47:19.392Z] #15 16.87 Unpacking librtmp1:amd64 (2.4+20151223.gitfa8646d.1-3) ...
+[2026-12-17T05:47:19.392Z] #15 16.87 Selecting previously unselected package libssh2-1t64:amd64.
+[2026-12-17T05:47:19.392Z] #15 16.87 Preparing to unpack .../17-libssh2-1t64_1.11.1-1ubuntu0.26.04.4_amd64.deb ...
+[2026-12-17T05:47:19.392Z] #15 16.87 Unpacking libssh2-1t64:amd64 (1.11.1-1ubuntu0.26.04.4) ...
+[2026-12-17T05:47:19.392Z] #15 16.88 Selecting previously unselected package libcurl4t64:amd64.
+[2026-12-17T05:47:19.392Z] #15 16.88 Preparing to unpack .../18-libcurl4t64_8.18.0-1ubuntu2.8_amd64.deb ...
+[2026-12-17T05:47:19.392Z] #15 16.88 Unpacking libcurl4t64:amd64 (8.18.0-1ubuntu2.8) ...
+[2026-12-17T05:47:19.392Z] #15 16.89 Selecting previously unselected package curl.
+[2026-12-17T05:47:19.392Z] #15 16.89 Preparing to unpack .../19-curl_8.18.0-1ubuntu2.8_amd64.deb ...
+[2026-12-17T05:47:19.392Z] #15 16.89 Unpacking curl (8.18.0-1ubuntu2.8) ...
+[2026-12-17T05:47:19.392Z] #15 16.91 Setting up libkeyutils1:amd64 (1.6.3-6ubuntu3) ...
+[2026-12-17T05:47:19.643Z] #15 16.91 Setting up libnghttp2-14:amd64 (1.68.0-2ubuntu0.3) ...
+[2026-12-17T05:47:19.643Z] #15 16.91 Setting up libldap-common (2.6.13+dfsg-0ubuntu0.26.04.1) ...
+[2026-12-17T05:47:19.643Z] #15 16.91 Setting up libkrb5support0:amd64 (1.22.1-2ubuntu4.3) ...
+[2026-12-17T05:47:19.643Z] #15 16.91 Setting up libsasl2-modules-db:amd64 (2.1.28+dfsg1-9ubuntu3.1) ...
+[2026-12-17T05:47:19.643Z] #15 16.91 Setting up libnettle8t64:amd64 (3.10.2-1) ...
+[2026-12-17T05:47:19.643Z] #15 16.91 Setting up libunistring5:amd64 (1.3-2build1) ...
+[2026-12-17T05:47:19.643Z] #15 16.91 Setting up libk5crypto3:amd64 (1.22.1-2ubuntu4.3) ...
+[2026-12-17T05:47:19.643Z] #15 16.91 Setting up libsasl2-2:amd64 (2.1.28+dfsg1-9ubuntu3.1) ...
+[2026-12-17T05:47:19.643Z] #15 16.91 Setting up libhogweed6t64:amd64 (3.10.2-1) ...
+[2026-12-17T05:47:19.643Z] #15 16.92 Setting up libkrb5-3:amd64 (1.22.1-2ubuntu4.3) ...
+[2026-12-17T05:47:19.643Z] #15 16.92 Setting up libssh2-1t64:amd64 (1.11.1-1ubuntu0.26.04.4) ...
+[2026-12-17T05:47:19.643Z] #15 16.92 Setting up libldap2:amd64 (2.6.13+dfsg-0ubuntu0.26.04.1) ...
+[2026-12-17T05:47:19.643Z] #15 16.92 Setting up libidn2-0:amd64 (2.3.8-4build1) ...
+[2026-12-17T05:47:19.643Z] #15 16.92 Setting up libgssapi-krb5-2:amd64 (1.22.1-2ubuntu4.3) ...
+[2026-12-17T05:47:19.643Z] #15 16.92 Setting up libgnutls30t64:amd64 (3.8.12-2ubuntu1.1) ...
+[2026-12-17T05:47:19.643Z] #15 16.92 Setting up libpsl5t64:amd64 (0.21.2-1.1build2) ...
+[2026-12-17T05:47:19.643Z] #15 16.92 Setting up librtmp1:amd64 (2.4+20151223.gitfa8646d.1-3) ...
+[2026-12-17T05:47:19.643Z] #15 16.92 Setting up libcurl4t64:amd64 (8.18.0-1ubuntu2.8) ...
+[2026-12-17T05:47:19.643Z] #15 16.92 Setting up curl (8.18.0-1ubuntu2.8) ...
+[2026-12-17T05:47:19.643Z] #15 16.93 Processing triggers for libc-bin (2.43-2ubuntu2.7) ...
+[2026-12-17T05:47:19.643Z] #15 16.94 useradd warning: app's uid 10001 is greater than SYS_UID_MAX 999
+[2026-12-17T05:47:19.643Z] #15 DONE 17.0s
+[2026-12-17T05:47:19.893Z] 
+[2026-12-17T05:47:19.893Z] #16 [runtime 3/4] WORKDIR /app
+[2026-12-17T05:47:19.893Z] #16 DONE 0.0s
+[2026-12-17T05:47:19.893Z] 
+[2026-12-17T05:47:19.893Z] #17 [runtime 4/4] COPY --from=build /src/target/backend.jar app.jar
+[2026-12-17T05:47:19.893Z] #17 DONE 0.0s
+[2026-12-17T05:47:19.893Z] 
+[2026-12-17T05:47:19.893Z] #18 exporting to image
+[2026-12-17T05:47:19.893Z] #18 exporting layers
+[2026-12-17T05:47:20.144Z] #18 exporting layers 0.5s done
+[2026-12-17T05:47:20.394Z] #18 exporting manifest sha256:55d5eb63b8a6cc2ca0370c0413caa6a4e4732bcbbd2d7f60c74989164252415a done
+[2026-12-17T05:47:20.394Z] #18 exporting config sha256:b5a1b47a15fec72d650ace15a9b3330ff3ccdc5a00be3c900b9c89643a449553 done
+[2026-12-17T05:47:20.394Z] #18 exporting attestation manifest sha256:72402707f92755ae5e1e168cdb8ebfe412ea98e002835f72c46e81ed1e30aeea done
+[2026-12-17T05:47:20.394Z] #18 exporting manifest list sha256:ea9f98ca29b5ccef286173f626b38ac5d6f77eb48083e8e2eec0e7c5ba46ee36 done
+[2026-12-17T05:47:20.394Z] #18 naming to docker.io/incident-triage/backend:PR-1-1 done
+[2026-12-17T05:47:20.394Z] #18 unpacking to docker.io/incident-triage/backend:PR-1-1 0.1s done
+[2026-12-17T05:47:20.394Z] #18 DONE 0.7s
+[2026-12-17T05:47:20.394Z] + docker build --target test ai-service
+[2026-12-17T05:47:20.645Z] #0 building with "default" instance using docker driver
+[2026-12-17T05:47:20.645Z] 
+[2026-12-17T05:47:20.645Z] #1 [internal] load build definition from Dockerfile
+[2026-12-17T05:47:20.645Z] #1 transferring dockerfile: 1.77kB done
+[2026-12-17T05:47:20.645Z] #1 DONE 0.0s
+[2026-12-17T05:47:20.645Z] 
+[2026-12-17T05:47:20.645Z] #2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+[2026-12-17T05:47:20.645Z] #2 DONE 0.1s
+[2026-12-17T05:47:20.645Z] 
+[2026-12-17T05:47:20.645Z] #3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+[2026-12-17T05:47:20.645Z] #3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 done
+[2026-12-17T05:47:20.645Z] #3 CACHED
+[2026-12-17T05:47:20.645Z] 
+[2026-12-17T05:47:20.645Z] #4 [internal] load metadata for docker.io/library/eclipse-temurin:25-jdk
+[2026-12-17T05:47:20.645Z] #4 DONE 0.1s
+[2026-12-17T05:47:20.895Z] 
+[2026-12-17T05:47:20.895Z] #5 [internal] load .dockerignore
+[2026-12-17T05:47:20.895Z] #5 transferring context: 159B done
+[2026-12-17T05:47:20.895Z] #5 DONE 0.0s
+[2026-12-17T05:47:20.895Z] 
+[2026-12-17T05:47:20.895Z] #6 [build 1/6] FROM docker.io/library/eclipse-temurin:25-jdk@sha256:a3004be8af9de358fb952d3535a3c3475d16d32430b9dff29f91a6fb8f9c8677
+[2026-12-17T05:47:20.895Z] #6 resolve docker.io/library/eclipse-temurin:25-jdk@sha256:a3004be8af9de358fb952d3535a3c3475d16d32430b9dff29f91a6fb8f9c8677 done
+[2026-12-17T05:47:20.895Z] #6 DONE 0.0s
+[2026-12-17T05:47:20.895Z] 
+[2026-12-17T05:47:20.895Z] #7 [internal] load build context
+[2026-12-17T05:47:20.895Z] #7 transferring context: 87.26kB done
+[2026-12-17T05:47:20.895Z] #7 DONE 0.0s
+[2026-12-17T05:47:20.895Z] 
+[2026-12-17T05:47:20.895Z] #8 [build 2/6] WORKDIR /src
+[2026-12-17T05:47:20.895Z] #8 CACHED
+[2026-12-17T05:47:20.895Z] 
+[2026-12-17T05:47:20.895Z] #9 [build 3/6] COPY mvnw pom.xml ./
+[2026-12-17T05:47:20.895Z] #9 DONE 0.0s
+[2026-12-17T05:47:20.895Z] 
+[2026-12-17T05:47:20.895Z] #10 [build 4/6] COPY .mvn .mvn
+[2026-12-17T05:47:20.895Z] #10 DONE 0.0s
+[2026-12-17T05:47:20.895Z] 
+[2026-12-17T05:47:20.895Z] #11 [build 5/6] COPY src src
+[2026-12-17T05:47:20.895Z] #11 DONE 0.0s
+[2026-12-17T05:47:20.895Z] 
+[2026-12-17T05:47:20.895Z] #12 [build 6/6] RUN --mount=type=cache,target=/root/.m2 ./mvnw -B -ntp package -DskipTests
+[2026-12-17T05:47:21.807Z] #12 0.992 [INFO] Scanning for projects...
+[2026-12-17T05:47:22.057Z] #12 1.091 [INFO] Loaded 24926 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[2026-12-17T05:47:22.308Z] #12 1.590 [INFO] 
+[2026-12-17T05:47:22.308Z] #12 1.591 [INFO] -------------------< com.example.triage:ai-service >--------------------
+[2026-12-17T05:47:22.308Z] #12 1.591 [INFO] Building incident-triage-ai-service 0.0.1-SNAPSHOT
+[2026-12-17T05:47:22.308Z] #12 1.591 [INFO]   from pom.xml
+[2026-12-17T05:47:22.308Z] #12 1.591 [INFO] --------------------------------[ jar ]---------------------------------
+[2026-12-17T05:47:22.858Z] #12 1.977 [INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[2026-12-17T05:47:24.202Z] #12 3.306 [INFO] 
+[2026-12-17T05:47:24.202Z] #12 3.306 [INFO] --- jacoco:0.8.14:prepare-agent (prepare-agent) @ ai-service ---
+[2026-12-17T05:47:24.202Z] #12 3.381 [INFO] argLine set to -javaagent:/root/.m2/repository/org/jacoco/org.jacoco.agent/0.8.14/org.jacoco.agent-0.8.14-runtime.jar=destfile=/src/target/jacoco.exec,excludes=com/example/triage/ai/AiServiceApplication.class
+[2026-12-17T05:47:24.202Z] #12 3.381 [INFO] 
+[2026-12-17T05:47:24.202Z] #12 3.381 [INFO] --- resources:3.5.0:resources (default-resources) @ ai-service ---
+[2026-12-17T05:47:24.202Z] #12 3.426 [INFO] Copying 1 resource from src/main/resources to target/classes
+[2026-12-17T05:47:24.452Z] #12 3.433 [INFO] Copying 0 resource from src/main/resources to target/classes
+[2026-12-17T05:47:24.452Z] #12 3.434 [INFO] 
+[2026-12-17T05:47:24.452Z] #12 3.434 [INFO] --- compiler:3.15.0:compile (default-compile) @ ai-service ---
+[2026-12-17T05:47:24.452Z] #12 3.499 [INFO] Recompiling the module because of changed source code.
+[2026-12-17T05:47:24.452Z] #12 3.505 [INFO] Compiling 18 source files with javac [debug parameters release 25] to target/classes
+[2026-12-17T05:47:25.003Z] #12 4.128 [INFO] 
+[2026-12-17T05:47:25.003Z] #12 4.128 [INFO] --- resources:3.5.0:testResources (default-testResources) @ ai-service ---
+[2026-12-17T05:47:25.003Z] #12 4.131 [INFO] skip non existing resourceDirectory /src/src/test/resources
+[2026-12-17T05:47:25.003Z] #12 4.132 [INFO] 
+[2026-12-17T05:47:25.003Z] #12 4.132 [INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ ai-service ---
+[2026-12-17T05:47:25.003Z] #12 4.138 [INFO] Recompiling the module because of changed dependency.
+[2026-12-17T05:47:25.003Z] #12 4.139 [INFO] Compiling 18 source files with javac [debug parameters release 25] to target/test-classes
+[2026-12-17T05:47:25.554Z] #12 4.752 [INFO] 
+[2026-12-17T05:47:25.554Z] #12 4.753 [INFO] --- surefire:3.5.6:test (default-test) @ ai-service ---
+[2026-12-17T05:47:25.554Z] #12 4.874 [INFO] Tests are skipped.
+[2026-12-17T05:47:25.554Z] #12 4.874 [INFO] 
+[2026-12-17T05:47:25.554Z] #12 4.874 [INFO] --- jar:3.5.1:jar (default-jar) @ ai-service ---
+[2026-12-17T05:47:25.805Z] #12 5.020 [INFO] Building jar: /src/target/ai-service.jar
+[2026-12-17T05:47:26.055Z] #12 5.049 [INFO] 
+[2026-12-17T05:47:26.055Z] #12 5.050 [INFO] --- spring-boot:4.1.3:repackage (repackage) @ ai-service ---
+[2026-12-17T05:47:26.055Z] #12 5.075 [INFO] Loaded 50 auto-discovered prefixes for remote repository ow2-snapshot (prefixes-ow2-snapshot.txt)
+[2026-12-17T05:47:26.055Z] #12 5.352 [INFO] Replacing main artifact /src/target/ai-service.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[2026-12-17T05:47:26.306Z] #12 5.352 [INFO] The original artifact has been renamed to /src/target/ai-service.jar.original
+[2026-12-17T05:47:26.306Z] #12 5.353 [INFO] ------------------------------------------------------------------------
+[2026-12-17T05:47:26.306Z] #12 5.353 [INFO] BUILD SUCCESS
+[2026-12-17T05:47:26.306Z] #12 5.353 [INFO] ------------------------------------------------------------------------
+[2026-12-17T05:47:26.306Z] #12 5.353 [INFO] Total time:  4.390 s
+[2026-12-17T05:47:26.306Z] #12 5.353 [INFO] Finished at: 2026-12-17T05:47:26Z
+[2026-12-17T05:47:26.306Z] #12 5.353 [INFO] ------------------------------------------------------------------------
+[2026-12-17T05:47:26.306Z] #12 DONE 5.5s
+[2026-12-17T05:47:26.557Z] 
+[2026-12-17T05:47:26.557Z] #13 [test 1/1] RUN --mount=type=cache,target=/root/.m2 ./mvnw -B -ntp verify
+[2026-12-17T05:47:27.468Z] #13 0.970 [INFO] Scanning for projects...
+[2026-12-17T05:47:27.468Z] #13 1.071 [INFO] Loaded 24926 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[2026-12-17T05:47:27.468Z] #13 1.260 [INFO] 
+[2026-12-17T05:47:27.468Z] #13 1.260 [INFO] -------------------< com.example.triage:ai-service >--------------------
+[2026-12-17T05:47:27.468Z] #13 1.260 [INFO] Building incident-triage-ai-service 0.0.1-SNAPSHOT
+[2026-12-17T05:47:27.468Z] #13 1.260 [INFO]   from pom.xml
+[2026-12-17T05:47:27.718Z] #13 1.261 [INFO] --------------------------------[ jar ]---------------------------------
+[2026-12-17T05:47:27.718Z] #13 1.480 [INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[2026-12-17T05:47:28.630Z] #13 2.318 [INFO] 
+[2026-12-17T05:47:28.880Z] #13 2.318 [INFO] --- jacoco:0.8.14:prepare-agent (prepare-agent) @ ai-service ---
+[2026-12-17T05:47:28.880Z] #13 2.408 [INFO] argLine set to -javaagent:/root/.m2/repository/org/jacoco/org.jacoco.agent/0.8.14/org.jacoco.agent-0.8.14-runtime.jar=destfile=/src/target/jacoco.exec,excludes=com/example/triage/ai/AiServiceApplication.class
+[2026-12-17T05:47:28.880Z] #13 2.408 [INFO] 
+[2026-12-17T05:47:28.880Z] #13 2.409 [INFO] --- resources:3.5.0:resources (default-resources) @ ai-service ---
+[2026-12-17T05:47:28.880Z] #13 2.464 [INFO] Copying 1 resource from src/main/resources to target/classes
+[2026-12-17T05:47:28.880Z] #13 2.474 [INFO] Copying 0 resource from src/main/resources to target/classes
+[2026-12-17T05:47:28.880Z] #13 2.474 [INFO] 
+[2026-12-17T05:47:28.880Z] #13 2.474 [INFO] --- compiler:3.15.0:compile (default-compile) @ ai-service ---
+[2026-12-17T05:47:28.880Z] #13 2.562 [INFO] Nothing to compile - all classes are up to date.
+[2026-12-17T05:47:28.880Z] #13 2.563 [INFO] 
+[2026-12-17T05:47:28.880Z] #13 2.563 [INFO] --- resources:3.5.0:testResources (default-testResources) @ ai-service ---
+[2026-12-17T05:47:28.880Z] #13 2.565 [INFO] skip non existing resourceDirectory /src/src/test/resources
+[2026-12-17T05:47:29.131Z] #13 2.566 [INFO] 
+[2026-12-17T05:47:29.131Z] #13 2.566 [INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ ai-service ---
+[2026-12-17T05:47:29.131Z] #13 2.573 [INFO] Nothing to compile - all classes are up to date.
+[2026-12-17T05:47:29.131Z] #13 2.574 [INFO] 
+[2026-12-17T05:47:29.131Z] #13 2.574 [INFO] --- surefire:3.5.6:test (default-test) @ ai-service ---
+[2026-12-17T05:47:29.131Z] #13 2.681 [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[2026-12-17T05:47:29.131Z] #13 2.716 [INFO] 
+[2026-12-17T05:47:29.131Z] #13 2.716 [INFO] -------------------------------------------------------
+[2026-12-17T05:47:29.131Z] #13 2.716 [INFO]  T E S T S
+[2026-12-17T05:47:29.131Z] #13 2.716 [INFO] -------------------------------------------------------
+[2026-12-17T05:47:30.042Z] #13 3.635 [INFO] Running com.example.triage.ai.config.TriagePropertiesTest
+[2026-12-17T05:47:30.593Z] #13 4.178 [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.501 s -- in com.example.triage.ai.config.TriagePropertiesTest
+[2026-12-17T05:47:30.593Z] #13 4.178 [INFO] Running com.example.triage.ai.controller.ClassificationControllerTest
+[2026-12-17T05:47:30.844Z] #13 4.245 05:47:30.418 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.example.triage.ai.controller.ClassificationControllerTest]: ClassificationControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+[2026-12-17T05:47:30.844Z] #13 4.438 05:47:30.553 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.example.triage.ai.AiServiceApplication for test class com.example.triage.ai.controller.ClassificationControllerTest
+[2026-12-17T05:47:30.844Z] #13 4.440 05:47:30.567 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.example.triage.ai.controller.ClassificationControllerTest]: ClassificationControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+[2026-12-17T05:47:30.844Z] #13 4.441 05:47:30.567 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.example.triage.ai.support.AbstractTrainedModelTest]: AbstractTrainedModelTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+[2026-12-17T05:47:30.844Z] #13 4.441 05:47:30.570 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.example.triage.ai.AiServiceApplication for test class com.example.triage.ai.controller.ClassificationControllerTest
+[2026-12-17T05:47:31.094Z] #13 4.742 
+[2026-12-17T05:47:31.095Z] #13 4.742   .   ____          _            __ _ _
+[2026-12-17T05:47:31.095Z] #13 4.742  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+[2026-12-17T05:47:31.095Z] #13 4.742 ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+[2026-12-17T05:47:31.095Z] #13 4.742  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+[2026-12-17T05:47:31.095Z] #13 4.742   '  |____| .__|_| |_|_| |_\__, | / / / /
+[2026-12-17T05:47:31.095Z] #13 4.742  =========|_|==============|___/=/_/_/_/
+[2026-12-17T05:47:31.095Z] #13 4.742 
+[2026-12-17T05:47:31.095Z] #13 4.742  :: Spring Boot ::                (v4.1.3)
+[2026-12-17T05:47:31.095Z] #13 4.742 
+[2026-12-17T05:47:31.896Z] #13 5.344 2026-12-17T05:47:31.475Z  INFO 194 --- [ai-service] [           main] c.e.triage.ai.service.TrainingService    : Model test-1 trained: accuracy=1.0, trainSize=12, testSize=6, k=3, written to /tmp/triage-model-context12390620187912885114/model
+[2026-12-17T05:47:31.896Z] #13 5.344 2026-12-17T05:47:31.489Z  INFO 194 --- [ai-service] [           main] c.e.t.a.c.ClassificationControllerTest   : Starting ClassificationControllerTest using Java 25.0.5.1 with PID 194 (started by root in /src)
+[2026-12-17T05:47:31.896Z] #13 5.344 2026-12-17T05:47:31.490Z  INFO 194 --- [ai-service] [           main] c.e.t.a.c.ClassificationControllerTest   : No active profile set, falling back to 1 default profile: "default"
+[2026-12-17T05:47:32.807Z] #13 6.366 2026-12-17T05:47:32.540Z  INFO 194 --- [ai-service] [           main] c.e.triage.ai.service.ClassifierService  : Model test-1 loaded (accuracy 1.0)
+[2026-12-17T05:47:33.358Z] #13 6.969 2026-12-17T05:47:33.108Z  INFO 194 --- [ai-service] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+[2026-12-17T05:47:33.358Z] #13 6.969 2026-12-17T05:47:33.108Z  INFO 194 --- [ai-service] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+[2026-12-17T05:47:33.358Z] #13 6.970 2026-12-17T05:47:33.116Z  INFO 194 --- [ai-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+[2026-12-17T05:47:33.358Z] #13 6.971 2026-12-17T05:47:33.124Z  INFO 194 --- [ai-service] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 15 ms
+[2026-12-17T05:47:33.358Z] #13 7.034 2026-12-17T05:47:33.169Z  INFO 194 --- [ai-service] [           main] c.e.t.a.c.ClassificationControllerTest   : Started ClassificationControllerTest in 2.544 seconds (process running for 4.206)
+[2026-12-17T05:47:33.358Z] #13 7.072 Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+[2026-12-17T05:47:33.609Z] #13 7.287 OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[2026-12-17T05:47:33.859Z] #13 7.370 WARNING: A Java agent has been loaded dynamically (/root/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.17/byte-buddy-agent-1.18.17.jar)
+[2026-12-17T05:47:33.859Z] #13 7.370 WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+[2026-12-17T05:47:33.859Z] #13 7.370 WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+[2026-12-17T05:47:33.859Z] #13 7.370 WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[2026-12-17T05:47:34.110Z] #13 7.826 [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.659 s -- in com.example.triage.ai.controller.ClassificationControllerTest
+[2026-12-17T05:47:34.110Z] #13 7.826 [INFO] Running com.example.triage.ai.controller.NoModelTest
+[2026-12-17T05:47:34.360Z] #13 7.972 2026-12-17T05:47:33.996Z  INFO 194 --- [ai-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.triage.ai.controller.NoModelTest]: NoModelTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+[2026-12-17T05:47:34.360Z] #13 7.979 2026-12-17T05:47:33.998Z  INFO 194 --- [ai-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.triage.ai.AiServiceApplication for test class com.example.triage.ai.controller.NoModelTest
+[2026-12-17T05:47:34.360Z] #13 7.980 2026-12-17T05:47:33.999Z  INFO 194 --- [ai-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.triage.ai.controller.NoModelTest]: NoModelTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+[2026-12-17T05:47:34.360Z] #13 7.981 2026-12-17T05:47:34.000Z  INFO 194 --- [ai-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.triage.ai.AiServiceApplication for test class com.example.triage.ai.controller.NoModelTest
+[2026-12-17T05:47:34.360Z] #13 7.983 
+[2026-12-17T05:47:34.360Z] #13 7.983   .   ____          _            __ _ _
+[2026-12-17T05:47:34.360Z] #13 7.984  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+[2026-12-17T05:47:34.360Z] #13 7.984 ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+[2026-12-17T05:47:34.360Z] #13 7.984  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+[2026-12-17T05:47:34.360Z] #13 7.986   '  |____| .__|_| |_|_| |_\__, | / / / /
+[2026-12-17T05:47:34.360Z] #13 7.986  =========|_|==============|___/=/_/_/_/
+[2026-12-17T05:47:34.360Z] #13 7.986 
+[2026-12-17T05:47:34.360Z] #13 7.986  :: Spring Boot ::                (v4.1.3)
+[2026-12-17T05:47:34.360Z] #13 7.986 
+[2026-12-17T05:47:34.360Z] #13 7.986 2026-12-17T05:47:34.024Z  INFO 194 --- [ai-service] [           main] c.e.triage.ai.controller.NoModelTest     : Starting NoModelTest using Java 25.0.5.1 with PID 194 (started by root in /src)
+[2026-12-17T05:47:34.360Z] #13 7.987 2026-12-17T05:47:34.024Z  INFO 194 --- [ai-service] [           main] c.e.triage.ai.controller.NoModelTest     : No active profile set, falling back to 1 default profile: "default"
+[2026-12-17T05:47:34.611Z] #13 8.072 2026-12-17T05:47:34.244Z  WARN 194 --- [ai-service] [           main] c.e.triage.ai.service.ClassifierService  : No model in /tmp/triage-no-model8965980633273492874: classification answers 503 until the model is trained
+[2026-12-17T05:47:34.611Z] #13 8.167 2026-12-17T05:47:34.346Z  INFO 194 --- [ai-service] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+[2026-12-17T05:47:34.611Z] #13 8.167 2026-12-17T05:47:34.346Z  INFO 194 --- [ai-service] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+[2026-12-17T05:47:34.611Z] #13 8.167 2026-12-17T05:47:34.348Z  INFO 194 --- [ai-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+[2026-12-17T05:47:34.611Z] #13 8.167 2026-12-17T05:47:34.351Z  INFO 194 --- [ai-service] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 5 ms
+[2026-12-17T05:47:34.611Z] #13 8.167 2026-12-17T05:47:34.360Z  INFO 194 --- [ai-service] [           main] c.e.triage.ai.controller.NoModelTest     : Started NoModelTest in 0.355 seconds (process running for 5.397)
+[2026-12-17T05:47:34.611Z] #13 8.217 [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.408 s -- in com.example.triage.ai.controller.NoModelTest
+[2026-12-17T05:47:34.862Z] #13 8.223 [INFO] Running com.example.triage.ai.controller.ModelControllerTest
+[2026-12-17T05:47:34.862Z] #13 8.223 2026-12-17T05:47:34.405Z  INFO 194 --- [ai-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.triage.ai.controller.ModelControllerTest]: ModelControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+[2026-12-17T05:47:34.862Z] #13 8.224 2026-12-17T05:47:34.407Z  INFO 194 --- [ai-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.triage.ai.AiServiceApplication for test class com.example.triage.ai.controller.ModelControllerTest
+[2026-12-17T05:47:34.862Z] #13 8.224 2026-12-17T05:47:34.408Z  INFO 194 --- [ai-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.triage.ai.controller.ModelControllerTest]: ModelControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+[2026-12-17T05:47:34.862Z] #13 8.224 2026-12-17T05:47:34.408Z  INFO 194 --- [ai-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.triage.ai.support.AbstractTrainedModelTest]: AbstractTrainedModelTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+[2026-12-17T05:47:34.862Z] #13 8.224 2026-12-17T05:47:34.409Z  INFO 194 --- [ai-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.triage.ai.AiServiceApplication for test class com.example.triage.ai.controller.ModelControllerTest
+[2026-12-17T05:47:34.862Z] #13 8.239 [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.028 s -- in com.example.triage.ai.controller.ModelControllerTest
+[2026-12-17T05:47:34.862Z] #13 8.240 [INFO] Running com.example.triage.ai.repository.DatasetRepositoryTest
+[2026-12-17T05:47:34.862Z] #13 8.266 [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.024 s -- in com.example.triage.ai.repository.DatasetRepositoryTest
+[2026-12-17T05:47:34.862Z] #13 8.266 [INFO] Running com.example.triage.ai.repository.ModelRepositoryTest
+[2026-12-17T05:47:34.862Z] #13 8.418 [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.149 s -- in com.example.triage.ai.repository.ModelRepositoryTest
+[2026-12-17T05:47:34.862Z] #13 8.418 [INFO] Running com.example.triage.ai.runner.TrainingRunnerTest
+[2026-12-17T05:47:34.862Z] #13 8.473 2026-12-17T05:47:34.667Z  INFO 194 --- [ai-service] [           main] c.e.triage.ai.service.TrainingService    : Model test-1 trained: accuracy=1.0, trainSize=12, testSize=6, k=3, written to /tmp/junit-10861474813086589460/model
+[2026-12-17T05:47:34.862Z] #13 8.479 [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.061 s -- in com.example.triage.ai.runner.TrainingRunnerTest
+[2026-12-17T05:47:34.862Z] #13 8.485 [INFO] Running com.example.triage.ai.runner.TrainProfileContextTest
+[2026-12-17T05:47:34.862Z] #13 8.577 
+[2026-12-17T05:47:35.112Z] #13 8.577   .   ____          _            __ _ _
+[2026-12-17T05:47:35.112Z] #13 8.579  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+[2026-12-17T05:47:35.112Z] #13 8.579 ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+[2026-12-17T05:47:35.112Z] #13 8.579  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+[2026-12-17T05:47:35.112Z] #13 8.580   '  |____| .__|_| |_|_| |_\__, | / / / /
+[2026-12-17T05:47:35.112Z] #13 8.580  =========|_|==============|___/=/_/_/_/
+[2026-12-17T05:47:35.112Z] #13 8.580 
+[2026-12-17T05:47:35.112Z] #13 8.580  :: Spring Boot ::                (v4.1.3)
+[2026-12-17T05:47:35.112Z] #13 8.580 
+[2026-12-17T05:47:35.112Z] #13 8.580 2026-12-17T05:47:34.692Z  INFO 194 --- [ai-service] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.5.6 using Java 25.0.5.1 with PID 194 (started by root in /src)
+[2026-12-17T05:47:35.112Z] #13 8.581 2026-12-17T05:47:34.692Z  INFO 194 --- [ai-service] [           main] o.a.maven.surefire.booter.ForkedBooter   : The following 1 profile is active: "train"
+[2026-12-17T05:47:35.112Z] #13 8.675 2026-12-17T05:47:34.787Z  WARN 194 --- [ai-service] [           main] c.e.triage.ai.service.ClassifierService  : No model in /tmp/junit-10658700467277640908/model: classification answers 503 until the model is trained
+[2026-12-17T05:47:35.112Z] #13 8.675 2026-12-17T05:47:34.808Z  INFO 194 --- [ai-service] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.134 seconds (process running for 5.846)
+[2026-12-17T05:47:35.112Z] #13 8.734 2026-12-17T05:47:34.926Z  INFO 194 --- [ai-service] [           main] c.e.triage.ai.service.TrainingService    : Model test-1 trained: accuracy=1.0, trainSize=12, testSize=6, k=5, written to /tmp/junit-10658700467277640908/model
+[2026-12-17T05:47:35.112Z] #13 8.749 [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.262 s -- in com.example.triage.ai.runner.TrainProfileContextTest
+[2026-12-17T05:47:35.112Z] #13 8.750 [INFO] Running com.example.triage.ai.health.ModelHealthIndicatorTest
+[2026-12-17T05:47:35.364Z] #13 8.889 2026-12-17T05:47:35.003Z  INFO 194 --- [ai-service] [           main] c.e.triage.ai.service.TrainingService    : Model test-1 trained: accuracy=1.0, trainSize=12, testSize=6, k=3, written to /tmp/junit-18332364895200785028/trained/model
+[2026-12-17T05:47:35.364Z] #13 8.889 2026-12-17T05:47:35.063Z  INFO 194 --- [ai-service] [           main] c.e.triage.ai.service.ClassifierService  : Model test-1 loaded (accuracy 1.0)
+[2026-12-17T05:47:35.364Z] #13 8.889 2026-12-17T05:47:35.064Z  WARN 194 --- [ai-service] [           main] c.e.triage.ai.service.ClassifierService  : No model in /tmp/junit-18332364895200785028/none: classification answers 503 until the model is trained
+[2026-12-17T05:47:35.364Z] #13 8.895 [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.156 s -- in com.example.triage.ai.health.ModelHealthIndicatorTest
+[2026-12-17T05:47:35.364Z] #13 8.895 [INFO] Running com.example.triage.ai.service.EvaluationServiceTest
+[2026-12-17T05:47:35.364Z] #13 9.020 [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.105 s -- in com.example.triage.ai.service.EvaluationServiceTest
+[2026-12-17T05:47:35.364Z] #13 9.020 [INFO] Running com.example.triage.ai.service.KnnClassifierTest
+[2026-12-17T05:47:35.364Z] #13 9.021 [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.example.triage.ai.service.KnnClassifierTest
+[2026-12-17T05:47:35.364Z] #13 9.021 [INFO] Running com.example.triage.ai.service.ClassifierServiceTest
+[2026-12-17T05:47:35.614Z] #13 9.131 2026-12-17T05:47:35.285Z  INFO 194 --- [ai-service] [           main] c.e.triage.ai.service.TrainingService    : Model test-1 trained: accuracy=1.0, trainSize=12, testSize=6, k=3, written to /tmp/junit-5424501407461333375/model
+[2026-12-17T05:47:35.614Z] #13 9.132 2026-12-17T05:47:35.329Z  WARN 194 --- [ai-service] [           main] c.e.triage.ai.service.ClassifierService  : Cannot load model from /tmp/junit-5424501407461333375/model: Unexpected character ('t' (code 116)): was expecting double-quote to start property name
+[2026-12-17T05:47:35.614Z] #13 9.132  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #2]
+[2026-12-17T05:47:35.614Z] #13 9.275 2026-12-17T05:47:35.408Z  INFO 194 --- [ai-service] [           main] c.e.triage.ai.service.TrainingService    : Model test-1 trained: accuracy=1.0, trainSize=12, testSize=6, k=3, written to /tmp/junit-14832558098817491886/model
+[2026-12-17T05:47:35.614Z] #13 9.277 2026-12-17T05:47:35.471Z  INFO 194 --- [ai-service] [           main] c.e.triage.ai.service.ClassifierService  : Model test-1 loaded (accuracy 1.0)
+[2026-12-17T05:47:35.614Z] #13 9.279 2026-12-17T05:47:35.476Z  WARN 194 --- [ai-service] [           main] c.e.triage.ai.service.ClassifierService  : No model in /tmp/junit-1171161127865119495/empty: classification answers 503 until the model is trained
+[2026-12-17T05:47:35.614Z] #13 9.284 [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.275 s -- in com.example.triage.ai.service.ClassifierServiceTest
+[2026-12-17T05:47:35.614Z] #13 9.284 [INFO] Running com.example.triage.ai.service.TrainingServiceTest
+[2026-12-17T05:47:35.614Z] #13 9.340 2026-12-17T05:47:35.536Z  INFO 194 --- [ai-service] [           main] c.e.triage.ai.service.TrainingService    : Model test-1 trained: accuracy=1.0, trainSize=12, testSize=6, k=3, written to /tmp/junit-1541696750572416527/model
+[2026-12-17T05:47:35.614Z] #13 9.347 [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.064 s -- in com.example.triage.ai.service.TrainingServiceTest
+[2026-12-17T05:47:35.614Z] #13 9.400 [INFO] 
+[2026-12-17T05:47:35.614Z] #13 9.400 [INFO] Results:
+[2026-12-17T05:47:35.614Z] #13 9.400 [INFO] 
+[2026-12-17T05:47:35.866Z] #13 9.400 [INFO] Tests run: 22, Failures: 0, Errors: 0, Skipped: 0
+[2026-12-17T05:47:35.866Z] #13 9.400 [INFO] 
+[2026-12-17T05:47:35.866Z] #13 9.402 [INFO] 
+[2026-12-17T05:47:35.866Z] #13 9.402 [INFO] --- jar:3.5.1:jar (default-jar) @ ai-service ---
+[2026-12-17T05:47:35.866Z] #13 9.550 [INFO] Building jar: /src/target/ai-service.jar
+[2026-12-17T05:47:36.116Z] #13 9.695 [INFO] 
+[2026-12-17T05:47:36.116Z] #13 9.695 [INFO] --- spring-boot:4.1.3:repackage (repackage) @ ai-service ---
+[2026-12-17T05:47:36.116Z] #13 9.739 [INFO] Loaded 50 auto-discovered prefixes for remote repository ow2-snapshot (prefixes-ow2-snapshot.txt)
+[2026-12-17T05:47:36.367Z] #13 10.05 [INFO] Replacing main artifact /src/target/ai-service.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[2026-12-17T05:47:36.617Z] #13 10.05 [INFO] The original artifact has been renamed to /src/target/ai-service.jar.original
+[2026-12-17T05:47:36.617Z] #13 10.05 [INFO] 
+[2026-12-17T05:47:36.617Z] #13 10.05 [INFO] --- jacoco:0.8.14:report (report) @ ai-service ---
+[2026-12-17T05:47:36.617Z] #13 10.06 [INFO] Loading execution data file /src/target/jacoco.exec
+[2026-12-17T05:47:36.617Z] #13 10.12 [INFO] Analyzed bundle 'incident-triage-ai-service' with 20 classes
+[2026-12-17T05:47:36.617Z] #13 10.21 [INFO] 
+[2026-12-17T05:47:36.617Z] #13 10.21 [INFO] --- jacoco:0.8.14:check (check) @ ai-service ---
+[2026-12-17T05:47:36.868Z] #13 10.22 [INFO] Loading execution data file /src/target/jacoco.exec
+[2026-12-17T05:47:36.868Z] #13 10.23 [INFO] Analyzed bundle 'ai-service' with 20 classes
+[2026-12-17T05:47:36.868Z] #13 10.23 [INFO] All coverage checks have been met.
+[2026-12-17T05:47:36.868Z] #13 10.23 [INFO] ------------------------------------------------------------------------
+[2026-12-17T05:47:36.868Z] #13 10.23 [INFO] BUILD SUCCESS
+[2026-12-17T05:47:36.868Z] #13 10.23 [INFO] ------------------------------------------------------------------------
+[2026-12-17T05:47:36.868Z] #13 10.23 [INFO] Total time:  9.283 s
+[2026-12-17T05:47:36.868Z] #13 10.23 [INFO] Finished at: 2026-12-17T05:47:36Z
+[2026-12-17T05:47:36.868Z] #13 10.23 [INFO] ------------------------------------------------------------------------
+[2026-12-17T05:47:36.868Z] #13 DONE 10.3s
+[2026-12-17T05:47:36.868Z] 
+[2026-12-17T05:47:36.868Z] #14 exporting to image
+[2026-12-17T05:47:36.868Z] #14 exporting layers
+[2026-12-17T05:47:40.096Z] #14 exporting layers 3.6s done
+[2026-12-17T05:47:40.346Z] #14 exporting manifest sha256:7925f23a1ad62fdc21ce913d45a621f47a18165bdac2c252a85374951cd4573d done
+[2026-12-17T05:47:40.346Z] #14 exporting config sha256:dc12dccdfdea671d2d71854dbeeaae37356b96c137d7ed70e8cc697721e5d259 done
+[2026-12-17T05:47:40.346Z] #14 exporting attestation manifest sha256:1a1257d181d3c66c6c0962f2a2beb9bb90892258e1763e8abc048a850e3aa704 done
+[2026-12-17T05:47:40.346Z] #14 exporting manifest list sha256:066e9bf8539ee3a1c6d689e42eaad6f0c021252e5258e88746464f56385d3e85 done
+[2026-12-17T05:47:40.346Z] #14 naming to moby-dangling@sha256:066e9bf8539ee3a1c6d689e42eaad6f0c021252e5258e88746464f56385d3e85 done
+[2026-12-17T05:47:40.346Z] #14 unpacking to moby-dangling@sha256:066e9bf8539ee3a1c6d689e42eaad6f0c021252e5258e88746464f56385d3e85
+[2026-12-17T05:47:40.897Z] #14 unpacking to moby-dangling@sha256:066e9bf8539ee3a1c6d689e42eaad6f0c021252e5258e88746464f56385d3e85 0.5s done
+[2026-12-17T05:47:40.897Z] #14 DONE 4.1s
+[2026-12-17T05:47:40.897Z] + docker build -t incident-triage/ai-service:PR-1-1 ai-service
+[2026-12-17T05:47:40.897Z] #0 building with "default" instance using docker driver
+[2026-12-17T05:47:40.897Z] 
+[2026-12-17T05:47:40.897Z] #1 [internal] load build definition from Dockerfile
+[2026-12-17T05:47:40.897Z] #1 transferring dockerfile: 1.77kB done
+[2026-12-17T05:47:40.897Z] #1 DONE 0.0s
+[2026-12-17T05:47:40.897Z] 
+[2026-12-17T05:47:40.897Z] #2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+[2026-12-17T05:47:40.897Z] #2 DONE 0.1s
+[2026-12-17T05:47:41.147Z] 
+[2026-12-17T05:47:41.147Z] #3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+[2026-12-17T05:47:41.147Z] #3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 done
+[2026-12-17T05:47:41.147Z] #3 CACHED
+[2026-12-17T05:47:41.147Z] 
+[2026-12-17T05:47:41.147Z] #4 [internal] load metadata for docker.io/library/eclipse-temurin:25-jre
+[2026-12-17T05:47:41.147Z] #4 DONE 0.1s
+[2026-12-17T05:47:41.147Z] 
+[2026-12-17T05:47:41.147Z] #5 [internal] load metadata for docker.io/library/eclipse-temurin:25-jdk
+[2026-12-17T05:47:41.397Z] #5 DONE 0.3s
+[2026-12-17T05:47:41.648Z] 
+[2026-12-17T05:47:41.648Z] #6 [internal] load .dockerignore
+[2026-12-17T05:47:41.648Z] #6 transferring context: 159B done
+[2026-12-17T05:47:41.648Z] #6 DONE 0.0s
+[2026-12-17T05:47:41.648Z] 
+[2026-12-17T05:47:41.648Z] #7 [internal] load build context
+[2026-12-17T05:47:41.648Z] #7 transferring context: 26.28kB done
+[2026-12-17T05:47:41.648Z] #7 DONE 0.0s
+[2026-12-17T05:47:41.648Z] 
+[2026-12-17T05:47:41.648Z] #8 [runtime 1/5] FROM docker.io/library/eclipse-temurin:25-jre@sha256:daac5882d913911e9e6a8636545b89fa774963a97a2f18f57825d288246ff15a
+[2026-12-17T05:47:41.648Z] #8 resolve docker.io/library/eclipse-temurin:25-jre@sha256:daac5882d913911e9e6a8636545b89fa774963a97a2f18f57825d288246ff15a done
+[2026-12-17T05:47:41.648Z] #8 CACHED
+[2026-12-17T05:47:41.648Z] 
+[2026-12-17T05:47:41.648Z] #9 [build 1/6] FROM docker.io/library/eclipse-temurin:25-jdk@sha256:a3004be8af9de358fb952d3535a3c3475d16d32430b9dff29f91a6fb8f9c8677
+[2026-12-17T05:47:41.648Z] #9 resolve docker.io/library/eclipse-temurin:25-jdk@sha256:a3004be8af9de358fb952d3535a3c3475d16d32430b9dff29f91a6fb8f9c8677 done
+[2026-12-17T05:47:41.648Z] #9 DONE 0.0s
+[2026-12-17T05:47:41.648Z] 
+[2026-12-17T05:47:41.648Z] #10 [build 5/6] COPY src src
+[2026-12-17T05:47:41.648Z] #10 CACHED
+[2026-12-17T05:47:41.648Z] 
+[2026-12-17T05:47:41.648Z] #11 [build 2/6] WORKDIR /src
+[2026-12-17T05:47:41.648Z] #11 CACHED
+[2026-12-17T05:47:41.648Z] 
+[2026-12-17T05:47:41.648Z] #12 [build 3/6] COPY mvnw pom.xml ./
+[2026-12-17T05:47:41.648Z] #12 CACHED
+[2026-12-17T05:47:41.648Z] 
+[2026-12-17T05:47:41.648Z] #13 [build 4/6] COPY .mvn .mvn
+[2026-12-17T05:47:41.648Z] #13 CACHED
+[2026-12-17T05:47:41.648Z] 
+[2026-12-17T05:47:41.648Z] #14 [build 6/6] RUN --mount=type=cache,target=/root/.m2 ./mvnw -B -ntp package -DskipTests
+[2026-12-17T05:47:41.648Z] #14 CACHED
+[2026-12-17T05:47:41.648Z] 
+[2026-12-17T05:47:41.648Z] #15 [runtime 2/5] RUN apt-get update && apt-get install -y --no-install-recommends curl     && rm -rf /var/lib/apt/lists/*     && useradd --system --user-group --uid 10001 app     && mkdir /model /cache && chown app:app /model /cache
+[2026-12-17T05:47:41.648Z] #15 0.249 Get:1 http://security.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+[2026-12-17T05:47:41.898Z] #15 0.400 Get:2 http://archive.ubuntu.com/ubuntu resolute InRelease [136 kB]
+[2026-12-17T05:47:41.898Z] #15 0.577 Get:3 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Packages [779 kB]
+[2026-12-17T05:47:42.149Z] #15 0.856 Get:4 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Packages [1,061 kB]
+[2026-12-17T05:47:42.399Z] #15 0.935 Get:5 http://security.ubuntu.com/ubuntu resolute-security/multiverse amd64 Packages [54.1 kB]
+[2026-12-17T05:47:42.399Z] #15 0.937 Get:6 http://security.ubuntu.com/ubuntu resolute-security/restricted amd64 Packages [840 kB]
+[2026-12-17T05:47:42.399Z] #15 1.055 Get:7 http://archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+[2026-12-17T05:47:42.649Z] #15 1.313 Get:8 http://archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+[2026-12-17T05:47:43.200Z] #15 1.680 Get:9 http://archive.ubuntu.com/ubuntu resolute/multiverse amd64 Packages [352 kB]
+[2026-12-17T05:47:43.200Z] #15 1.906 Get:10 http://archive.ubuntu.com/ubuntu resolute/main amd64 Packages [1,874 kB]
+[2026-12-17T05:47:43.750Z] #15 2.351 Get:11 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages [20.1 MB]
+[2026-12-17T05:47:45.093Z] #15 3.506 Get:12 http://archive.ubuntu.com/ubuntu resolute/restricted amd64 Packages [189 kB]
+[2026-12-17T05:47:45.093Z] #15 3.638 Get:13 http://archive.ubuntu.com/ubuntu resolute-updates/restricted amd64 Packages [873 kB]
+[2026-12-17T05:47:45.093Z] #15 3.653 Get:14 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 Packages [40.9 kB]
+[2026-12-17T05:47:45.093Z] #15 3.653 Get:15 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [1,222 kB]
+[2026-12-17T05:47:45.093Z] #15 3.675 Get:16 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [615 kB]
+[2026-12-17T05:47:45.093Z] #15 3.685 Get:17 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Packages [3,308 B]
+[2026-12-17T05:47:45.644Z] #15 4.115 Fetched 28.6 MB in 4s (7,131 kB/s)
+[2026-12-17T05:47:45.894Z] #15 4.115 Reading package lists...
+[2026-12-17T05:47:46.695Z] #15 4.644 Reading package lists...
+[2026-12-17T05:47:46.695Z] #15 5.158 Building dependency tree...
+[2026-12-17T05:47:46.695Z] #15 5.245 Reading state information...
+[2026-12-17T05:47:46.695Z] #15 5.272 Solving dependencies...
+[2026-12-17T05:47:46.695Z] #15 5.378 The following additional packages will be installed:
+[2026-12-17T05:47:46.695Z] #15 5.378   libcurl4t64 libgnutls30t64 libgssapi-krb5-2 libhogweed6t64 libidn2-0
+[2026-12-17T05:47:46.695Z] #15 5.378   libk5crypto3 libkeyutils1 libkrb5-3 libkrb5support0 libldap-common libldap2
+[2026-12-17T05:47:46.946Z] #15 5.378   libnettle8t64 libnghttp2-14 libpsl5t64 librtmp1 libsasl2-2
+[2026-12-17T05:47:46.946Z] #15 5.378   libsasl2-modules-db libssh2-1t64 libunistring5
+[2026-12-17T05:47:46.946Z] #15 5.379 Suggested packages:
+[2026-12-17T05:47:46.946Z] #15 5.379   gnutls-bin krb5-doc krb5-user
+[2026-12-17T05:47:46.946Z] #15 5.379 Recommended packages:
+[2026-12-17T05:47:46.946Z] #15 5.379   bash-completion krb5-locales publicsuffix libsasl2-modules
+[2026-12-17T05:47:46.946Z] #15 5.403 The following NEW packages will be installed:
+[2026-12-17T05:47:46.946Z] #15 5.403   curl libcurl4t64 libgnutls30t64 libgssapi-krb5-2 libhogweed6t64 libidn2-0
+[2026-12-17T05:47:46.946Z] #15 5.403   libk5crypto3 libkeyutils1 libkrb5-3 libkrb5support0 libldap-common libldap2
+[2026-12-17T05:47:46.946Z] #15 5.403   libnettle8t64 libnghttp2-14 libpsl5t64 librtmp1 libsasl2-2
+[2026-12-17T05:47:46.946Z] #15 5.404   libsasl2-modules-db libssh2-1t64 libunistring5
+[2026-12-17T05:47:47.196Z] #15 5.718 0 upgraded, 20 newly installed, 0 to remove and 29 not upgraded.
+[2026-12-17T05:47:47.196Z] #15 5.718 Need to get 4,051 kB of archives.
+[2026-12-17T05:47:47.196Z] #15 5.718 After this operation, 11.0 MB of additional disk space will be used.
+[2026-12-17T05:47:47.196Z] #15 5.718 Get:1 http://archive.ubuntu.com/ubuntu resolute/main amd64 libnettle8t64 amd64 3.10.2-1 [185 kB]
+[2026-12-17T05:47:47.747Z] #15 6.473 Get:2 http://archive.ubuntu.com/ubuntu resolute/main amd64 libhogweed6t64 amd64 3.10.2-1 [201 kB]
+[2026-12-17T05:47:47.997Z] #15 6.622 Get:3 http://archive.ubuntu.com/ubuntu resolute/main amd64 libunistring5 amd64 1.3-2build1 [610 kB]
+[2026-12-17T05:47:48.247Z] #15 6.860 Get:4 http://archive.ubuntu.com/ubuntu resolute/main amd64 libidn2-0 amd64 2.3.8-4build1 [67.6 kB]
+[2026-12-17T05:47:48.497Z] #15 6.878 Get:5 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libgnutls30t64 amd64 3.8.12-2ubuntu1.1 [1,029 kB]
+[2026-12-17T05:47:48.498Z] #15 7.037 Get:6 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libkrb5support0 amd64 1.22.1-2ubuntu4.3 [34.8 kB]
+[2026-12-17T05:47:48.498Z] #15 7.040 Get:7 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libk5crypto3 amd64 1.22.1-2ubuntu4.3 [82.0 kB]
+[2026-12-17T05:47:48.498Z] #15 7.048 Get:8 http://archive.ubuntu.com/ubuntu resolute/main amd64 libkeyutils1 amd64 1.6.3-6ubuntu3 [10.6 kB]
+[2026-12-17T05:47:48.498Z] #15 7.050 Get:9 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libkrb5-3 amd64 1.22.1-2ubuntu4.3 [361 kB]
+[2026-12-17T05:47:48.498Z] #15 7.087 Get:10 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libgssapi-krb5-2 amd64 1.22.1-2ubuntu4.3 [147 kB]
+[2026-12-17T05:47:48.498Z] #15 7.098 Get:11 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libnghttp2-14 amd64 1.68.0-2ubuntu0.3 [71.2 kB]
+[2026-12-17T05:47:48.498Z] #15 7.104 Get:12 http://archive.ubuntu.com/ubuntu resolute/main amd64 libpsl5t64 amd64 0.21.2-1.1build2 [59.5 kB]
+[2026-12-17T05:47:48.498Z] #15 7.109 Get:13 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libsasl2-modules-db amd64 2.1.28+dfsg1-9ubuntu3.1 [18.5 kB]
+[2026-12-17T05:47:48.498Z] #15 7.161 Get:14 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libsasl2-2 amd64 2.1.28+dfsg1-9ubuntu3.1 [54.0 kB]
+[2026-12-17T05:47:48.748Z] #15 7.310 Get:15 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libldap-common all 2.6.13+dfsg-0ubuntu0.26.04.1 [25.8 kB]
+[2026-12-17T05:47:48.748Z] #15 7.311 Get:16 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libldap2 amd64 2.6.13+dfsg-0ubuntu0.26.04.1 [194 kB]
+[2026-12-17T05:47:48.748Z] #15 7.317 Get:17 http://archive.ubuntu.com/ubuntu resolute/main amd64 librtmp1 amd64 2.4+20151223.gitfa8646d.1-3 [59.0 kB]
+[2026-12-17T05:47:48.748Z] #15 7.320 Get:18 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libssh2-1t64 amd64 1.11.1-1ubuntu0.26.04.4 [138 kB]
+[2026-12-17T05:47:48.748Z] #15 7.325 Get:19 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libcurl4t64 amd64 8.18.0-1ubuntu2.8 [430 kB]
+[2026-12-17T05:47:48.748Z] #15 7.341 Get:20 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 curl amd64 8.18.0-1ubuntu2.8 [273 kB]
+[2026-12-17T05:47:48.748Z] #15 7.434 debconf: unable to initialize frontend: Dialog
+[2026-12-17T05:47:48.748Z] #15 7.434 debconf: (TERM is not set, so the dialog frontend is not usable.)
+[2026-12-17T05:47:48.748Z] #15 7.434 debconf: falling back to frontend: Readline
+[2026-12-17T05:47:48.998Z] #15 7.434 debconf: unable to initialize frontend: Readline
+[2026-12-17T05:47:48.998Z] #15 7.434 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 20.)
+[2026-12-17T05:47:48.998Z] #15 7.434 debconf: falling back to frontend: Teletype
+[2026-12-17T05:47:48.998Z] #15 7.439 debconf: unable to initialize frontend: Teletype
+[2026-12-17T05:47:48.998Z] #15 7.439 debconf: (This frontend requires a controlling tty.)
+[2026-12-17T05:47:48.998Z] #15 7.439 debconf: falling back to frontend: Noninteractive
+[2026-12-17T05:47:49.249Z] #15 7.963 Fetched 4,051 kB in 2s (2,090 kB/s)
+[2026-12-17T05:47:49.499Z] #15 7.972 Selecting previously unselected package libnettle8t64:amd64.
+[2026-12-17T05:47:49.499Z] #15 7.972 (Reading database ... [2026-12-17T05:47:49.499Z] (Reading database ... 5%[2026-12-17T05:47:49.499Z] (Reading database ... 10%[2026-12-17T05:47:49.499Z] (Reading database ... 15%[2026-12-17T05:47:49.499Z] (Reading database ... 20%[2026-12-17T05:47:49.499Z] (Reading database ... 25%[2026-12-17T05:47:49.499Z] (Reading database ... 30%[2026-12-17T05:47:49.499Z] (Reading database ... 35%[2026-12-17T05:47:49.499Z] (Reading database ... 40%[2026-12-17T05:47:49.499Z] (Reading database ... 45%[2026-12-17T05:47:49.499Z] (Reading database ... 50%[2026-12-17T05:47:49.499Z] (Reading database ... 55%[2026-12-17T05:47:49.499Z] (Reading database ... 60%[2026-12-17T05:47:49.499Z] (Reading database ... 65%[2026-12-17T05:47:49.499Z] (Reading database ... 70%[2026-12-17T05:47:49.499Z] (Reading database ... 75%[2026-12-17T05:47:49.499Z] (Reading database ... 80%[2026-12-17T05:47:49.499Z] (Reading database ... 85%[2026-12-17T05:47:49.499Z] (Reading database ... 90%[2026-12-17T05:47:49.499Z] (Reading database ... 95%[2026-12-17T05:47:49.499Z] (Reading database ... 100%[2026-12-17T05:47:49.499Z] (Reading database ... 9790 files and directories currently installed.)
+[2026-12-17T05:47:49.499Z] #15 7.975 Preparing to unpack .../00-libnettle8t64_3.10.2-1_amd64.deb ...
+[2026-12-17T05:47:49.499Z] #15 7.976 Unpacking libnettle8t64:amd64 (3.10.2-1) ...
+[2026-12-17T05:47:49.499Z] #15 7.985 Selecting previously unselected package libhogweed6t64:amd64.
+[2026-12-17T05:47:49.499Z] #15 7.985 Preparing to unpack .../01-libhogweed6t64_3.10.2-1_amd64.deb ...
+[2026-12-17T05:47:49.499Z] #15 7.986 Unpacking libhogweed6t64:amd64 (3.10.2-1) ...
+[2026-12-17T05:47:49.499Z] #15 7.993 Selecting previously unselected package libunistring5:amd64.
+[2026-12-17T05:47:49.499Z] #15 7.994 Preparing to unpack .../02-libunistring5_1.3-2build1_amd64.deb ...
+[2026-12-17T05:47:49.499Z] #15 7.994 Unpacking libunistring5:amd64 (1.3-2build1) ...
+[2026-12-17T05:47:49.499Z] #15 8.008 Selecting previously unselected package libidn2-0:amd64.
+[2026-12-17T05:47:49.499Z] #15 8.008 Preparing to unpack .../03-libidn2-0_2.3.8-4build1_amd64.deb ...
+[2026-12-17T05:47:49.499Z] #15 8.009 Unpacking libidn2-0:amd64 (2.3.8-4build1) ...
+[2026-12-17T05:47:49.499Z] #15 8.017 Selecting previously unselected package libgnutls30t64:amd64.
+[2026-12-17T05:47:49.499Z] #15 8.017 Preparing to unpack .../04-libgnutls30t64_3.8.12-2ubuntu1.1_amd64.deb ...
+[2026-12-17T05:47:49.499Z] #15 8.018 Unpacking libgnutls30t64:amd64 (3.8.12-2ubuntu1.1) ...
+[2026-12-17T05:47:49.499Z] #15 8.032 Selecting previously unselected package libkrb5support0:amd64.
+[2026-12-17T05:47:49.499Z] #15 8.032 Preparing to unpack .../05-libkrb5support0_1.22.1-2ubuntu4.3_amd64.deb ...
+[2026-12-17T05:47:49.499Z] #15 8.033 Unpacking libkrb5support0:amd64 (1.22.1-2ubuntu4.3) ...
+[2026-12-17T05:47:49.499Z] #15 8.040 Selecting previously unselected package libk5crypto3:amd64.
+[2026-12-17T05:47:49.499Z] #15 8.041 Preparing to unpack .../06-libk5crypto3_1.22.1-2ubuntu4.3_amd64.deb ...
+[2026-12-17T05:47:49.499Z] #15 8.041 Unpacking libk5crypto3:amd64 (1.22.1-2ubuntu4.3) ...
+[2026-12-17T05:47:49.499Z] #15 8.049 Selecting previously unselected package libkeyutils1:amd64.
+[2026-12-17T05:47:49.499Z] #15 8.050 Preparing to unpack .../07-libkeyutils1_1.6.3-6ubuntu3_amd64.deb ...
+[2026-12-17T05:47:49.499Z] #15 8.050 Unpacking libkeyutils1:amd64 (1.6.3-6ubuntu3) ...
+[2026-12-17T05:47:49.499Z] #15 8.057 Selecting previously unselected package libkrb5-3:amd64.
+[2026-12-17T05:47:49.499Z] #15 8.057 Preparing to unpack .../08-libkrb5-3_1.22.1-2ubuntu4.3_amd64.deb ...
+[2026-12-17T05:47:49.499Z] #15 8.058 Unpacking libkrb5-3:amd64 (1.22.1-2ubuntu4.3) ...
+[2026-12-17T05:47:49.499Z] #15 8.068 Selecting previously unselected package libgssapi-krb5-2:amd64.
+[2026-12-17T05:47:49.499Z] #15 8.069 Preparing to unpack .../09-libgssapi-krb5-2_1.22.1-2ubuntu4.3_amd64.deb ...
+[2026-12-17T05:47:49.499Z] #15 8.069 Unpacking libgssapi-krb5-2:amd64 (1.22.1-2ubuntu4.3) ...
+[2026-12-17T05:47:49.499Z] #15 8.077 Selecting previously unselected package libnghttp2-14:amd64.
+[2026-12-17T05:47:49.499Z] #15 8.078 Preparing to unpack .../10-libnghttp2-14_1.68.0-2ubuntu0.3_amd64.deb ...
+[2026-12-17T05:47:49.499Z] #15 8.078 Unpacking libnghttp2-14:amd64 (1.68.0-2ubuntu0.3) ...
+[2026-12-17T05:47:49.499Z] #15 8.085 Selecting previously unselected package libpsl5t64:amd64.
+[2026-12-17T05:47:49.499Z] #15 8.086 Preparing to unpack .../11-libpsl5t64_0.21.2-1.1build2_amd64.deb ...
+[2026-12-17T05:47:49.499Z] #15 8.086 Unpacking libpsl5t64:amd64 (0.21.2-1.1build2) ...
+[2026-12-17T05:47:49.499Z] #15 8.093 Selecting previously unselected package libsasl2-modules-db:amd64.
+[2026-12-17T05:47:49.499Z] #15 8.093 Preparing to unpack .../12-libsasl2-modules-db_2.1.28+dfsg1-9ubuntu3.1_amd64.deb ...
+[2026-12-17T05:47:49.499Z] #15 8.094 Unpacking libsasl2-modules-db:amd64 (2.1.28+dfsg1-9ubuntu3.1) ...
+[2026-12-17T05:47:49.499Z] #15 8.100 Selecting previously unselected package libsasl2-2:amd64.
+[2026-12-17T05:47:49.499Z] #15 8.101 Preparing to unpack .../13-libsasl2-2_2.1.28+dfsg1-9ubuntu3.1_amd64.deb ...
+[2026-12-17T05:47:49.499Z] #15 8.101 Unpacking libsasl2-2:amd64 (2.1.28+dfsg1-9ubuntu3.1) ...
+[2026-12-17T05:47:49.499Z] #15 8.108 Selecting previously unselected package libldap-common.
+[2026-12-17T05:47:49.499Z] #15 8.109 Preparing to unpack .../14-libldap-common_2.6.13+dfsg-0ubuntu0.26.04.1_all.deb ...
+[2026-12-17T05:47:49.499Z] #15 8.109 Unpacking libldap-common (2.6.13+dfsg-0ubuntu0.26.04.1) ...
+[2026-12-17T05:47:49.499Z] #15 8.116 Selecting previously unselected package libldap2:amd64.
+[2026-12-17T05:47:49.499Z] #15 8.117 Preparing to unpack .../15-libldap2_2.6.13+dfsg-0ubuntu0.26.04.1_amd64.deb ...
+[2026-12-17T05:47:49.499Z] #15 8.117 Unpacking libldap2:amd64 (2.6.13+dfsg-0ubuntu0.26.04.1) ...
+[2026-12-17T05:47:49.499Z] #15 8.125 Selecting previously unselected package librtmp1:amd64.
+[2026-12-17T05:47:49.499Z] #15 8.126 Preparing to unpack .../16-librtmp1_2.4+20151223.gitfa8646d.1-3_amd64.deb ...
+[2026-12-17T05:47:49.499Z] #15 8.126 Unpacking librtmp1:amd64 (2.4+20151223.gitfa8646d.1-3) ...
+[2026-12-17T05:47:49.499Z] #15 8.134 Selecting previously unselected package libssh2-1t64:amd64.
+[2026-12-17T05:47:49.499Z] #15 8.134 Preparing to unpack .../17-libssh2-1t64_1.11.1-1ubuntu0.26.04.4_amd64.deb ...
+[2026-12-17T05:47:49.499Z] #15 8.135 Unpacking libssh2-1t64:amd64 (1.11.1-1ubuntu0.26.04.4) ...
+[2026-12-17T05:47:49.499Z] #15 8.143 Selecting previously unselected package libcurl4t64:amd64.
+[2026-12-17T05:47:49.499Z] #15 8.143 Preparing to unpack .../18-libcurl4t64_8.18.0-1ubuntu2.8_amd64.deb ...
+[2026-12-17T05:47:49.499Z] #15 8.143 Unpacking libcurl4t64:amd64 (8.18.0-1ubuntu2.8) ...
+[2026-12-17T05:47:49.499Z] #15 8.153 Selecting previously unselected package curl.
+[2026-12-17T05:47:49.499Z] #15 8.154 Preparing to unpack .../19-curl_8.18.0-1ubuntu2.8_amd64.deb ...
+[2026-12-17T05:47:49.499Z] #15 8.154 Unpacking curl (8.18.0-1ubuntu2.8) ...
+[2026-12-17T05:47:49.499Z] #15 8.165 Setting up libkeyutils1:amd64 (1.6.3-6ubuntu3) ...
+[2026-12-17T05:47:49.499Z] #15 8.166 Setting up libnghttp2-14:amd64 (1.68.0-2ubuntu0.3) ...
+[2026-12-17T05:47:49.499Z] #15 8.167 Setting up libldap-common (2.6.13+dfsg-0ubuntu0.26.04.1) ...
+[2026-12-17T05:47:49.499Z] #15 8.168 Setting up libkrb5support0:amd64 (1.22.1-2ubuntu4.3) ...
+[2026-12-17T05:47:49.750Z] #15 8.169 Setting up libsasl2-modules-db:amd64 (2.1.28+dfsg1-9ubuntu3.1) ...
+[2026-12-17T05:47:49.750Z] #15 8.170 Setting up libnettle8t64:amd64 (3.10.2-1) ...
+[2026-12-17T05:47:49.750Z] #15 8.171 Setting up libunistring5:amd64 (1.3-2build1) ...
+[2026-12-17T05:47:49.750Z] #15 8.172 Setting up libk5crypto3:amd64 (1.22.1-2ubuntu4.3) ...
+[2026-12-17T05:47:49.750Z] #15 8.173 Setting up libsasl2-2:amd64 (2.1.28+dfsg1-9ubuntu3.1) ...
+[2026-12-17T05:47:49.750Z] #15 8.174 Setting up libhogweed6t64:amd64 (3.10.2-1) ...
+[2026-12-17T05:47:49.750Z] #15 8.175 Setting up libkrb5-3:amd64 (1.22.1-2ubuntu4.3) ...
+[2026-12-17T05:47:49.750Z] #15 8.176 Setting up libssh2-1t64:amd64 (1.11.1-1ubuntu0.26.04.4) ...
+[2026-12-17T05:47:49.750Z] #15 8.177 Setting up libldap2:amd64 (2.6.13+dfsg-0ubuntu0.26.04.1) ...
+[2026-12-17T05:47:49.750Z] #15 8.177 Setting up libidn2-0:amd64 (2.3.8-4build1) ...
+[2026-12-17T05:47:49.750Z] #15 8.178 Setting up libgssapi-krb5-2:amd64 (1.22.1-2ubuntu4.3) ...
+[2026-12-17T05:47:49.750Z] #15 8.180 Setting up libgnutls30t64:amd64 (3.8.12-2ubuntu1.1) ...
+[2026-12-17T05:47:49.750Z] #15 8.181 Setting up libpsl5t64:amd64 (0.21.2-1.1build2) ...
+[2026-12-17T05:47:49.750Z] #15 8.182 Setting up librtmp1:amd64 (2.4+20151223.gitfa8646d.1-3) ...
+[2026-12-17T05:47:49.750Z] #15 8.183 Setting up libcurl4t64:amd64 (8.18.0-1ubuntu2.8) ...
+[2026-12-17T05:47:49.750Z] #15 8.184 Setting up curl (8.18.0-1ubuntu2.8) ...
+[2026-12-17T05:47:49.750Z] #15 8.185 Processing triggers for libc-bin (2.43-2ubuntu2.7) ...
+[2026-12-17T05:47:49.750Z] #15 8.205 useradd warning: app's uid 10001 is greater than SYS_UID_MAX 999
+[2026-12-17T05:47:49.750Z] #15 DONE 8.2s
+[2026-12-17T05:47:49.750Z] 
+[2026-12-17T05:47:49.750Z] #16 [runtime 3/5] WORKDIR /app
+[2026-12-17T05:47:49.750Z] #16 DONE 0.0s
+[2026-12-17T05:47:49.750Z] 
+[2026-12-17T05:47:49.750Z] #17 [runtime 4/5] COPY --from=build /src/target/ai-service.jar app.jar
+[2026-12-17T05:47:49.750Z] #17 DONE 0.1s
+[2026-12-17T05:47:50.000Z] 
+[2026-12-17T05:47:50.000Z] #18 [runtime 5/5] COPY data data
+[2026-12-17T05:47:50.000Z] #18 DONE 0.0s
+[2026-12-17T05:47:50.000Z] 
+[2026-12-17T05:47:50.000Z] #19 exporting to image
+[2026-12-17T05:47:50.000Z] #19 exporting layers
+[2026-12-17T05:47:54.122Z] #19 exporting layers 3.6s done
+[2026-12-17T05:47:54.122Z] #19 exporting manifest sha256:e9806a5cab71265c13fefb9b11956c9483a2374a5ee5087c40aafa46ea7538aa done
+[2026-12-17T05:47:54.122Z] #19 exporting config sha256:f959feda2aef1b874620de5b236cd2e57db269e68d884b6ea230ae4436b7e8a8 done
+[2026-12-17T05:47:54.122Z] #19 exporting attestation manifest sha256:9067009808db57c61c59de55622c75861d55ebc844c06622d7da4d5ac01b1941 done
+[2026-12-17T05:47:54.122Z] #19 exporting manifest list sha256:00027bcaf81bc350cbc5ac474359e04b4bc89b12867fd9a76dadc0fcb09c4f82 done
+[2026-12-17T05:47:54.122Z] #19 naming to docker.io/incident-triage/ai-service:PR-1-1 done
+[2026-12-17T05:47:54.122Z] #19 unpacking to docker.io/incident-triage/ai-service:PR-1-1
+[2026-12-17T05:47:54.122Z] #19 unpacking to docker.io/incident-triage/ai-service:PR-1-1 0.6s done
+[2026-12-17T05:47:54.122Z] #19 DONE 4.2s
+[2026-12-17T05:47:54.122Z] + docker build -t incident-triage/frontend:PR-1-1 frontend
+[2026-12-17T05:47:54.122Z] #0 building with "default" instance using docker driver
+[2026-12-17T05:47:54.122Z] 
+[2026-12-17T05:47:54.122Z] #1 [internal] load build definition from Dockerfile
+[2026-12-17T05:47:54.122Z] #1 transferring dockerfile: 770B done
+[2026-12-17T05:47:54.122Z] #1 DONE 0.0s
+[2026-12-17T05:47:54.122Z] 
+[2026-12-17T05:47:54.122Z] #2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+[2026-12-17T05:47:54.122Z] #2 DONE 0.1s
+[2026-12-17T05:47:54.373Z] 
+[2026-12-17T05:47:54.373Z] #3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+[2026-12-17T05:47:54.373Z] #3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 done
+[2026-12-17T05:47:54.373Z] #3 CACHED
+[2026-12-17T05:47:54.373Z] 
+[2026-12-17T05:47:54.373Z] #4 [internal] load metadata for docker.io/nginx/nginx-unprivileged:1.30-alpine
+[2026-12-17T05:47:55.284Z] #4 ...
+[2026-12-17T05:47:55.284Z] 
+[2026-12-17T05:47:55.284Z] #5 [internal] load metadata for docker.io/library/node:22-slim
+[2026-12-17T05:47:55.284Z] #5 DONE 0.8s
+[2026-12-17T05:47:55.284Z] 
+[2026-12-17T05:47:55.284Z] #4 [internal] load metadata for docker.io/nginx/nginx-unprivileged:1.30-alpine
+[2026-12-17T05:47:55.284Z] #4 DONE 0.9s
+[2026-12-17T05:47:55.284Z] 
+[2026-12-17T05:47:55.284Z] #6 [internal] load .dockerignore
+[2026-12-17T05:47:55.284Z] #6 transferring context: 143B done
+[2026-12-17T05:47:55.284Z] #6 DONE 0.0s
+[2026-12-17T05:47:55.284Z] 
+[2026-12-17T05:47:55.284Z] #7 [internal] load build context
+[2026-12-17T05:47:55.284Z] #7 transferring context: 94.67kB done
+[2026-12-17T05:47:55.284Z] #7 DONE 0.0s
+[2026-12-17T05:47:55.284Z] 
+[2026-12-17T05:47:55.284Z] #8 [build 1/6] FROM docker.io/library/node:22-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070
+[2026-12-17T05:47:55.284Z] #8 resolve docker.io/library/node:22-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 done
+[2026-12-17T05:47:55.284Z] #8 sha256:71b5e3e9b03795687c571302d377aae0a55313ccb8323bcbb42a7ca27aeb070c 448B / 448B 0.1s done
+[2026-12-17T05:47:55.534Z] #8 sha256:6eed964225b62fcb4e68304a67925c25f0d7097b5bf171b966b7b4df3792b979 1.71MB / 1.71MB 0.2s done
+[2026-12-17T05:47:55.534Z] #8 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 0B / 28.25MB 0.2s
+[2026-12-17T05:47:55.534Z] #8 sha256:7b4a092553c14a2eae49a3208c5837b7ab0098e5972998e626cc438149f4f83d 0B / 50.00MB 0.2s
+[2026-12-17T05:47:55.534Z] #8 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 12.58MB / 28.25MB 0.3s
+[2026-12-17T05:47:55.534Z] #8 sha256:7b4a092553c14a2eae49a3208c5837b7ab0098e5972998e626cc438149f4f83d 33.55MB / 50.00MB 0.3s
+[2026-12-17T05:47:55.534Z] #8 sha256:113023ab6545606ccc0fcf29598f6665fa4aaa13b1aaecdb10e3fcdf9ac840d5 3.31kB / 3.31kB 0.1s done
+[2026-12-17T05:47:55.534Z] #8 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 28.25MB / 28.25MB 0.4s done
+[2026-12-17T05:47:55.534Z] #8 sha256:7b4a092553c14a2eae49a3208c5837b7ab0098e5972998e626cc438149f4f83d 50.00MB / 50.00MB 0.4s done
+[2026-12-17T05:47:55.534Z] #8 extracting sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4
+[2026-12-17T05:47:56.086Z] #8 ...
+[2026-12-17T05:47:56.086Z] 
+[2026-12-17T05:47:56.086Z] #9 [runtime 1/3] FROM docker.io/nginx/nginx-unprivileged:1.30-alpine@sha256:4d4a6da0f8f556d28219a23cf9560936a6c340575989adb5446e56847bf74829
+[2026-12-17T05:47:56.086Z] #9 resolve docker.io/nginx/nginx-unprivileged:1.30-alpine@sha256:4d4a6da0f8f556d28219a23cf9560936a6c340575989adb5446e56847bf74829 done
+[2026-12-17T05:47:56.086Z] #9 sha256:75b75f8db5cacedcbf91cd7d960257652758f6d2c2322d882b101beb7171ed29 17.33MB / 17.33MB 0.2s done
+[2026-12-17T05:47:56.086Z] #9 sha256:b2fb3fce3e4e2ff72beecd5c9ed2632190a85d3a2bc2d66eb9b9d32a06a2a9a2 1.20kB / 1.20kB 0.1s done
+[2026-12-17T05:47:56.086Z] #9 sha256:bd84ee535f81270834e17715f8f458a6abdb0737281e8d0e785dcd9a0ad8288a 1.40kB / 1.40kB 0.1s done
+[2026-12-17T05:47:56.086Z] #9 sha256:b796c070b6273e0ca5b3ac2b7d4d1a7de4d91a1c877ce978cea27f1c5adfa4b1 404B / 404B 0.1s done
+[2026-12-17T05:47:56.086Z] #9 sha256:607ab0634c75e6954d32caf3b94b9d256d2d949dfcd2d00d055d77abff99cb17 966B / 966B 0.1s done
+[2026-12-17T05:47:56.086Z] #9 sha256:fd7b58d7da2377dbb7455a0d5d9d065aa8ca552f63c392d722d413c7d22e5af4 629B / 629B 0.1s done
+[2026-12-17T05:47:56.086Z] #9 sha256:faeef192c910f1a81bd6e1d656c524eaee7c6b41dc5b927bdaa44d0128dd083c 2.79kB / 2.79kB 0.1s done
+[2026-12-17T05:47:56.086Z] #9 sha256:e48534175c158bf6f6ba673caf24b345009be3746874ebdeac6ec77d3d97608a 4.36MB / 4.36MB 0.2s done
+[2026-12-17T05:47:56.086Z] #9 sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17 3.85MB / 3.85MB 0.1s done
+[2026-12-17T05:47:56.086Z] #9 extracting sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17 0.1s done
+[2026-12-17T05:47:56.086Z] #9 extracting sha256:e48534175c158bf6f6ba673caf24b345009be3746874ebdeac6ec77d3d97608a 0.1s done
+[2026-12-17T05:47:56.086Z] #9 DONE 0.8s
+[2026-12-17T05:47:56.337Z] 
+[2026-12-17T05:47:56.337Z] #9 [runtime 1/3] FROM docker.io/nginx/nginx-unprivileged:1.30-alpine@sha256:4d4a6da0f8f556d28219a23cf9560936a6c340575989adb5446e56847bf74829
+[2026-12-17T05:47:56.337Z] #9 extracting sha256:faeef192c910f1a81bd6e1d656c524eaee7c6b41dc5b927bdaa44d0128dd083c done
+[2026-12-17T05:47:56.337Z] #9 extracting sha256:fd7b58d7da2377dbb7455a0d5d9d065aa8ca552f63c392d722d413c7d22e5af4 done
+[2026-12-17T05:47:56.337Z] #9 extracting sha256:607ab0634c75e6954d32caf3b94b9d256d2d949dfcd2d00d055d77abff99cb17 done
+[2026-12-17T05:47:56.337Z] #9 extracting sha256:b796c070b6273e0ca5b3ac2b7d4d1a7de4d91a1c877ce978cea27f1c5adfa4b1 done
+[2026-12-17T05:47:56.337Z] #9 extracting sha256:b2fb3fce3e4e2ff72beecd5c9ed2632190a85d3a2bc2d66eb9b9d32a06a2a9a2 done
+[2026-12-17T05:47:56.337Z] #9 extracting sha256:bd84ee535f81270834e17715f8f458a6abdb0737281e8d0e785dcd9a0ad8288a done
+[2026-12-17T05:47:56.337Z] #9 extracting sha256:75b75f8db5cacedcbf91cd7d960257652758f6d2c2322d882b101beb7171ed29
+[2026-12-17T05:47:56.337Z] #9 extracting sha256:75b75f8db5cacedcbf91cd7d960257652758f6d2c2322d882b101beb7171ed29 0.2s done
+[2026-12-17T05:47:56.337Z] #9 DONE 1.1s
+[2026-12-17T05:47:56.337Z] 
+[2026-12-17T05:47:56.337Z] #8 [build 1/6] FROM docker.io/library/node:22-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070
+[2026-12-17T05:47:56.337Z] #8 extracting sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 0.5s done
+[2026-12-17T05:47:56.337Z] #8 extracting sha256:113023ab6545606ccc0fcf29598f6665fa4aaa13b1aaecdb10e3fcdf9ac840d5 done
+[2026-12-17T05:47:56.337Z] #8 extracting sha256:7b4a092553c14a2eae49a3208c5837b7ab0098e5972998e626cc438149f4f83d
+[2026-12-17T05:47:56.337Z] #8 ...
+[2026-12-17T05:47:56.337Z] 
+[2026-12-17T05:47:56.337Z] #10 [runtime 2/3] COPY nginx.conf /etc/nginx/conf.d/default.conf
+[2026-12-17T05:47:56.337Z] #10 DONE 0.1s
+[2026-12-17T05:47:56.587Z] 
+[2026-12-17T05:47:56.587Z] #8 [build 1/6] FROM docker.io/library/node:22-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070
+[2026-12-17T05:47:56.838Z] #8 extracting sha256:7b4a092553c14a2eae49a3208c5837b7ab0098e5972998e626cc438149f4f83d 0.7s done
+[2026-12-17T05:47:56.838Z] #8 DONE 1.5s
+[2026-12-17T05:47:57.088Z] 
+[2026-12-17T05:47:57.088Z] #8 [build 1/6] FROM docker.io/library/node:22-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070
+[2026-12-17T05:47:57.088Z] #8 extracting sha256:6eed964225b62fcb4e68304a67925c25f0d7097b5bf171b966b7b4df3792b979 0.0s done
+[2026-12-17T05:47:57.088Z] #8 extracting sha256:71b5e3e9b03795687c571302d377aae0a55313ccb8323bcbb42a7ca27aeb070c done
+[2026-12-17T05:47:57.088Z] #8 DONE 1.6s
+[2026-12-17T05:47:57.088Z] 
+[2026-12-17T05:47:57.088Z] #11 [build 2/6] WORKDIR /app
+[2026-12-17T05:47:57.088Z] #11 DONE 0.1s
+[2026-12-17T05:47:57.088Z] 
+[2026-12-17T05:47:57.088Z] #12 [build 3/6] COPY package.json package-lock.json ./
+[2026-12-17T05:47:57.088Z] #12 DONE 0.0s
+[2026-12-17T05:47:57.088Z] 
+[2026-12-17T05:47:57.088Z] #13 [build 4/6] RUN --mount=type=cache,target=/root/.npm npm ci
+[2026-12-17T05:47:58.432Z] #13 1.380 
+[2026-12-17T05:47:58.432Z] #13 1.380 added 62 packages, and audited 63 packages in 1s
+[2026-12-17T05:47:58.432Z] #13 1.380 
+[2026-12-17T05:47:58.432Z] #13 1.380 20 packages are looking for funding
+[2026-12-17T05:47:58.432Z] #13 1.380   run `npm fund` for details
+[2026-12-17T05:47:58.432Z] #13 1.380 
+[2026-12-17T05:47:58.432Z] #13 1.380 found 0 vulnerabilities
+[2026-12-17T05:47:58.432Z] #13 1.381 npm notice
+[2026-12-17T05:47:58.432Z] #13 1.381 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+[2026-12-17T05:47:58.432Z] #13 1.381 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+[2026-12-17T05:47:58.432Z] #13 1.381 npm notice To update run: npm install -g npm@12.2.3
+[2026-12-17T05:47:58.432Z] #13 1.381 npm notice
+[2026-12-17T05:47:58.432Z] #13 DONE 1.5s
+[2026-12-17T05:47:58.432Z] 
+[2026-12-17T05:47:58.432Z] #14 [build 5/6] COPY . .
+[2026-12-17T05:47:58.432Z] #14 DONE 0.0s
+[2026-12-17T05:47:58.432Z] 
+[2026-12-17T05:47:58.432Z] #15 [build 6/6] RUN npm run build
+[2026-12-17T05:47:58.432Z] #15 0.218 
+[2026-12-17T05:47:58.432Z] #15 0.218 > incident-triage-frontend@0.1.0 build
+[2026-12-17T05:47:58.432Z] #15 0.218 > tsc -b && vite build
+[2026-12-17T05:47:58.432Z] #15 0.218 
+[2026-12-17T05:47:58.682Z] #15 0.480 vite v8.4.1 building client environment for production...
+[2026-12-17T05:47:58.933Z] #15 0.490 transforming...
+[2026-12-17T05:47:58.933Z] #15 0.722 ✓ 89 modules transformed.
+[2026-12-17T05:47:59.183Z] #15 0.739 rendering chunks...
+[2026-12-17T05:47:59.183Z] #15 0.772 computing gzip size...
+[2026-12-17T05:47:59.183Z] #15 0.776 dist/index.html                   0.40 kB │ gzip:  0.26 kB
+[2026-12-17T05:47:59.183Z] #15 0.776 dist/assets/index-CifUKnFZ.css    3.48 kB │ gzip:  1.04 kB
+[2026-12-17T05:47:59.183Z] #15 0.776 dist/assets/index-Dj20f_Va.js   284.89 kB │ gzip: 92.13 kB
+[2026-12-17T05:47:59.183Z] #15 0.776 
+[2026-12-17T05:47:59.183Z] #15 0.776 ✓ built in 296ms
+[2026-12-17T05:47:59.183Z] #15 0.788 npm notice
+[2026-12-17T05:47:59.183Z] #15 0.788 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+[2026-12-17T05:47:59.183Z] #15 0.788 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+[2026-12-17T05:47:59.183Z] #15 0.788 npm notice To update run: npm install -g npm@12.2.3
+[2026-12-17T05:47:59.183Z] #15 0.788 npm notice
+[2026-12-17T05:47:59.183Z] #15 DONE 0.8s
+[2026-12-17T05:47:59.183Z] 
+[2026-12-17T05:47:59.183Z] #16 [runtime 3/3] COPY --from=build /app/dist /usr/share/nginx/html
+[2026-12-17T05:47:59.183Z] #16 DONE 0.0s
+[2026-12-17T05:47:59.183Z] 
+[2026-12-17T05:47:59.183Z] #17 exporting to image
+[2026-12-17T05:47:59.183Z] #17 exporting layers 0.0s done
+[2026-12-17T05:47:59.183Z] #17 exporting manifest sha256:c6b1bd0336260b189c74252fe226bf8b87f6b7d83761db459d30878f8f0df821 done
+[2026-12-17T05:47:59.183Z] #17 exporting config sha256:2ffd1085dc36e0b34a38de44033cf65cd571a6c251426ace7e7612bae435ac82 done
+[2026-12-17T05:47:59.183Z] #17 exporting attestation manifest sha256:53b62e66c86c294622e9c5de6d7f3ff40fc10bad199c938f5b55cc3fa8c45478 done
+[2026-12-17T05:47:59.183Z] #17 exporting manifest list sha256:e908f0339817f002c00b02156f6487d9fcf2da9954c74aaa2eaa60b5406e6079 done
+[2026-12-17T05:47:59.183Z] #17 naming to docker.io/incident-triage/frontend:PR-1-1 done
+[2026-12-17T05:47:59.183Z] #17 unpacking to docker.io/incident-triage/frontend:PR-1-1 0.0s done
+[2026-12-17T05:47:59.183Z] #17 DONE 0.1s
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (CT)
+[Pipeline] sh
+[2026-12-17T05:47:59.488Z] + docker run --rm --user 0 --entrypoint install -v /opt/mlops/models/PR-1-1:/model incident-triage/ai-service:PR-1-1 -d -o app -g app /model
+[2026-12-17T05:47:59.489Z] + docker run --rm -v /opt/mlops/models/PR-1-1:/model -v triage-cache:/cache -e TRIAGE_MODEL_VERSION=PR-1-1 incident-triage/ai-service:PR-1-1 train
+[2026-12-17T05:48:00.401Z] 
+[2026-12-17T05:48:00.401Z]   .   ____          _            __ _ _
+[2026-12-17T05:48:00.401Z]  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+[2026-12-17T05:48:00.401Z] ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+[2026-12-17T05:48:00.401Z]  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+[2026-12-17T05:48:00.401Z]   '  |____| .__|_| |_|_| |_\__, | / / / /
+[2026-12-17T05:48:00.401Z]  =========|_|==============|___/=/_/_/_/
+[2026-12-17T05:48:00.401Z] 
+[2026-12-17T05:48:00.401Z]  :: Spring Boot ::                (v4.1.3)
+[2026-12-17T05:48:00.401Z] 
+[2026-12-17T05:48:00.401Z] 2026-12-17T05:48:00.303Z  INFO 1 --- [ai-service] [           main] c.e.triage.ai.AiServiceApplication       : Starting AiServiceApplication v0.0.1-SNAPSHOT using Java 25.0.5.1 with PID 1 (/app/app.jar started by app in /app)
+[2026-12-17T05:48:00.401Z] 2026-12-17T05:48:00.307Z  INFO 1 --- [ai-service] [           main] c.e.triage.ai.AiServiceApplication       : The following 1 profile is active: "train"
+[2026-12-17T05:48:01.312Z] WARNING: A restricted method in java.lang.System has been called
+[2026-12-17T05:48:01.312Z] WARNING: java.lang.System::load has been called by ai.onnxruntime.OnnxRuntime in an unnamed module (jar:nested:/app/app.jar/!BOOT-INF/lib/onnxruntime-1.21.1.jar!/)
+[2026-12-17T05:48:01.312Z] WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+[2026-12-17T05:48:01.312Z] WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+[2026-12-17T05:48:01.312Z] 
+[2026-12-17T05:48:01.312Z] 2026-12-17T05:48:01.142Z  INFO 1 --- [ai-service] [           main] o.s.a.transformers.ResourceCacheService  : Create cache root directory: /cache/onnx
+[2026-12-17T05:48:01.562Z] 2026-12-17T05:48:01.370Z  INFO 1 --- [ai-service] [           main] o.s.a.transformers.ResourceCacheService  : Caching the URL [https://raw.githubusercontent.com/spring-projects/spring-ai/main/models/spring-ai-transformers/src/main/resources/onnx/all-MiniLM-L6-v2/tokenizer.json] resource to: /cache/onnx/4d42ba07-cb22-352f-bb44-beccc8c8c0b7/tokenizer.json
+[2026-12-17T05:48:01.562Z] 2026-12-17T05:48:01.411Z  INFO 1 --- [ai-service] [           main] ai.djl.util.Ec2Utils                     : DJL will collect telemetry to help us better understand our users' needs, diagnose issues, and deliver additional features. If you would like to learn more or opt-out please go to: https://docs.djl.ai/master/docs/telemetry.html for more information.
+[2026-12-17T05:48:01.562Z] 2026-12-17T05:48:01.431Z  INFO 1 --- [ai-service] [           main] ai.djl.util.Platform                     : Found matching platform from: jar:nested:/app/app.jar/!BOOT-INF/lib/tokenizers-0.36.0.jar!/native/lib/tokenizers.properties
+[2026-12-17T05:48:01.562Z] 2026-12-17T05:48:01.432Z  INFO 1 --- [ai-service] [           main] a.d.huggingface.tokenizers.jni.LibUtils  : Extracting native/lib/linux-x86_64/cpu/libtokenizers.so to cache ...
+[2026-12-17T05:48:02.113Z] 2026-12-17T05:48:02.053Z  INFO 1 --- [ai-service] [           main] o.s.a.transformers.ResourceCacheService  : Caching the URL [https://media.githubusercontent.com/media/spring-projects/spring-ai/refs/heads/main/models/spring-ai-transformers/src/main/resources/onnx/all-MiniLM-L6-v2/model.onnx] resource to: /cache/onnx/d5769837-23ea-3f7c-a3e3-ded3412df4f4/model.onnx
+[2026-12-17T05:48:02.367Z] 2026-12-17T05:48:02.261Z  INFO 1 --- [ai-service] [           main] o.s.a.t.TransformersEmbeddingModel       : Model input names: input_ids, attention_mask, token_type_ids
+[2026-12-17T05:48:02.367Z] 2026-12-17T05:48:02.262Z  INFO 1 --- [ai-service] [           main] o.s.a.t.TransformersEmbeddingModel       : Model output names: last_hidden_state
+[2026-12-17T05:48:02.367Z] 2026-12-17T05:48:02.316Z  WARN 1 --- [ai-service] [           main] c.e.triage.ai.service.ClassifierService  : No model in /model: classification answers 503 until the model is trained
+[2026-12-17T05:48:02.617Z] 2026-12-17T05:48:02.446Z  INFO 1 --- [ai-service] [           main] c.e.triage.ai.AiServiceApplication       : Started AiServiceApplication in 2.54 seconds (process running for 2.939)
+[2026-12-17T05:48:02.868Z] 2026-12-17T05:48:02.632Z  INFO 1 --- [ai-service] [           main] ai.djl.pytorch.jni.LibUtils              : Downloading https://publish.djl.ai/pytorch/2.7.1/cpu/linux-x86_64/native/lib/libc10.so.gz ...
+[2026-12-17T05:48:02.868Z] 2026-12-17T05:48:02.660Z  INFO 1 --- [ai-service] [           main] ai.djl.pytorch.jni.LibUtils              : Downloading https://publish.djl.ai/pytorch/2.7.1/cpu/linux-x86_64/native/lib/libtorch_cpu.so.gz ...
+[2026-12-17T05:48:04.211Z] 2026-12-17T05:48:04.144Z  INFO 1 --- [ai-service] [           main] ai.djl.pytorch.jni.LibUtils              : Downloading https://publish.djl.ai/pytorch/2.7.1/cpu/linux-x86_64/native/lib/libgomp-98b21ff3.so.1.gz ...
+[2026-12-17T05:48:04.211Z] 2026-12-17T05:48:04.154Z  INFO 1 --- [ai-service] [           main] ai.djl.pytorch.jni.LibUtils              : Downloading https://publish.djl.ai/pytorch/2.7.1/cpu/linux-x86_64/native/lib/libtorch.so.gz ...
+[2026-12-17T05:48:04.461Z] 2026-12-17T05:48:04.373Z  INFO 1 --- [ai-service] [           main] ai.djl.pytorch.jni.LibUtils              : Downloading jni https://publish.djl.ai/pytorch/2.7.1/jnilib/0.36.0/linux-x86_64/cpu/libdjl_torch.so to cache ...
+[2026-12-17T05:48:04.461Z] 2026-12-17T05:48:04.426Z  INFO 1 --- [ai-service] [           main] ai.djl.pytorch.engine.PtEngine           : PyTorch graph executor optimizer is enabled, this may impact your inference latency and throughput. See: https://docs.djl.ai/master/docs/development/inference_performance_optimization.html#graph-executor-optimization
+[2026-12-17T05:48:04.461Z] 2026-12-17T05:48:04.428Z  INFO 1 --- [ai-service] [           main] ai.djl.pytorch.engine.PtEngine           : Number of inter-op threads is 2
+[2026-12-17T05:48:04.461Z] 2026-12-17T05:48:04.428Z  INFO 1 --- [ai-service] [           main] ai.djl.pytorch.engine.PtEngine           : Number of intra-op threads is 2
+[2026-12-17T05:48:05.373Z] 2026-12-17T05:48:05.270Z  INFO 1 --- [ai-service] [           main] c.e.triage.ai.service.TrainingService    : Model PR-1-1 trained: accuracy=0.98, trainSize=151, testSize=50, k=5, written to /model
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Quality gate)
+[Pipeline] sh
+[2026-12-17T05:48:06.584Z] + cat /opt/mlops/models/PR-1-1/metrics.json
+[2026-12-17T05:48:06.584Z] {
+[2026-12-17T05:48:06.584Z]   "modelVersion" : "PR-1-1",
+[2026-12-17T05:48:06.584Z]   "trainedAt" : "2026-12-17T05:48:05Z",
+[2026-12-17T05:48:06.584Z]   "accuracy" : 0.98,
+[2026-12-17T05:48:06.584Z]   "trainSize" : 151,
+[2026-12-17T05:48:06.584Z]   "testSize" : 50,
+[2026-12-17T05:48:06.584Z]   "k" : 5,
+[2026-12-17T05:48:06.584Z]   "perCategoryAccuracy" : {
+[2026-12-17T05:48:06.584Z]     "DATABASE" : 1.0,
+[2026-12-17T05:48:06.584Z]     "DEPLOYMENT" : 1.0,
+[2026-12-17T05:48:06.584Z]     "NETWORK" : 1.0,
+[2026-12-17T05:48:06.584Z]     "SECURITY" : 1.0,
+[2026-12-17T05:48:06.584Z]     "STORAGE" : 0.9
+[2026-12-17T05:48:06.584Z]   }
+[2026-12-17T05:48:06.584Z] }+ echo
+[2026-12-17T05:48:06.584Z] 
+[2026-12-17T05:48:06.584Z] + jq -e --argjson min 0.90 .accuracy >= $min /opt/mlops/models/PR-1-1/metrics.json
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (CD)
+[Pipeline] sh
+[2026-12-17T05:48:06.872Z] + docker compose -f compose.yaml up -d --wait
+[2026-12-17T05:48:06.872Z]  Network incident-triage_default Creating 
+[2026-12-17T05:48:06.872Z]  Network incident-triage_default Created 
+[2026-12-17T05:48:06.872Z]  Container incident-triage-ai-service-1 Creating 
+[2026-12-17T05:48:06.872Z]  Container incident-triage-ai-service-1 Created 
+[2026-12-17T05:48:06.872Z]  Container incident-triage-backend-1 Creating 
+[2026-12-17T05:48:06.872Z]  Container incident-triage-backend-1 Created 
+[2026-12-17T05:48:06.872Z]  Container incident-triage-frontend-1 Creating 
+[2026-12-17T05:48:06.872Z]  Container incident-triage-frontend-1 Created 
+[2026-12-17T05:48:06.872Z]  Container incident-triage-ai-service-1 Starting 
+[2026-12-17T05:48:07.122Z]  Container incident-triage-ai-service-1 Started 
+[2026-12-17T05:48:07.122Z]  Container incident-triage-ai-service-1 Waiting 
+[2026-12-17T05:48:13.605Z]  Container incident-triage-ai-service-1 Healthy 
+[2026-12-17T05:48:13.605Z]  Container incident-triage-backend-1 Starting 
+[2026-12-17T05:48:13.605Z]  Container incident-triage-backend-1 Started 
+[2026-12-17T05:48:13.605Z]  Container incident-triage-backend-1 Waiting 
+[2026-12-17T05:48:18.800Z]  Container incident-triage-backend-1 Healthy 
+[2026-12-17T05:48:18.800Z]  Container incident-triage-frontend-1 Starting 
+[2026-12-17T05:48:18.800Z]  Container incident-triage-frontend-1 Started 
+[2026-12-17T05:48:18.800Z]  Container incident-triage-ai-service-1 Waiting 
+[2026-12-17T05:48:18.800Z]  Container incident-triage-backend-1 Waiting 
+[2026-12-17T05:48:18.800Z]  Container incident-triage-frontend-1 Waiting 
+[2026-12-17T05:48:18.800Z]  Container incident-triage-backend-1 Healthy 
+[2026-12-17T05:48:18.800Z]  Container incident-triage-ai-service-1 Healthy 
+[2026-12-17T05:48:28.676Z]  Container incident-triage-frontend-1 Healthy 
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Smoke test)
+[Pipeline] sh
+[2026-12-17T05:48:28.973Z] + api -X POST -H Content-Type: application/json -d {"title":"Replica lag","description":"The read replica of the orders database is twenty minutes behind the primary"} http://127.0.0.1:8080/api/incidents
+[2026-12-17T05:48:28.973Z] + docker compose -f compose.yaml exec -T frontend curl -fsS -X POST -H Content-Type: application/json -d {"title":"Replica lag","description":"The read replica of the orders database is twenty minutes behind the primary"} http://127.0.0.1:8080/api/incidents
+[2026-12-17T05:48:29.224Z] + incident={"id":1,"title":"Replica lag","description":"The read replica of the orders database is twenty minutes behind the primary","category":"DATABASE","confidence":0.7946,"modelVersion":"PR-1-1","createdAt":"2026-12-17T05:48:29.197207384Z"}
+[2026-12-17T05:48:29.224Z] + api http://127.0.0.1:8080/api/model
+[2026-12-17T05:48:29.224Z] + docker compose -f compose.yaml exec -T frontend curl -fsS http://127.0.0.1:8080/api/model
+[2026-12-17T05:48:29.475Z] + model={"modelVersion":"PR-1-1","trainedAt":"2026-12-17T05:48:05Z","accuracy":0.98,"trainSize":151,"testSize":50}
+[2026-12-17T05:48:29.475Z] + echo {"id":1,"title":"Replica lag","description":"The read replica of the orders database is twenty minutes behind the primary","category":"DATABASE","confidence":0.7946,"modelVersion":"PR-1-1","createdAt":"2026-12-17T05:48:29.197207384Z"}
+[2026-12-17T05:48:29.475Z] {"id":1,"title":"Replica lag","description":"The read replica of the orders database is twenty minutes behind the primary","category":"DATABASE","confidence":0.7946,"modelVersion":"PR-1-1","createdAt":"2026-12-17T05:48:29.197207384Z"}
+[2026-12-17T05:48:29.475Z] + echo {"modelVersion":"PR-1-1","trainedAt":"2026-12-17T05:48:05Z","accuracy":0.98,"trainSize":151,"testSize":50}
+[2026-12-17T05:48:29.475Z] {"modelVersion":"PR-1-1","trainedAt":"2026-12-17T05:48:05Z","accuracy":0.98,"trainSize":151,"testSize":50}
+[2026-12-17T05:48:29.475Z] + echo {"id":1,"title":"Replica lag","description":"The read replica of the orders database is twenty minutes behind the primary","category":"DATABASE","confidence":0.7946,"modelVersion":"PR-1-1","createdAt":"2026-12-17T05:48:29.197207384Z"}
+[2026-12-17T05:48:29.475Z] + jq -e .category != "UNCLASSIFIED"
+[2026-12-17T05:48:29.475Z] + echo {"modelVersion":"PR-1-1","trainedAt":"2026-12-17T05:48:05Z","accuracy":0.98,"trainSize":151,"testSize":50}
+[2026-12-17T05:48:29.475Z] + jq -e --arg tag PR-1-1 .modelVersion == $tag
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+[Gitea] Notifying pull request build status: SUCCESS This commit looks good
+[Gitea] Notified
+Finished: SUCCESS
+----- end -----
+Stage durations of PR-1 #1 (first to last timestamped line of each stage):
+  Declarative: Checkout SCM         0s (starts at +1s)
+  CI                               84s (starts at +2s)
+  CT                                6s (starts at +86s)
+  Quality gate                      0s (starts at +93s)
+  CD                               22s (starts at +93s)
+  Smoke test                        0s (starts at +116s)
+{"durationSec":116.584,"causes":[{"_class":"jenkins.branch.BranchEventCause","shortDescription":"Pull request #1 opened"}]}
+
+=== [05:48:53] Assertions ===
+PASS: Jenkins build #1 result is SUCCESS (got: SUCCESS)
+PASS: build #1 was started by the webhook (BranchEventCause, not indexing)
+PASS: model files in /opt/mlops/models/PR-1-1: metrics.json vector-store.json 
+{"modelVersion":"PR-1-1","accuracy":0.98}
+PASS: deployed frontend answers on 8090
+PASS: deployed frontend proxies /api on 8090
+PASS: deployed backend answers on 8081
+PASS: deployed ai-service is healthy on 8082
+PASS: Gitea recorded a successful webhook delivery (count: 3)
+
+=== [05:48:53] Second push to the same pull request: warm caches, webhook again ===
+remote: 
+remote: Visit the existing pull request:        
+remote:   http://localhost:3000/ci-admin/incident-triage/pulls/1        
+remote: 
+remote: . Processing 1 references        
+remote: Processed 1 references in total        
+To http://localhost:3000/ci-admin/incident-triage.git
+   86e822c..61a6ae5  e2e-1797486326 -> e2e-1797486326
+  [05:48:53] PR-1 #2: not started
+  [05:49:23] PR-1 #2: BUILDING
+  [05:49:53] PR-1 #2: SUCCESS
+----- PR-1 #2 console log -----
+Pull request #1 event
+Looking up repository ci-admin/incident-triage
+Querying the current revision of pull request #1...
+Current revision of pull request #1 is 61a6ae5195f46e266b71874b0989765574b07361
+Obtained Jenkinsfile from 61a6ae5195f46e266b71874b0989765574b07361
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/incident-triage_PR-1
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+The recommended git tool is: NONE
+using credential gitea-token
+ > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/incident-triage_PR-1/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url http://gitea:3000/ci-admin/incident-triage.git # timeout=10
+Fetching without tags
+Fetching upstream changes from http://gitea:3000/ci-admin/incident-triage.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+using GIT_ASKPASS to set credentials Gitea API token (written by bootstrap.sh)
+ > git fetch --no-tags --force --progress -- http://gitea:3000/ci-admin/incident-triage.git +refs/pull/1/head:refs/remotes/origin/PR-1 # timeout=10
+Checking out Revision 61a6ae5195f46e266b71874b0989765574b07361 (e2e-1797486326)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 61a6ae5195f46e266b71874b0989765574b07361 # timeout=10
+Commit message: "e2e: second training example"
+ > git rev-list --no-walk 86e822c21babd9e5295dcadc768c1c0ad557d633 # timeout=10
+[Gitea] Notifying pull request build status: PENDING Build started...
+[Gitea] Notified
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] timeout
+[2026-12-17T05:49:06.389Z] Timeout set to expire in 1 hr 0 min
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (CI)
+[Pipeline] sh
+[2026-12-17T05:49:06.675Z] + docker build --target test backend
+[2026-12-17T05:49:06.675Z] #0 building with "default" instance using docker driver
+[2026-12-17T05:49:06.675Z] 
+[2026-12-17T05:49:06.675Z] #1 [internal] load build definition from Dockerfile
+[2026-12-17T05:49:06.675Z] #1 transferring dockerfile: 1.23kB done
+[2026-12-17T05:49:06.675Z] #1 DONE 0.0s
+[2026-12-17T05:49:06.675Z] 
+[2026-12-17T05:49:06.675Z] #2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+[2026-12-17T05:49:06.926Z] #2 DONE 0.2s
+[2026-12-17T05:49:07.176Z] 
+[2026-12-17T05:49:07.176Z] #3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+[2026-12-17T05:49:07.176Z] #3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 done
+[2026-12-17T05:49:07.176Z] #3 CACHED
+[2026-12-17T05:49:07.176Z] 
+[2026-12-17T05:49:07.176Z] #4 [internal] load metadata for docker.io/library/eclipse-temurin:25-jdk
+[2026-12-17T05:49:07.176Z] #4 DONE 0.3s
+[2026-12-17T05:49:07.176Z] 
+[2026-12-17T05:49:07.176Z] #5 [internal] load .dockerignore
+[2026-12-17T05:49:07.176Z] #5 transferring context: 155B done
+[2026-12-17T05:49:07.176Z] #5 DONE 0.0s
+[2026-12-17T05:49:07.176Z] 
+[2026-12-17T05:49:07.176Z] #6 [build 1/6] FROM docker.io/library/eclipse-temurin:25-jdk@sha256:a3004be8af9de358fb952d3535a3c3475d16d32430b9dff29f91a6fb8f9c8677
+[2026-12-17T05:49:07.176Z] #6 resolve docker.io/library/eclipse-temurin:25-jdk@sha256:a3004be8af9de358fb952d3535a3c3475d16d32430b9dff29f91a6fb8f9c8677 done
+[2026-12-17T05:49:07.176Z] #6 DONE 0.0s
+[2026-12-17T05:49:07.176Z] 
+[2026-12-17T05:49:07.176Z] #7 [internal] load build context
+[2026-12-17T05:49:07.176Z] #7 transferring context: 3.88kB done
+[2026-12-17T05:49:07.176Z] #7 DONE 0.0s
+[2026-12-17T05:49:07.176Z] 
+[2026-12-17T05:49:07.176Z] #8 [build 5/6] COPY src src
+[2026-12-17T05:49:07.176Z] #8 CACHED
+[2026-12-17T05:49:07.176Z] 
+[2026-12-17T05:49:07.176Z] #9 [build 2/6] WORKDIR /src
+[2026-12-17T05:49:07.176Z] #9 CACHED
+[2026-12-17T05:49:07.176Z] 
+[2026-12-17T05:49:07.176Z] #10 [build 3/6] COPY mvnw pom.xml ./
+[2026-12-17T05:49:07.176Z] #10 CACHED
+[2026-12-17T05:49:07.176Z] 
+[2026-12-17T05:49:07.176Z] #11 [build 4/6] COPY .mvn .mvn
+[2026-12-17T05:49:07.176Z] #11 CACHED
+[2026-12-17T05:49:07.176Z] 
+[2026-12-17T05:49:07.176Z] #12 [build 6/6] RUN --mount=type=cache,target=/root/.m2 ./mvnw -B -ntp package -DskipTests
+[2026-12-17T05:49:07.176Z] #12 CACHED
+[2026-12-17T05:49:07.176Z] 
+[2026-12-17T05:49:07.176Z] #13 [test 1/1] RUN --mount=type=cache,target=/root/.m2 ./mvnw -B -ntp verify
+[2026-12-17T05:49:07.176Z] #13 CACHED
+[2026-12-17T05:49:07.176Z] 
+[2026-12-17T05:49:07.176Z] #14 exporting to image
+[2026-12-17T05:49:07.176Z] #14 exporting layers done
+[2026-12-17T05:49:07.176Z] #14 exporting manifest sha256:c09f293fb505d505bb1b5943074e4990688adbe81c07b1171122752cbe9c4407 done
+[2026-12-17T05:49:07.176Z] #14 exporting config sha256:9a43e71cbe2853a2187ff89531b9ae7d5b41b5297b73cb9b3c541091b23685cc done
+[2026-12-17T05:49:07.176Z] #14 exporting attestation manifest sha256:b37eeb505d76522da12af510249382dcfb4fe0d06a12fed82eee5b5aa7f6baf7 done
+[2026-12-17T05:49:07.176Z] #14 exporting manifest list sha256:623fa62a38ba269f2f0a01a0dc015f523359130b2ed4eff2a803aca6272a5b82 done
+[2026-12-17T05:49:07.176Z] #14 naming to moby-dangling@sha256:623fa62a38ba269f2f0a01a0dc015f523359130b2ed4eff2a803aca6272a5b82 done
+[2026-12-17T05:49:07.176Z] #14 unpacking to moby-dangling@sha256:623fa62a38ba269f2f0a01a0dc015f523359130b2ed4eff2a803aca6272a5b82 done
+[2026-12-17T05:49:07.176Z] #14 DONE 0.0s
+[2026-12-17T05:49:07.176Z] + docker build -t incident-triage/backend:PR-1-2 backend
+[2026-12-17T05:49:07.427Z] #0 building with "default" instance using docker driver
+[2026-12-17T05:49:07.427Z] 
+[2026-12-17T05:49:07.427Z] #1 [internal] load build definition from Dockerfile
+[2026-12-17T05:49:07.427Z] #1 transferring dockerfile: 1.23kB done
+[2026-12-17T05:49:07.427Z] #1 DONE 0.0s
+[2026-12-17T05:49:07.427Z] 
+[2026-12-17T05:49:07.427Z] #2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+[2026-12-17T05:49:07.427Z] #2 DONE 0.1s
+[2026-12-17T05:49:07.677Z] 
+[2026-12-17T05:49:07.677Z] #3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+[2026-12-17T05:49:07.677Z] #3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 done
+[2026-12-17T05:49:07.677Z] #3 CACHED
+[2026-12-17T05:49:07.677Z] 
+[2026-12-17T05:49:07.677Z] #4 [internal] load metadata for docker.io/library/eclipse-temurin:25-jre
+[2026-12-17T05:49:07.677Z] #4 DONE 0.1s
+[2026-12-17T05:49:07.677Z] 
+[2026-12-17T05:49:07.677Z] #5 [internal] load metadata for docker.io/library/eclipse-temurin:25-jdk
+[2026-12-17T05:49:07.677Z] #5 DONE 0.3s
+[2026-12-17T05:49:07.928Z] 
+[2026-12-17T05:49:07.928Z] #6 [internal] load .dockerignore
+[2026-12-17T05:49:07.928Z] #6 transferring context: 155B done
+[2026-12-17T05:49:07.928Z] #6 DONE 0.0s
+[2026-12-17T05:49:07.928Z] 
+[2026-12-17T05:49:07.928Z] #7 [build 1/6] FROM docker.io/library/eclipse-temurin:25-jdk@sha256:a3004be8af9de358fb952d3535a3c3475d16d32430b9dff29f91a6fb8f9c8677
+[2026-12-17T05:49:07.928Z] #7 resolve docker.io/library/eclipse-temurin:25-jdk@sha256:a3004be8af9de358fb952d3535a3c3475d16d32430b9dff29f91a6fb8f9c8677 done
+[2026-12-17T05:49:07.928Z] #7 DONE 0.0s
+[2026-12-17T05:49:07.928Z] 
+[2026-12-17T05:49:07.928Z] #8 [runtime 1/4] FROM docker.io/library/eclipse-temurin:25-jre@sha256:daac5882d913911e9e6a8636545b89fa774963a97a2f18f57825d288246ff15a
+[2026-12-17T05:49:07.928Z] #8 resolve docker.io/library/eclipse-temurin:25-jre@sha256:daac5882d913911e9e6a8636545b89fa774963a97a2f18f57825d288246ff15a done
+[2026-12-17T05:49:07.928Z] #8 DONE 0.0s
+[2026-12-17T05:49:07.928Z] 
+[2026-12-17T05:49:07.928Z] #9 [internal] load build context
+[2026-12-17T05:49:07.928Z] #9 transferring context: 3.88kB done
+[2026-12-17T05:49:07.928Z] #9 DONE 0.0s
+[2026-12-17T05:49:07.928Z] 
+[2026-12-17T05:49:07.928Z] #10 [build 6/6] RUN --mount=type=cache,target=/root/.m2 ./mvnw -B -ntp package -DskipTests
+[2026-12-17T05:49:07.928Z] #10 CACHED
+[2026-12-17T05:49:07.928Z] 
+[2026-12-17T05:49:07.928Z] #11 [runtime 2/4] RUN apt-get update && apt-get install -y --no-install-recommends curl     && rm -rf /var/lib/apt/lists/*     && useradd --system --user-group --uid 10001 app
+[2026-12-17T05:49:07.928Z] #11 CACHED
+[2026-12-17T05:49:07.928Z] 
+[2026-12-17T05:49:07.928Z] #12 [build 5/6] COPY src src
+[2026-12-17T05:49:07.928Z] #12 CACHED
+[2026-12-17T05:49:07.928Z] 
+[2026-12-17T05:49:07.928Z] #13 [runtime 3/4] WORKDIR /app
+[2026-12-17T05:49:07.928Z] #13 CACHED
+[2026-12-17T05:49:07.928Z] 
+[2026-12-17T05:49:07.928Z] #14 [build 4/6] COPY .mvn .mvn
+[2026-12-17T05:49:07.928Z] #14 CACHED
+[2026-12-17T05:49:07.928Z] 
+[2026-12-17T05:49:07.928Z] #15 [build 2/6] WORKDIR /src
+[2026-12-17T05:49:07.928Z] #15 CACHED
+[2026-12-17T05:49:07.928Z] 
+[2026-12-17T05:49:07.928Z] #16 [build 3/6] COPY mvnw pom.xml ./
+[2026-12-17T05:49:07.928Z] #16 CACHED
+[2026-12-17T05:49:07.928Z] 
+[2026-12-17T05:49:07.928Z] #17 [runtime 4/4] COPY --from=build /src/target/backend.jar app.jar
+[2026-12-17T05:49:07.928Z] #17 CACHED
+[2026-12-17T05:49:07.928Z] 
+[2026-12-17T05:49:07.928Z] #18 exporting to image
+[2026-12-17T05:49:07.928Z] #18 exporting layers done
+[2026-12-17T05:49:07.928Z] #18 exporting manifest sha256:55d5eb63b8a6cc2ca0370c0413caa6a4e4732bcbbd2d7f60c74989164252415a done
+[2026-12-17T05:49:07.928Z] #18 exporting config sha256:b5a1b47a15fec72d650ace15a9b3330ff3ccdc5a00be3c900b9c89643a449553 done
+[2026-12-17T05:49:07.928Z] #18 exporting attestation manifest sha256:e4a16d3f93cf45ed7c34126bde52b989896692e03931666b8416e9137efcb8a2 done
+[2026-12-17T05:49:07.928Z] #18 exporting manifest list sha256:b692355d7db00f3a8c50fe5d46d20c8b4581c5c3bc0bb53a80f7c972ac7f90c0 done
+[2026-12-17T05:49:07.928Z] #18 naming to docker.io/incident-triage/backend:PR-1-2 done
+[2026-12-17T05:49:07.928Z] #18 unpacking to docker.io/incident-triage/backend:PR-1-2 done
+[2026-12-17T05:49:07.928Z] #18 DONE 0.0s
+[2026-12-17T05:49:07.928Z] + docker build --target test ai-service
+[2026-12-17T05:49:07.928Z] #0 building with "default" instance using docker driver
+[2026-12-17T05:49:07.928Z] 
+[2026-12-17T05:49:07.928Z] #1 [internal] load build definition from Dockerfile
+[2026-12-17T05:49:08.178Z] #1 transferring dockerfile: 1.77kB done
+[2026-12-17T05:49:08.178Z] #1 DONE 0.0s
+[2026-12-17T05:49:08.178Z] 
+[2026-12-17T05:49:08.178Z] #2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+[2026-12-17T05:49:08.178Z] #2 DONE 0.1s
+[2026-12-17T05:49:08.178Z] 
+[2026-12-17T05:49:08.178Z] #3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+[2026-12-17T05:49:08.178Z] #3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 done
+[2026-12-17T05:49:08.178Z] #3 CACHED
+[2026-12-17T05:49:08.178Z] 
+[2026-12-17T05:49:08.178Z] #4 [internal] load metadata for docker.io/library/eclipse-temurin:25-jdk
+[2026-12-17T05:49:08.178Z] #4 DONE 0.1s
+[2026-12-17T05:49:08.429Z] 
+[2026-12-17T05:49:08.429Z] #5 [internal] load .dockerignore
+[2026-12-17T05:49:08.429Z] #5 transferring context: 159B done
+[2026-12-17T05:49:08.429Z] #5 DONE 0.0s
+[2026-12-17T05:49:08.429Z] 
+[2026-12-17T05:49:08.429Z] #6 [build 1/6] FROM docker.io/library/eclipse-temurin:25-jdk@sha256:a3004be8af9de358fb952d3535a3c3475d16d32430b9dff29f91a6fb8f9c8677
+[2026-12-17T05:49:08.429Z] #6 resolve docker.io/library/eclipse-temurin:25-jdk@sha256:a3004be8af9de358fb952d3535a3c3475d16d32430b9dff29f91a6fb8f9c8677 done
+[2026-12-17T05:49:08.429Z] #6 DONE 0.0s
+[2026-12-17T05:49:08.429Z] 
+[2026-12-17T05:49:08.429Z] #7 [internal] load build context
+[2026-12-17T05:49:08.429Z] #7 transferring context: 4.87kB done
+[2026-12-17T05:49:08.429Z] #7 DONE 0.0s
+[2026-12-17T05:49:08.429Z] 
+[2026-12-17T05:49:08.429Z] #8 [build 6/6] RUN --mount=type=cache,target=/root/.m2 ./mvnw -B -ntp package -DskipTests
+[2026-12-17T05:49:08.429Z] #8 CACHED
+[2026-12-17T05:49:08.429Z] 
+[2026-12-17T05:49:08.429Z] #9 [build 2/6] WORKDIR /src
+[2026-12-17T05:49:08.429Z] #9 CACHED
+[2026-12-17T05:49:08.429Z] 
+[2026-12-17T05:49:08.429Z] #10 [build 3/6] COPY mvnw pom.xml ./
+[2026-12-17T05:49:08.429Z] #10 CACHED
+[2026-12-17T05:49:08.429Z] 
+[2026-12-17T05:49:08.429Z] #11 [build 4/6] COPY .mvn .mvn
+[2026-12-17T05:49:08.429Z] #11 CACHED
+[2026-12-17T05:49:08.429Z] 
+[2026-12-17T05:49:08.429Z] #12 [build 5/6] COPY src src
+[2026-12-17T05:49:08.429Z] #12 CACHED
+[2026-12-17T05:49:08.429Z] 
+[2026-12-17T05:49:08.429Z] #13 [test 1/1] RUN --mount=type=cache,target=/root/.m2 ./mvnw -B -ntp verify
+[2026-12-17T05:49:08.429Z] #13 CACHED
+[2026-12-17T05:49:08.429Z] 
+[2026-12-17T05:49:08.429Z] #14 exporting to image
+[2026-12-17T05:49:08.429Z] #14 exporting layers done
+[2026-12-17T05:49:08.429Z] #14 exporting manifest sha256:7925f23a1ad62fdc21ce913d45a621f47a18165bdac2c252a85374951cd4573d done
+[2026-12-17T05:49:08.429Z] #14 exporting config sha256:dc12dccdfdea671d2d71854dbeeaae37356b96c137d7ed70e8cc697721e5d259 done
+[2026-12-17T05:49:08.429Z] #14 exporting attestation manifest sha256:e190d96d7d280ac405f4d1d1810b5931e3a0da60be94a037c16c1bc92f3f556f done
+[2026-12-17T05:49:08.429Z] #14 exporting manifest list sha256:0b3f4dc6b80471d9b065726e310594b6a8329951a1af89e26813399345b9290c done
+[2026-12-17T05:49:08.429Z] #14 naming to moby-dangling@sha256:0b3f4dc6b80471d9b065726e310594b6a8329951a1af89e26813399345b9290c done
+[2026-12-17T05:49:08.429Z] #14 unpacking to moby-dangling@sha256:0b3f4dc6b80471d9b065726e310594b6a8329951a1af89e26813399345b9290c done
+[2026-12-17T05:49:08.429Z] #14 DONE 0.0s
+[2026-12-17T05:49:08.429Z] + docker build -t incident-triage/ai-service:PR-1-2 ai-service
+[2026-12-17T05:49:08.429Z] #0 building with "default" instance using docker driver
+[2026-12-17T05:49:08.429Z] 
+[2026-12-17T05:49:08.429Z] #1 [internal] load build definition from Dockerfile
+[2026-12-17T05:49:08.429Z] #1 transferring dockerfile: 1.77kB done
+[2026-12-17T05:49:08.429Z] #1 DONE 0.0s
+[2026-12-17T05:49:08.429Z] 
+[2026-12-17T05:49:08.429Z] #2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+[2026-12-17T05:49:08.429Z] #2 DONE 0.1s
+[2026-12-17T05:49:08.679Z] 
+[2026-12-17T05:49:08.679Z] #3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+[2026-12-17T05:49:08.679Z] #3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 done
+[2026-12-17T05:49:08.679Z] #3 CACHED
+[2026-12-17T05:49:08.679Z] 
+[2026-12-17T05:49:08.679Z] #4 [internal] load metadata for docker.io/library/eclipse-temurin:25-jdk
+[2026-12-17T05:49:08.679Z] #4 DONE 0.1s
+[2026-12-17T05:49:08.679Z] 
+[2026-12-17T05:49:08.679Z] #5 [internal] load metadata for docker.io/library/eclipse-temurin:25-jre
+[2026-12-17T05:49:08.930Z] #5 DONE 0.1s
+[2026-12-17T05:49:08.930Z] 
+[2026-12-17T05:49:08.930Z] #6 [internal] load .dockerignore
+[2026-12-17T05:49:08.930Z] #6 transferring context: 159B done
+[2026-12-17T05:49:08.930Z] #6 DONE 0.0s
+[2026-12-17T05:49:08.930Z] 
+[2026-12-17T05:49:08.930Z] #7 [internal] load build context
+[2026-12-17T05:49:08.930Z] #7 transferring context: 26.36kB done
+[2026-12-17T05:49:08.930Z] #7 DONE 0.0s
+[2026-12-17T05:49:08.930Z] 
+[2026-12-17T05:49:08.930Z] #8 [runtime 1/5] FROM docker.io/library/eclipse-temurin:25-jre@sha256:daac5882d913911e9e6a8636545b89fa774963a97a2f18f57825d288246ff15a
+[2026-12-17T05:49:08.930Z] #8 resolve docker.io/library/eclipse-temurin:25-jre@sha256:daac5882d913911e9e6a8636545b89fa774963a97a2f18f57825d288246ff15a done
+[2026-12-17T05:49:08.930Z] #8 DONE 0.0s
+[2026-12-17T05:49:08.930Z] 
+[2026-12-17T05:49:08.930Z] #9 [build 1/6] FROM docker.io/library/eclipse-temurin:25-jdk@sha256:a3004be8af9de358fb952d3535a3c3475d16d32430b9dff29f91a6fb8f9c8677
+[2026-12-17T05:49:08.930Z] #9 resolve docker.io/library/eclipse-temurin:25-jdk@sha256:a3004be8af9de358fb952d3535a3c3475d16d32430b9dff29f91a6fb8f9c8677 done
+[2026-12-17T05:49:08.930Z] #9 DONE 0.0s
+[2026-12-17T05:49:08.930Z] 
+[2026-12-17T05:49:08.930Z] #10 [runtime 2/5] RUN apt-get update && apt-get install -y --no-install-recommends curl     && rm -rf /var/lib/apt/lists/*     && useradd --system --user-group --uid 10001 app     && mkdir /model /cache && chown app:app /model /cache
+[2026-12-17T05:49:08.930Z] #10 CACHED
+[2026-12-17T05:49:08.930Z] 
+[2026-12-17T05:49:08.930Z] #11 [runtime 3/5] WORKDIR /app
+[2026-12-17T05:49:08.930Z] #11 CACHED
+[2026-12-17T05:49:08.930Z] 
+[2026-12-17T05:49:08.930Z] #12 [build 3/6] COPY mvnw pom.xml ./
+[2026-12-17T05:49:08.930Z] #12 CACHED
+[2026-12-17T05:49:08.930Z] 
+[2026-12-17T05:49:08.930Z] #13 [build 5/6] COPY src src
+[2026-12-17T05:49:08.930Z] #13 CACHED
+[2026-12-17T05:49:08.930Z] 
+[2026-12-17T05:49:08.930Z] #14 [build 2/6] WORKDIR /src
+[2026-12-17T05:49:08.930Z] #14 CACHED
+[2026-12-17T05:49:08.930Z] 
+[2026-12-17T05:49:08.930Z] #15 [build 4/6] COPY .mvn .mvn
+[2026-12-17T05:49:08.930Z] #15 CACHED
+[2026-12-17T05:49:08.930Z] 
+[2026-12-17T05:49:08.930Z] #16 [build 6/6] RUN --mount=type=cache,target=/root/.m2 ./mvnw -B -ntp package -DskipTests
+[2026-12-17T05:49:08.930Z] #16 CACHED
+[2026-12-17T05:49:08.930Z] 
+[2026-12-17T05:49:08.930Z] #17 [runtime 4/5] COPY --from=build /src/target/ai-service.jar app.jar
+[2026-12-17T05:49:08.930Z] #17 CACHED
+[2026-12-17T05:49:08.930Z] 
+[2026-12-17T05:49:08.930Z] #18 [runtime 5/5] COPY data data
+[2026-12-17T05:49:08.930Z] #18 DONE 0.0s
+[2026-12-17T05:49:08.930Z] 
+[2026-12-17T05:49:08.930Z] #19 exporting to image
+[2026-12-17T05:49:08.930Z] #19 exporting layers 0.0s done
+[2026-12-17T05:49:08.930Z] #19 exporting manifest sha256:374a02857cd109387b74eac64cbd1dd04d7f5385b7916b62c9fa628998392a5d done
+[2026-12-17T05:49:08.930Z] #19 exporting config sha256:b7c9c1e80042f7681e01d52f45f38516fee358c3225587ef5bc9bbd64213da58 done
+[2026-12-17T05:49:08.930Z] #19 exporting attestation manifest sha256:be69d1aaed100216b6bb3c5123f605420e4db67311b28dd7bef2e8ddd953f4a7 done
+[2026-12-17T05:49:08.930Z] #19 exporting manifest list sha256:20c950e280798c1a8ba089800e61951675432a6004485f3bfaf5960cc0d93368 done
+[2026-12-17T05:49:08.930Z] #19 naming to docker.io/incident-triage/ai-service:PR-1-2 done
+[2026-12-17T05:49:08.930Z] #19 unpacking to docker.io/incident-triage/ai-service:PR-1-2 done
+[2026-12-17T05:49:08.930Z] #19 DONE 0.0s
+[2026-12-17T05:49:08.930Z] + docker build -t incident-triage/frontend:PR-1-2 frontend
+[2026-12-17T05:49:08.930Z] #0 building with "default" instance using docker driver
+[2026-12-17T05:49:08.930Z] 
+[2026-12-17T05:49:08.930Z] #1 [internal] load build definition from Dockerfile
+[2026-12-17T05:49:08.930Z] #1 transferring dockerfile: 770B done
+[2026-12-17T05:49:08.930Z] #1 DONE 0.0s
+[2026-12-17T05:49:08.930Z] 
+[2026-12-17T05:49:08.930Z] #2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+[2026-12-17T05:49:08.930Z] #2 DONE 0.1s
+[2026-12-17T05:49:09.180Z] 
+[2026-12-17T05:49:09.180Z] #3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+[2026-12-17T05:49:09.180Z] #3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 done
+[2026-12-17T05:49:09.180Z] #3 CACHED
+[2026-12-17T05:49:09.180Z] 
+[2026-12-17T05:49:09.180Z] #4 [internal] load metadata for docker.io/nginx/nginx-unprivileged:1.30-alpine
+[2026-12-17T05:49:09.180Z] #4 ...
+[2026-12-17T05:49:09.180Z] 
+[2026-12-17T05:49:09.180Z] #5 [internal] load metadata for docker.io/library/node:22-slim
+[2026-12-17T05:49:09.180Z] #5 DONE 0.2s
+[2026-12-17T05:49:09.431Z] 
+[2026-12-17T05:49:09.431Z] #4 [internal] load metadata for docker.io/nginx/nginx-unprivileged:1.30-alpine
+[2026-12-17T05:49:09.431Z] #4 DONE 0.2s
+[2026-12-17T05:49:09.431Z] 
+[2026-12-17T05:49:09.431Z] #6 [internal] load .dockerignore
+[2026-12-17T05:49:09.431Z] #6 transferring context: 143B done
+[2026-12-17T05:49:09.431Z] #6 DONE 0.0s
+[2026-12-17T05:49:09.431Z] 
+[2026-12-17T05:49:09.431Z] #7 [build 1/6] FROM docker.io/library/node:22-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070
+[2026-12-17T05:49:09.431Z] #7 resolve docker.io/library/node:22-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 done
+[2026-12-17T05:49:09.431Z] #7 DONE 0.0s
+[2026-12-17T05:49:09.431Z] 
+[2026-12-17T05:49:09.431Z] #8 [runtime 1/3] FROM docker.io/nginx/nginx-unprivileged:1.30-alpine@sha256:4d4a6da0f8f556d28219a23cf9560936a6c340575989adb5446e56847bf74829
+[2026-12-17T05:49:09.431Z] #8 resolve docker.io/nginx/nginx-unprivileged:1.30-alpine@sha256:4d4a6da0f8f556d28219a23cf9560936a6c340575989adb5446e56847bf74829 done
+[2026-12-17T05:49:09.431Z] #8 DONE 0.0s
+[2026-12-17T05:49:09.431Z] 
+[2026-12-17T05:49:09.431Z] #9 [internal] load build context
+[2026-12-17T05:49:09.431Z] #9 transferring context: 1.75kB done
+[2026-12-17T05:49:09.431Z] #9 DONE 0.0s
+[2026-12-17T05:49:09.431Z] 
+[2026-12-17T05:49:09.431Z] #10 [build 4/6] RUN --mount=type=cache,target=/root/.npm npm ci
+[2026-12-17T05:49:09.431Z] #10 CACHED
+[2026-12-17T05:49:09.431Z] 
+[2026-12-17T05:49:09.431Z] #11 [build 2/6] WORKDIR /app
+[2026-12-17T05:49:09.431Z] #11 CACHED
+[2026-12-17T05:49:09.431Z] 
+[2026-12-17T05:49:09.431Z] #12 [build 6/6] RUN npm run build
+[2026-12-17T05:49:09.431Z] #12 CACHED
+[2026-12-17T05:49:09.431Z] 
+[2026-12-17T05:49:09.431Z] #13 [build 5/6] COPY . .
+[2026-12-17T05:49:09.431Z] #13 CACHED
+[2026-12-17T05:49:09.431Z] 
+[2026-12-17T05:49:09.431Z] #14 [runtime 2/3] COPY nginx.conf /etc/nginx/conf.d/default.conf
+[2026-12-17T05:49:09.431Z] #14 CACHED
+[2026-12-17T05:49:09.431Z] 
+[2026-12-17T05:49:09.431Z] #15 [build 3/6] COPY package.json package-lock.json ./
+[2026-12-17T05:49:09.431Z] #15 CACHED
+[2026-12-17T05:49:09.431Z] 
+[2026-12-17T05:49:09.431Z] #16 [runtime 3/3] COPY --from=build /app/dist /usr/share/nginx/html
+[2026-12-17T05:49:09.431Z] #16 CACHED
+[2026-12-17T05:49:09.431Z] 
+[2026-12-17T05:49:09.431Z] #17 exporting to image
+[2026-12-17T05:49:09.431Z] #17 exporting layers done
+[2026-12-17T05:49:09.431Z] #17 exporting manifest sha256:c6b1bd0336260b189c74252fe226bf8b87f6b7d83761db459d30878f8f0df821 done
+[2026-12-17T05:49:09.431Z] #17 exporting config sha256:2ffd1085dc36e0b34a38de44033cf65cd571a6c251426ace7e7612bae435ac82 done
+[2026-12-17T05:49:09.431Z] #17 exporting attestation manifest sha256:ce2e26052a74ce84f9d26f181d0f4f98b27d1b39068d8fb168c26bde1368ea39 done
+[2026-12-17T05:49:09.431Z] #17 exporting manifest list sha256:80a6c04b9ba4ef48e35d248eea2a76a54ba6f884a9d7b2103abad0849a67950f done
+[2026-12-17T05:49:09.431Z] #17 naming to docker.io/incident-triage/frontend:PR-1-2 done
+[2026-12-17T05:49:09.431Z] #17 unpacking to docker.io/incident-triage/frontend:PR-1-2 done
+[2026-12-17T05:49:09.431Z] #17 DONE 0.0s
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (CT)
+[Pipeline] sh
+[2026-12-17T05:49:09.714Z] + docker run --rm --user 0 --entrypoint install -v /opt/mlops/models/PR-1-2:/model incident-triage/ai-service:PR-1-2 -d -o app -g app /model
+[2026-12-17T05:49:09.714Z] + docker run --rm -v /opt/mlops/models/PR-1-2:/model -v triage-cache:/cache -e TRIAGE_MODEL_VERSION=PR-1-2 incident-triage/ai-service:PR-1-2 train
+[2026-12-17T05:49:10.626Z] 
+[2026-12-17T05:49:10.626Z]   .   ____          _            __ _ _
+[2026-12-17T05:49:10.626Z]  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+[2026-12-17T05:49:10.626Z] ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+[2026-12-17T05:49:10.626Z]  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+[2026-12-17T05:49:10.626Z]   '  |____| .__|_| |_|_| |_\__, | / / / /
+[2026-12-17T05:49:10.626Z]  =========|_|==============|___/=/_/_/_/
+[2026-12-17T05:49:10.626Z] 
+[2026-12-17T05:49:10.626Z]  :: Spring Boot ::                (v4.1.3)
+[2026-12-17T05:49:10.626Z] 
+[2026-12-17T05:49:10.626Z] 2026-12-17T05:49:10.554Z  INFO 1 --- [ai-service] [           main] c.e.triage.ai.AiServiceApplication       : Starting AiServiceApplication v0.0.1-SNAPSHOT using Java 25.0.5.1 with PID 1 (/app/app.jar started by app in /app)
+[2026-12-17T05:49:10.626Z] 2026-12-17T05:49:10.558Z  INFO 1 --- [ai-service] [           main] c.e.triage.ai.AiServiceApplication       : The following 1 profile is active: "train"
+[2026-12-17T05:49:11.537Z] WARNING: A restricted method in java.lang.System has been called
+[2026-12-17T05:49:11.537Z] WARNING: java.lang.System::load has been called by ai.onnxruntime.OnnxRuntime in an unnamed module (jar:nested:/app/app.jar/!BOOT-INF/lib/onnxruntime-1.21.1.jar!/)
+[2026-12-17T05:49:11.537Z] WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+[2026-12-17T05:49:11.537Z] WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+[2026-12-17T05:49:11.537Z] 
+[2026-12-17T05:49:11.787Z] 2026-12-17T05:49:11.631Z  INFO 1 --- [ai-service] [           main] ai.djl.util.Ec2Utils                     : DJL will collect telemetry to help us better understand our users' needs, diagnose issues, and deliver additional features. If you would like to learn more or opt-out please go to: https://docs.djl.ai/master/docs/telemetry.html for more information.
+[2026-12-17T05:49:11.787Z] 2026-12-17T05:49:11.652Z  INFO 1 --- [ai-service] [           main] ai.djl.util.Platform                     : Found matching platform from: jar:nested:/app/app.jar/!BOOT-INF/lib/tokenizers-0.36.0.jar!/native/lib/tokenizers.properties
+[2026-12-17T05:49:12.038Z] 2026-12-17T05:49:11.931Z  INFO 1 --- [ai-service] [           main] o.s.a.t.TransformersEmbeddingModel       : Model input names: input_ids, attention_mask, token_type_ids
+[2026-12-17T05:49:12.038Z] 2026-12-17T05:49:11.931Z  INFO 1 --- [ai-service] [           main] o.s.a.t.TransformersEmbeddingModel       : Model output names: last_hidden_state
+[2026-12-17T05:49:12.038Z] 2026-12-17T05:49:11.990Z  WARN 1 --- [ai-service] [           main] c.e.triage.ai.service.ClassifierService  : No model in /model: classification answers 503 until the model is trained
+[2026-12-17T05:49:12.289Z] 2026-12-17T05:49:12.131Z  INFO 1 --- [ai-service] [           main] c.e.triage.ai.AiServiceApplication       : Started AiServiceApplication in 1.948 seconds (process running for 2.381)
+[2026-12-17T05:49:12.539Z] 2026-12-17T05:49:12.483Z  INFO 1 --- [ai-service] [           main] ai.djl.pytorch.engine.PtEngine           : PyTorch graph executor optimizer is enabled, this may impact your inference latency and throughput. See: https://docs.djl.ai/master/docs/development/inference_performance_optimization.html#graph-executor-optimization
+[2026-12-17T05:49:12.539Z] 2026-12-17T05:49:12.484Z  INFO 1 --- [ai-service] [           main] ai.djl.pytorch.engine.PtEngine           : Number of inter-op threads is 2
+[2026-12-17T05:49:12.539Z] 2026-12-17T05:49:12.485Z  INFO 1 --- [ai-service] [           main] ai.djl.pytorch.engine.PtEngine           : Number of intra-op threads is 2
+[2026-12-17T05:49:13.883Z] 2026-12-17T05:49:13.471Z  INFO 1 --- [ai-service] [           main] c.e.triage.ai.service.TrainingService    : Model PR-1-2 trained: accuracy=0.98, trainSize=152, testSize=50, k=5, written to /model
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Quality gate)
+[Pipeline] sh
+[2026-12-17T05:49:14.167Z] + cat /opt/mlops/models/PR-1-2/metrics.json
+[2026-12-17T05:49:14.168Z] {
+[2026-12-17T05:49:14.168Z]   "modelVersion" : "PR-1-2",
+[2026-12-17T05:49:14.168Z]   "trainedAt" : "2026-12-17T05:49:13Z",
+[2026-12-17T05:49:14.168Z]   "accuracy" : 0.98,
+[2026-12-17T05:49:14.168Z]   "trainSize" : 152,
+[2026-12-17T05:49:14.168Z]   "testSize" : 50,
+[2026-12-17T05:49:14.168Z]   "k" : 5,
+[2026-12-17T05:49:14.168Z]   "perCategoryAccuracy" : {
+[2026-12-17T05:49:14.168Z]     "DATABASE" : 1.0,
+[2026-12-17T05:49:14.168Z]     "DEPLOYMENT" : 1.0,
+[2026-12-17T05:49:14.168Z]     "NETWORK" : 1.0,
+[2026-12-17T05:49:14.168Z]     "SECURITY" : 1.0,
+[2026-12-17T05:49:14.168Z]     "STORAGE" : 0.9
+[2026-12-17T05:49:14.168Z]   }
+[2026-12-17T05:49:14.168Z] }+ echo
+[2026-12-17T05:49:14.168Z] 
+[2026-12-17T05:49:14.168Z] + jq -e --argjson min 0.90 .accuracy >= $min /opt/mlops/models/PR-1-2/metrics.json
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (CD)
+[Pipeline] sh
+[2026-12-17T05:49:14.450Z] + docker compose -f compose.yaml up -d --wait
+[2026-12-17T05:49:14.450Z]  Container incident-triage-ai-service-1 Recreate 
+[2026-12-17T05:49:14.700Z]  Container incident-triage-ai-service-1 Recreated 
+[2026-12-17T05:49:14.700Z]  Container incident-triage-backend-1 Recreate 
+[2026-12-17T05:49:14.700Z]  Container incident-triage-backend-1 Recreated 
+[2026-12-17T05:49:14.700Z]  Container incident-triage-frontend-1 Recreate 
+[2026-12-17T05:49:14.951Z]  Container incident-triage-frontend-1 Recreated 
+[2026-12-17T05:49:14.951Z]  Container incident-triage-ai-service-1 Starting 
+[2026-12-17T05:49:14.951Z]  Container incident-triage-ai-service-1 Started 
+[2026-12-17T05:49:14.951Z]  Container incident-triage-ai-service-1 Waiting 
+[2026-12-17T05:49:21.433Z]  Container incident-triage-ai-service-1 Healthy 
+[2026-12-17T05:49:21.433Z]  Container incident-triage-backend-1 Starting 
+[2026-12-17T05:49:21.433Z]  Container incident-triage-backend-1 Started 
+[2026-12-17T05:49:21.433Z]  Container incident-triage-backend-1 Waiting 
+[2026-12-17T05:49:26.628Z]  Container incident-triage-backend-1 Healthy 
+[2026-12-17T05:49:26.628Z]  Container incident-triage-frontend-1 Starting 
+[2026-12-17T05:49:26.628Z]  Container incident-triage-frontend-1 Started 
+[2026-12-17T05:49:26.628Z]  Container incident-triage-ai-service-1 Waiting 
+[2026-12-17T05:49:26.628Z]  Container incident-triage-backend-1 Waiting 
+[2026-12-17T05:49:26.628Z]  Container incident-triage-frontend-1 Waiting 
+[2026-12-17T05:49:26.628Z]  Container incident-triage-backend-1 Healthy 
+[2026-12-17T05:49:26.628Z]  Container incident-triage-ai-service-1 Healthy 
+[2026-12-17T05:49:38.725Z]  Container incident-triage-frontend-1 Healthy 
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Smoke test)
+[Pipeline] sh
+[2026-12-17T05:49:39.009Z] + api -X POST -H Content-Type: application/json -d {"title":"Replica lag","description":"The read replica of the orders database is twenty minutes behind the primary"} http://127.0.0.1:8080/api/incidents
+[2026-12-17T05:49:39.009Z] + docker compose -f compose.yaml exec -T frontend curl -fsS -X POST -H Content-Type: application/json -d {"title":"Replica lag","description":"The read replica of the orders database is twenty minutes behind the primary"} http://127.0.0.1:8080/api/incidents
+[2026-12-17T05:49:39.259Z] + incident={"id":1,"title":"Replica lag","description":"The read replica of the orders database is twenty minutes behind the primary","category":"DATABASE","confidence":0.6378,"modelVersion":"PR-1-2","createdAt":"2026-12-17T05:49:39.216033373Z"}
+[2026-12-17T05:49:39.259Z] + api http://127.0.0.1:8080/api/model
+[2026-12-17T05:49:39.259Z] + docker compose -f compose.yaml exec -T frontend curl -fsS http://127.0.0.1:8080/api/model
+[2026-12-17T05:49:39.510Z] + model={"modelVersion":"PR-1-2","trainedAt":"2026-12-17T05:49:13Z","accuracy":0.98,"trainSize":152,"testSize":50}
+[2026-12-17T05:49:39.510Z] + echo {"id":1,"title":"Replica lag","description":"The read replica of the orders database is twenty minutes behind the primary","category":"DATABASE","confidence":0.6378,"modelVersion":"PR-1-2","createdAt":"2026-12-17T05:49:39.216033373Z"}
+[2026-12-17T05:49:39.510Z] {"id":1,"title":"Replica lag","description":"The read replica of the orders database is twenty minutes behind the primary","category":"DATABASE","confidence":0.6378,"modelVersion":"PR-1-2","createdAt":"2026-12-17T05:49:39.216033373Z"}
+[2026-12-17T05:49:39.510Z] + echo {"modelVersion":"PR-1-2","trainedAt":"2026-12-17T05:49:13Z","accuracy":0.98,"trainSize":152,"testSize":50}
+[2026-12-17T05:49:39.510Z] {"modelVersion":"PR-1-2","trainedAt":"2026-12-17T05:49:13Z","accuracy":0.98,"trainSize":152,"testSize":50}
+[2026-12-17T05:49:39.510Z] + echo {"id":1,"title":"Replica lag","description":"The read replica of the orders database is twenty minutes behind the primary","category":"DATABASE","confidence":0.6378,"modelVersion":"PR-1-2","createdAt":"2026-12-17T05:49:39.216033373Z"}
+[2026-12-17T05:49:39.510Z] + jq -e .category != "UNCLASSIFIED"
+[2026-12-17T05:49:39.510Z] + echo {"modelVersion":"PR-1-2","trainedAt":"2026-12-17T05:49:13Z","accuracy":0.98,"trainSize":152,"testSize":50}
+[2026-12-17T05:49:39.510Z] + jq -e --arg tag PR-1-2 .modelVersion == $tag
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+[Gitea] Notifying pull request build status: SUCCESS This commit looks good
+[Gitea] Notified
+Finished: SUCCESS
+----- end -----
+Stage durations of PR-1 #2 (first to last timestamped line of each stage):
+  Declarative: Checkout SCM         0s (starts at +3s)
+  CI                                3s (starts at +3s)
+  CT                                4s (starts at +6s)
+  Quality gate                      0s (starts at +11s)
+  CD                               24s (starts at +11s)
+  Smoke test                        0s (starts at +36s)
+{"durationSec":36.587,"causes":[{"_class":"jenkins.branch.BranchEventCause","shortDescription":"Pull request #1 event"}]}
+PASS: Jenkins build #2 result is SUCCESS (got: SUCCESS)
+PASS: build #2 was started by the webhook
+true
+PASS: deployed model is PR-1-2
+
+=== [05:49:54] Gitea Actions are off: no action runs, no pending status on the pull request head ===
+PASS: no Gitea Actions runs (count: 0)
+[{"context":"incident-triage/pipeline/pr-main","status":"success"}]
+true
+PASS: only finished statuses on the PR head
+
+=== [05:49:54] bootstrap.sh re-runs: never overwrites main, the password in .env always works ===
+PASS: re-run with .env: main unchanged
+PASS: re-run with .env: the password still logs in
+PASS: re-run without .env: a new password was set
+curl: (22) The requested URL returned error: 401
+PASS: re-run without .env: the old password no longer logs in
+PASS: re-run without .env: main unchanged
+PASS: re-run without .env: the new password logs in
+
+=== [05:49:55] Collecting logs into /home/runner/work/cicdct-verify/cicdct-verify/logs ===
+RESULT: PASS

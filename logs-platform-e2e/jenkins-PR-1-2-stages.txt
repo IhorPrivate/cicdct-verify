@@ -1,0 +1,6 @@
+  Declarative: Checkout SCM         0s (starts at +3s)
+  CI                                3s (starts at +3s)
+  CT                                4s (starts at +6s)
+  Quality gate                      0s (starts at +11s)
+  CD                               24s (starts at +11s)
+  Smoke test                        0s (starts at +36s)

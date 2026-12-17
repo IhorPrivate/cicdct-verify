@@ -1,0 +1,486 @@
+Pull request #1 event
+Looking up repository ci-admin/incident-triage
+Querying the current revision of pull request #1...
+Current revision of pull request #1 is 61a6ae5195f46e266b71874b0989765574b07361
+Obtained Jenkinsfile from 61a6ae5195f46e266b71874b0989765574b07361
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/incident-triage_PR-1
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+The recommended git tool is: NONE
+using credential gitea-token
+ > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/incident-triage_PR-1/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url http://gitea:3000/ci-admin/incident-triage.git # timeout=10
+Fetching without tags
+Fetching upstream changes from http://gitea:3000/ci-admin/incident-triage.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+using GIT_ASKPASS to set credentials Gitea API token (written by bootstrap.sh)
+ > git fetch --no-tags --force --progress -- http://gitea:3000/ci-admin/incident-triage.git +refs/pull/1/head:refs/remotes/origin/PR-1 # timeout=10
+Checking out Revision 61a6ae5195f46e266b71874b0989765574b07361 (e2e-1797486326)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 61a6ae5195f46e266b71874b0989765574b07361 # timeout=10
+Commit message: "e2e: second training example"
+ > git rev-list --no-walk 86e822c21babd9e5295dcadc768c1c0ad557d633 # timeout=10
+[Gitea] Notifying pull request build status: PENDING Build started...
+[Gitea] Notified
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] timeout
+[2026-12-17T05:49:06.389Z] Timeout set to expire in 1 hr 0 min
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (CI)
+[Pipeline] sh
+[2026-12-17T05:49:06.675Z] + docker build --target test backend
+[2026-12-17T05:49:06.675Z] #0 building with "default" instance using docker driver
+[2026-12-17T05:49:06.675Z] 
+[2026-12-17T05:49:06.675Z] #1 [internal] load build definition from Dockerfile
+[2026-12-17T05:49:06.675Z] #1 transferring dockerfile: 1.23kB done
+[2026-12-17T05:49:06.675Z] #1 DONE 0.0s
+[2026-12-17T05:49:06.675Z] 
+[2026-12-17T05:49:06.675Z] #2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+[2026-12-17T05:49:06.926Z] #2 DONE 0.2s
+[2026-12-17T05:49:07.176Z] 
+[2026-12-17T05:49:07.176Z] #3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+[2026-12-17T05:49:07.176Z] #3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 done
+[2026-12-17T05:49:07.176Z] #3 CACHED
+[2026-12-17T05:49:07.176Z] 
+[2026-12-17T05:49:07.176Z] #4 [internal] load metadata for docker.io/library/eclipse-temurin:25-jdk
+[2026-12-17T05:49:07.176Z] #4 DONE 0.3s
+[2026-12-17T05:49:07.176Z] 
+[2026-12-17T05:49:07.176Z] #5 [internal] load .dockerignore
+[2026-12-17T05:49:07.176Z] #5 transferring context: 155B done
+[2026-12-17T05:49:07.176Z] #5 DONE 0.0s
+[2026-12-17T05:49:07.176Z] 
+[2026-12-17T05:49:07.176Z] #6 [build 1/6] FROM docker.io/library/eclipse-temurin:25-jdk@sha256:a3004be8af9de358fb952d3535a3c3475d16d32430b9dff29f91a6fb8f9c8677
+[2026-12-17T05:49:07.176Z] #6 resolve docker.io/library/eclipse-temurin:25-jdk@sha256:a3004be8af9de358fb952d3535a3c3475d16d32430b9dff29f91a6fb8f9c8677 done
+[2026-12-17T05:49:07.176Z] #6 DONE 0.0s
+[2026-12-17T05:49:07.176Z] 
+[2026-12-17T05:49:07.176Z] #7 [internal] load build context
+[2026-12-17T05:49:07.176Z] #7 transferring context: 3.88kB done
+[2026-12-17T05:49:07.176Z] #7 DONE 0.0s
+[2026-12-17T05:49:07.176Z] 
+[2026-12-17T05:49:07.176Z] #8 [build 5/6] COPY src src
+[2026-12-17T05:49:07.176Z] #8 CACHED
+[2026-12-17T05:49:07.176Z] 
+[2026-12-17T05:49:07.176Z] #9 [build 2/6] WORKDIR /src
+[2026-12-17T05:49:07.176Z] #9 CACHED
+[2026-12-17T05:49:07.176Z] 
+[2026-12-17T05:49:07.176Z] #10 [build 3/6] COPY mvnw pom.xml ./
+[2026-12-17T05:49:07.176Z] #10 CACHED
+[2026-12-17T05:49:07.176Z] 
+[2026-12-17T05:49:07.176Z] #11 [build 4/6] COPY .mvn .mvn
+[2026-12-17T05:49:07.176Z] #11 CACHED
+[2026-12-17T05:49:07.176Z] 
+[2026-12-17T05:49:07.176Z] #12 [build 6/6] RUN --mount=type=cache,target=/root/.m2 ./mvnw -B -ntp package -DskipTests
+[2026-12-17T05:49:07.176Z] #12 CACHED
+[2026-12-17T05:49:07.176Z] 
+[2026-12-17T05:49:07.176Z] #13 [test 1/1] RUN --mount=type=cache,target=/root/.m2 ./mvnw -B -ntp verify
+[2026-12-17T05:49:07.176Z] #13 CACHED
+[2026-12-17T05:49:07.176Z] 
+[2026-12-17T05:49:07.176Z] #14 exporting to image
+[2026-12-17T05:49:07.176Z] #14 exporting layers done
+[2026-12-17T05:49:07.176Z] #14 exporting manifest sha256:c09f293fb505d505bb1b5943074e4990688adbe81c07b1171122752cbe9c4407 done
+[2026-12-17T05:49:07.176Z] #14 exporting config sha256:9a43e71cbe2853a2187ff89531b9ae7d5b41b5297b73cb9b3c541091b23685cc done
+[2026-12-17T05:49:07.176Z] #14 exporting attestation manifest sha256:b37eeb505d76522da12af510249382dcfb4fe0d06a12fed82eee5b5aa7f6baf7 done
+[2026-12-17T05:49:07.176Z] #14 exporting manifest list sha256:623fa62a38ba269f2f0a01a0dc015f523359130b2ed4eff2a803aca6272a5b82 done
+[2026-12-17T05:49:07.176Z] #14 naming to moby-dangling@sha256:623fa62a38ba269f2f0a01a0dc015f523359130b2ed4eff2a803aca6272a5b82 done
+[2026-12-17T05:49:07.176Z] #14 unpacking to moby-dangling@sha256:623fa62a38ba269f2f0a01a0dc015f523359130b2ed4eff2a803aca6272a5b82 done
+[2026-12-17T05:49:07.176Z] #14 DONE 0.0s
+[2026-12-17T05:49:07.176Z] + docker build -t incident-triage/backend:PR-1-2 backend
+[2026-12-17T05:49:07.427Z] #0 building with "default" instance using docker driver
+[2026-12-17T05:49:07.427Z] 
+[2026-12-17T05:49:07.427Z] #1 [internal] load build definition from Dockerfile
+[2026-12-17T05:49:07.427Z] #1 transferring dockerfile: 1.23kB done
+[2026-12-17T05:49:07.427Z] #1 DONE 0.0s
+[2026-12-17T05:49:07.427Z] 
+[2026-12-17T05:49:07.427Z] #2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+[2026-12-17T05:49:07.427Z] #2 DONE 0.1s
+[2026-12-17T05:49:07.677Z] 
+[2026-12-17T05:49:07.677Z] #3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+[2026-12-17T05:49:07.677Z] #3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 done
+[2026-12-17T05:49:07.677Z] #3 CACHED
+[2026-12-17T05:49:07.677Z] 
+[2026-12-17T05:49:07.677Z] #4 [internal] load metadata for docker.io/library/eclipse-temurin:25-jre
+[2026-12-17T05:49:07.677Z] #4 DONE 0.1s
+[2026-12-17T05:49:07.677Z] 
+[2026-12-17T05:49:07.677Z] #5 [internal] load metadata for docker.io/library/eclipse-temurin:25-jdk
+[2026-12-17T05:49:07.677Z] #5 DONE 0.3s
+[2026-12-17T05:49:07.928Z] 
+[2026-12-17T05:49:07.928Z] #6 [internal] load .dockerignore
+[2026-12-17T05:49:07.928Z] #6 transferring context: 155B done
+[2026-12-17T05:49:07.928Z] #6 DONE 0.0s
+[2026-12-17T05:49:07.928Z] 
+[2026-12-17T05:49:07.928Z] #7 [build 1/6] FROM docker.io/library/eclipse-temurin:25-jdk@sha256:a3004be8af9de358fb952d3535a3c3475d16d32430b9dff29f91a6fb8f9c8677
+[2026-12-17T05:49:07.928Z] #7 resolve docker.io/library/eclipse-temurin:25-jdk@sha256:a3004be8af9de358fb952d3535a3c3475d16d32430b9dff29f91a6fb8f9c8677 done
+[2026-12-17T05:49:07.928Z] #7 DONE 0.0s
+[2026-12-17T05:49:07.928Z] 
+[2026-12-17T05:49:07.928Z] #8 [runtime 1/4] FROM docker.io/library/eclipse-temurin:25-jre@sha256:daac5882d913911e9e6a8636545b89fa774963a97a2f18f57825d288246ff15a
+[2026-12-17T05:49:07.928Z] #8 resolve docker.io/library/eclipse-temurin:25-jre@sha256:daac5882d913911e9e6a8636545b89fa774963a97a2f18f57825d288246ff15a done
+[2026-12-17T05:49:07.928Z] #8 DONE 0.0s
+[2026-12-17T05:49:07.928Z] 
+[2026-12-17T05:49:07.928Z] #9 [internal] load build context
+[2026-12-17T05:49:07.928Z] #9 transferring context: 3.88kB done
+[2026-12-17T05:49:07.928Z] #9 DONE 0.0s
+[2026-12-17T05:49:07.928Z] 
+[2026-12-17T05:49:07.928Z] #10 [build 6/6] RUN --mount=type=cache,target=/root/.m2 ./mvnw -B -ntp package -DskipTests
+[2026-12-17T05:49:07.928Z] #10 CACHED
+[2026-12-17T05:49:07.928Z] 
+[2026-12-17T05:49:07.928Z] #11 [runtime 2/4] RUN apt-get update && apt-get install -y --no-install-recommends curl     && rm -rf /var/lib/apt/lists/*     && useradd --system --user-group --uid 10001 app
+[2026-12-17T05:49:07.928Z] #11 CACHED
+[2026-12-17T05:49:07.928Z] 
+[2026-12-17T05:49:07.928Z] #12 [build 5/6] COPY src src
+[2026-12-17T05:49:07.928Z] #12 CACHED
+[2026-12-17T05:49:07.928Z] 
+[2026-12-17T05:49:07.928Z] #13 [runtime 3/4] WORKDIR /app
+[2026-12-17T05:49:07.928Z] #13 CACHED
+[2026-12-17T05:49:07.928Z] 
+[2026-12-17T05:49:07.928Z] #14 [build 4/6] COPY .mvn .mvn
+[2026-12-17T05:49:07.928Z] #14 CACHED
+[2026-12-17T05:49:07.928Z] 
+[2026-12-17T05:49:07.928Z] #15 [build 2/6] WORKDIR /src
+[2026-12-17T05:49:07.928Z] #15 CACHED
+[2026-12-17T05:49:07.928Z] 
+[2026-12-17T05:49:07.928Z] #16 [build 3/6] COPY mvnw pom.xml ./
+[2026-12-17T05:49:07.928Z] #16 CACHED
+[2026-12-17T05:49:07.928Z] 
+[2026-12-17T05:49:07.928Z] #17 [runtime 4/4] COPY --from=build /src/target/backend.jar app.jar
+[2026-12-17T05:49:07.928Z] #17 CACHED
+[2026-12-17T05:49:07.928Z] 
+[2026-12-17T05:49:07.928Z] #18 exporting to image
+[2026-12-17T05:49:07.928Z] #18 exporting layers done
+[2026-12-17T05:49:07.928Z] #18 exporting manifest sha256:55d5eb63b8a6cc2ca0370c0413caa6a4e4732bcbbd2d7f60c74989164252415a done
+[2026-12-17T05:49:07.928Z] #18 exporting config sha256:b5a1b47a15fec72d650ace15a9b3330ff3ccdc5a00be3c900b9c89643a449553 done
+[2026-12-17T05:49:07.928Z] #18 exporting attestation manifest sha256:e4a16d3f93cf45ed7c34126bde52b989896692e03931666b8416e9137efcb8a2 done
+[2026-12-17T05:49:07.928Z] #18 exporting manifest list sha256:b692355d7db00f3a8c50fe5d46d20c8b4581c5c3bc0bb53a80f7c972ac7f90c0 done
+[2026-12-17T05:49:07.928Z] #18 naming to docker.io/incident-triage/backend:PR-1-2 done
+[2026-12-17T05:49:07.928Z] #18 unpacking to docker.io/incident-triage/backend:PR-1-2 done
+[2026-12-17T05:49:07.928Z] #18 DONE 0.0s
+[2026-12-17T05:49:07.928Z] + docker build --target test ai-service
+[2026-12-17T05:49:07.928Z] #0 building with "default" instance using docker driver
+[2026-12-17T05:49:07.928Z] 
+[2026-12-17T05:49:07.928Z] #1 [internal] load build definition from Dockerfile
+[2026-12-17T05:49:08.178Z] #1 transferring dockerfile: 1.77kB done
+[2026-12-17T05:49:08.178Z] #1 DONE 0.0s
+[2026-12-17T05:49:08.178Z] 
+[2026-12-17T05:49:08.178Z] #2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+[2026-12-17T05:49:08.178Z] #2 DONE 0.1s
+[2026-12-17T05:49:08.178Z] 
+[2026-12-17T05:49:08.178Z] #3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+[2026-12-17T05:49:08.178Z] #3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 done
+[2026-12-17T05:49:08.178Z] #3 CACHED
+[2026-12-17T05:49:08.178Z] 
+[2026-12-17T05:49:08.178Z] #4 [internal] load metadata for docker.io/library/eclipse-temurin:25-jdk
+[2026-12-17T05:49:08.178Z] #4 DONE 0.1s
+[2026-12-17T05:49:08.429Z] 
+[2026-12-17T05:49:08.429Z] #5 [internal] load .dockerignore
+[2026-12-17T05:49:08.429Z] #5 transferring context: 159B done
+[2026-12-17T05:49:08.429Z] #5 DONE 0.0s
+[2026-12-17T05:49:08.429Z] 
+[2026-12-17T05:49:08.429Z] #6 [build 1/6] FROM docker.io/library/eclipse-temurin:25-jdk@sha256:a3004be8af9de358fb952d3535a3c3475d16d32430b9dff29f91a6fb8f9c8677
+[2026-12-17T05:49:08.429Z] #6 resolve docker.io/library/eclipse-temurin:25-jdk@sha256:a3004be8af9de358fb952d3535a3c3475d16d32430b9dff29f91a6fb8f9c8677 done
+[2026-12-17T05:49:08.429Z] #6 DONE 0.0s
+[2026-12-17T05:49:08.429Z] 
+[2026-12-17T05:49:08.429Z] #7 [internal] load build context
+[2026-12-17T05:49:08.429Z] #7 transferring context: 4.87kB done
+[2026-12-17T05:49:08.429Z] #7 DONE 0.0s
+[2026-12-17T05:49:08.429Z] 
+[2026-12-17T05:49:08.429Z] #8 [build 6/6] RUN --mount=type=cache,target=/root/.m2 ./mvnw -B -ntp package -DskipTests
+[2026-12-17T05:49:08.429Z] #8 CACHED
+[2026-12-17T05:49:08.429Z] 
+[2026-12-17T05:49:08.429Z] #9 [build 2/6] WORKDIR /src
+[2026-12-17T05:49:08.429Z] #9 CACHED
+[2026-12-17T05:49:08.429Z] 
+[2026-12-17T05:49:08.429Z] #10 [build 3/6] COPY mvnw pom.xml ./
+[2026-12-17T05:49:08.429Z] #10 CACHED
+[2026-12-17T05:49:08.429Z] 
+[2026-12-17T05:49:08.429Z] #11 [build 4/6] COPY .mvn .mvn
+[2026-12-17T05:49:08.429Z] #11 CACHED
+[2026-12-17T05:49:08.429Z] 
+[2026-12-17T05:49:08.429Z] #12 [build 5/6] COPY src src
+[2026-12-17T05:49:08.429Z] #12 CACHED
+[2026-12-17T05:49:08.429Z] 
+[2026-12-17T05:49:08.429Z] #13 [test 1/1] RUN --mount=type=cache,target=/root/.m2 ./mvnw -B -ntp verify
+[2026-12-17T05:49:08.429Z] #13 CACHED
+[2026-12-17T05:49:08.429Z] 
+[2026-12-17T05:49:08.429Z] #14 exporting to image
+[2026-12-17T05:49:08.429Z] #14 exporting layers done
+[2026-12-17T05:49:08.429Z] #14 exporting manifest sha256:7925f23a1ad62fdc21ce913d45a621f47a18165bdac2c252a85374951cd4573d done
+[2026-12-17T05:49:08.429Z] #14 exporting config sha256:dc12dccdfdea671d2d71854dbeeaae37356b96c137d7ed70e8cc697721e5d259 done
+[2026-12-17T05:49:08.429Z] #14 exporting attestation manifest sha256:e190d96d7d280ac405f4d1d1810b5931e3a0da60be94a037c16c1bc92f3f556f done
+[2026-12-17T05:49:08.429Z] #14 exporting manifest list sha256:0b3f4dc6b80471d9b065726e310594b6a8329951a1af89e26813399345b9290c done
+[2026-12-17T05:49:08.429Z] #14 naming to moby-dangling@sha256:0b3f4dc6b80471d9b065726e310594b6a8329951a1af89e26813399345b9290c done
+[2026-12-17T05:49:08.429Z] #14 unpacking to moby-dangling@sha256:0b3f4dc6b80471d9b065726e310594b6a8329951a1af89e26813399345b9290c done
+[2026-12-17T05:49:08.429Z] #14 DONE 0.0s
+[2026-12-17T05:49:08.429Z] + docker build -t incident-triage/ai-service:PR-1-2 ai-service
+[2026-12-17T05:49:08.429Z] #0 building with "default" instance using docker driver
+[2026-12-17T05:49:08.429Z] 
+[2026-12-17T05:49:08.429Z] #1 [internal] load build definition from Dockerfile
+[2026-12-17T05:49:08.429Z] #1 transferring dockerfile: 1.77kB done
+[2026-12-17T05:49:08.429Z] #1 DONE 0.0s
+[2026-12-17T05:49:08.429Z] 
+[2026-12-17T05:49:08.429Z] #2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+[2026-12-17T05:49:08.429Z] #2 DONE 0.1s
+[2026-12-17T05:49:08.679Z] 
+[2026-12-17T05:49:08.679Z] #3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+[2026-12-17T05:49:08.679Z] #3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 done
+[2026-12-17T05:49:08.679Z] #3 CACHED
+[2026-12-17T05:49:08.679Z] 
+[2026-12-17T05:49:08.679Z] #4 [internal] load metadata for docker.io/library/eclipse-temurin:25-jdk
+[2026-12-17T05:49:08.679Z] #4 DONE 0.1s
+[2026-12-17T05:49:08.679Z] 
+[2026-12-17T05:49:08.679Z] #5 [internal] load metadata for docker.io/library/eclipse-temurin:25-jre
+[2026-12-17T05:49:08.930Z] #5 DONE 0.1s
+[2026-12-17T05:49:08.930Z] 
+[2026-12-17T05:49:08.930Z] #6 [internal] load .dockerignore
+[2026-12-17T05:49:08.930Z] #6 transferring context: 159B done
+[2026-12-17T05:49:08.930Z] #6 DONE 0.0s
+[2026-12-17T05:49:08.930Z] 
+[2026-12-17T05:49:08.930Z] #7 [internal] load build context
+[2026-12-17T05:49:08.930Z] #7 transferring context: 26.36kB done
+[2026-12-17T05:49:08.930Z] #7 DONE 0.0s
+[2026-12-17T05:49:08.930Z] 
+[2026-12-17T05:49:08.930Z] #8 [runtime 1/5] FROM docker.io/library/eclipse-temurin:25-jre@sha256:daac5882d913911e9e6a8636545b89fa774963a97a2f18f57825d288246ff15a
+[2026-12-17T05:49:08.930Z] #8 resolve docker.io/library/eclipse-temurin:25-jre@sha256:daac5882d913911e9e6a8636545b89fa774963a97a2f18f57825d288246ff15a done
+[2026-12-17T05:49:08.930Z] #8 DONE 0.0s
+[2026-12-17T05:49:08.930Z] 
+[2026-12-17T05:49:08.930Z] #9 [build 1/6] FROM docker.io/library/eclipse-temurin:25-jdk@sha256:a3004be8af9de358fb952d3535a3c3475d16d32430b9dff29f91a6fb8f9c8677
+[2026-12-17T05:49:08.930Z] #9 resolve docker.io/library/eclipse-temurin:25-jdk@sha256:a3004be8af9de358fb952d3535a3c3475d16d32430b9dff29f91a6fb8f9c8677 done
+[2026-12-17T05:49:08.930Z] #9 DONE 0.0s
+[2026-12-17T05:49:08.930Z] 
+[2026-12-17T05:49:08.930Z] #10 [runtime 2/5] RUN apt-get update && apt-get install -y --no-install-recommends curl     && rm -rf /var/lib/apt/lists/*     && useradd --system --user-group --uid 10001 app     && mkdir /model /cache && chown app:app /model /cache
+[2026-12-17T05:49:08.930Z] #10 CACHED
+[2026-12-17T05:49:08.930Z] 
+[2026-12-17T05:49:08.930Z] #11 [runtime 3/5] WORKDIR /app
+[2026-12-17T05:49:08.930Z] #11 CACHED
+[2026-12-17T05:49:08.930Z] 
+[2026-12-17T05:49:08.930Z] #12 [build 3/6] COPY mvnw pom.xml ./
+[2026-12-17T05:49:08.930Z] #12 CACHED
+[2026-12-17T05:49:08.930Z] 
+[2026-12-17T05:49:08.930Z] #13 [build 5/6] COPY src src
+[2026-12-17T05:49:08.930Z] #13 CACHED
+[2026-12-17T05:49:08.930Z] 
+[2026-12-17T05:49:08.930Z] #14 [build 2/6] WORKDIR /src
+[2026-12-17T05:49:08.930Z] #14 CACHED
+[2026-12-17T05:49:08.930Z] 
+[2026-12-17T05:49:08.930Z] #15 [build 4/6] COPY .mvn .mvn
+[2026-12-17T05:49:08.930Z] #15 CACHED
+[2026-12-17T05:49:08.930Z] 
+[2026-12-17T05:49:08.930Z] #16 [build 6/6] RUN --mount=type=cache,target=/root/.m2 ./mvnw -B -ntp package -DskipTests
+[2026-12-17T05:49:08.930Z] #16 CACHED
+[2026-12-17T05:49:08.930Z] 
+[2026-12-17T05:49:08.930Z] #17 [runtime 4/5] COPY --from=build /src/target/ai-service.jar app.jar
+[2026-12-17T05:49:08.930Z] #17 CACHED
+[2026-12-17T05:49:08.930Z] 
+[2026-12-17T05:49:08.930Z] #18 [runtime 5/5] COPY data data
+[2026-12-17T05:49:08.930Z] #18 DONE 0.0s
+[2026-12-17T05:49:08.930Z] 
+[2026-12-17T05:49:08.930Z] #19 exporting to image
+[2026-12-17T05:49:08.930Z] #19 exporting layers 0.0s done
+[2026-12-17T05:49:08.930Z] #19 exporting manifest sha256:374a02857cd109387b74eac64cbd1dd04d7f5385b7916b62c9fa628998392a5d done
+[2026-12-17T05:49:08.930Z] #19 exporting config sha256:b7c9c1e80042f7681e01d52f45f38516fee358c3225587ef5bc9bbd64213da58 done
+[2026-12-17T05:49:08.930Z] #19 exporting attestation manifest sha256:be69d1aaed100216b6bb3c5123f605420e4db67311b28dd7bef2e8ddd953f4a7 done
+[2026-12-17T05:49:08.930Z] #19 exporting manifest list sha256:20c950e280798c1a8ba089800e61951675432a6004485f3bfaf5960cc0d93368 done
+[2026-12-17T05:49:08.930Z] #19 naming to docker.io/incident-triage/ai-service:PR-1-2 done
+[2026-12-17T05:49:08.930Z] #19 unpacking to docker.io/incident-triage/ai-service:PR-1-2 done
+[2026-12-17T05:49:08.930Z] #19 DONE 0.0s
+[2026-12-17T05:49:08.930Z] + docker build -t incident-triage/frontend:PR-1-2 frontend
+[2026-12-17T05:49:08.930Z] #0 building with "default" instance using docker driver
+[2026-12-17T05:49:08.930Z] 
+[2026-12-17T05:49:08.930Z] #1 [internal] load build definition from Dockerfile
+[2026-12-17T05:49:08.930Z] #1 transferring dockerfile: 770B done
+[2026-12-17T05:49:08.930Z] #1 DONE 0.0s
+[2026-12-17T05:49:08.930Z] 
+[2026-12-17T05:49:08.930Z] #2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+[2026-12-17T05:49:08.930Z] #2 DONE 0.1s
+[2026-12-17T05:49:09.180Z] 
+[2026-12-17T05:49:09.180Z] #3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+[2026-12-17T05:49:09.180Z] #3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 done
+[2026-12-17T05:49:09.180Z] #3 CACHED
+[2026-12-17T05:49:09.180Z] 
+[2026-12-17T05:49:09.180Z] #4 [internal] load metadata for docker.io/nginx/nginx-unprivileged:1.30-alpine
+[2026-12-17T05:49:09.180Z] #4 ...
+[2026-12-17T05:49:09.180Z] 
+[2026-12-17T05:49:09.180Z] #5 [internal] load metadata for docker.io/library/node:22-slim
+[2026-12-17T05:49:09.180Z] #5 DONE 0.2s
+[2026-12-17T05:49:09.431Z] 
+[2026-12-17T05:49:09.431Z] #4 [internal] load metadata for docker.io/nginx/nginx-unprivileged:1.30-alpine
+[2026-12-17T05:49:09.431Z] #4 DONE 0.2s
+[2026-12-17T05:49:09.431Z] 
+[2026-12-17T05:49:09.431Z] #6 [internal] load .dockerignore
+[2026-12-17T05:49:09.431Z] #6 transferring context: 143B done
+[2026-12-17T05:49:09.431Z] #6 DONE 0.0s
+[2026-12-17T05:49:09.431Z] 
+[2026-12-17T05:49:09.431Z] #7 [build 1/6] FROM docker.io/library/node:22-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070
+[2026-12-17T05:49:09.431Z] #7 resolve docker.io/library/node:22-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 done
+[2026-12-17T05:49:09.431Z] #7 DONE 0.0s
+[2026-12-17T05:49:09.431Z] 
+[2026-12-17T05:49:09.431Z] #8 [runtime 1/3] FROM docker.io/nginx/nginx-unprivileged:1.30-alpine@sha256:4d4a6da0f8f556d28219a23cf9560936a6c340575989adb5446e56847bf74829
+[2026-12-17T05:49:09.431Z] #8 resolve docker.io/nginx/nginx-unprivileged:1.30-alpine@sha256:4d4a6da0f8f556d28219a23cf9560936a6c340575989adb5446e56847bf74829 done
+[2026-12-17T05:49:09.431Z] #8 DONE 0.0s
+[2026-12-17T05:49:09.431Z] 
+[2026-12-17T05:49:09.431Z] #9 [internal] load build context
+[2026-12-17T05:49:09.431Z] #9 transferring context: 1.75kB done
+[2026-12-17T05:49:09.431Z] #9 DONE 0.0s
+[2026-12-17T05:49:09.431Z] 
+[2026-12-17T05:49:09.431Z] #10 [build 4/6] RUN --mount=type=cache,target=/root/.npm npm ci
+[2026-12-17T05:49:09.431Z] #10 CACHED
+[2026-12-17T05:49:09.431Z] 
+[2026-12-17T05:49:09.431Z] #11 [build 2/6] WORKDIR /app
+[2026-12-17T05:49:09.431Z] #11 CACHED
+[2026-12-17T05:49:09.431Z] 
+[2026-12-17T05:49:09.431Z] #12 [build 6/6] RUN npm run build
+[2026-12-17T05:49:09.431Z] #12 CACHED
+[2026-12-17T05:49:09.431Z] 
+[2026-12-17T05:49:09.431Z] #13 [build 5/6] COPY . .
+[2026-12-17T05:49:09.431Z] #13 CACHED
+[2026-12-17T05:49:09.431Z] 
+[2026-12-17T05:49:09.431Z] #14 [runtime 2/3] COPY nginx.conf /etc/nginx/conf.d/default.conf
+[2026-12-17T05:49:09.431Z] #14 CACHED
+[2026-12-17T05:49:09.431Z] 
+[2026-12-17T05:49:09.431Z] #15 [build 3/6] COPY package.json package-lock.json ./
+[2026-12-17T05:49:09.431Z] #15 CACHED
+[2026-12-17T05:49:09.431Z] 
+[2026-12-17T05:49:09.431Z] #16 [runtime 3/3] COPY --from=build /app/dist /usr/share/nginx/html
+[2026-12-17T05:49:09.431Z] #16 CACHED
+[2026-12-17T05:49:09.431Z] 
+[2026-12-17T05:49:09.431Z] #17 exporting to image
+[2026-12-17T05:49:09.431Z] #17 exporting layers done
+[2026-12-17T05:49:09.431Z] #17 exporting manifest sha256:c6b1bd0336260b189c74252fe226bf8b87f6b7d83761db459d30878f8f0df821 done
+[2026-12-17T05:49:09.431Z] #17 exporting config sha256:2ffd1085dc36e0b34a38de44033cf65cd571a6c251426ace7e7612bae435ac82 done
+[2026-12-17T05:49:09.431Z] #17 exporting attestation manifest sha256:ce2e26052a74ce84f9d26f181d0f4f98b27d1b39068d8fb168c26bde1368ea39 done
+[2026-12-17T05:49:09.431Z] #17 exporting manifest list sha256:80a6c04b9ba4ef48e35d248eea2a76a54ba6f884a9d7b2103abad0849a67950f done
+[2026-12-17T05:49:09.431Z] #17 naming to docker.io/incident-triage/frontend:PR-1-2 done
+[2026-12-17T05:49:09.431Z] #17 unpacking to docker.io/incident-triage/frontend:PR-1-2 done
+[2026-12-17T05:49:09.431Z] #17 DONE 0.0s
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (CT)
+[Pipeline] sh
+[2026-12-17T05:49:09.714Z] + docker run --rm --user 0 --entrypoint install -v /opt/mlops/models/PR-1-2:/model incident-triage/ai-service:PR-1-2 -d -o app -g app /model
+[2026-12-17T05:49:09.714Z] + docker run --rm -v /opt/mlops/models/PR-1-2:/model -v triage-cache:/cache -e TRIAGE_MODEL_VERSION=PR-1-2 incident-triage/ai-service:PR-1-2 train
+[2026-12-17T05:49:10.626Z] 
+[2026-12-17T05:49:10.626Z]   .   ____          _            __ _ _
+[2026-12-17T05:49:10.626Z]  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+[2026-12-17T05:49:10.626Z] ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+[2026-12-17T05:49:10.626Z]  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+[2026-12-17T05:49:10.626Z]   '  |____| .__|_| |_|_| |_\__, | / / / /
+[2026-12-17T05:49:10.626Z]  =========|_|==============|___/=/_/_/_/
+[2026-12-17T05:49:10.626Z] 
+[2026-12-17T05:49:10.626Z]  :: Spring Boot ::                (v4.1.3)
+[2026-12-17T05:49:10.626Z] 
+[2026-12-17T05:49:10.626Z] 2026-12-17T05:49:10.554Z  INFO 1 --- [ai-service] [           main] c.e.triage.ai.AiServiceApplication       : Starting AiServiceApplication v0.0.1-SNAPSHOT using Java 25.0.5.1 with PID 1 (/app/app.jar started by app in /app)
+[2026-12-17T05:49:10.626Z] 2026-12-17T05:49:10.558Z  INFO 1 --- [ai-service] [           main] c.e.triage.ai.AiServiceApplication       : The following 1 profile is active: "train"
+[2026-12-17T05:49:11.537Z] WARNING: A restricted method in java.lang.System has been called
+[2026-12-17T05:49:11.537Z] WARNING: java.lang.System::load has been called by ai.onnxruntime.OnnxRuntime in an unnamed module (jar:nested:/app/app.jar/!BOOT-INF/lib/onnxruntime-1.21.1.jar!/)
+[2026-12-17T05:49:11.537Z] WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+[2026-12-17T05:49:11.537Z] WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+[2026-12-17T05:49:11.537Z] 
+[2026-12-17T05:49:11.787Z] 2026-12-17T05:49:11.631Z  INFO 1 --- [ai-service] [           main] ai.djl.util.Ec2Utils                     : DJL will collect telemetry to help us better understand our users' needs, diagnose issues, and deliver additional features. If you would like to learn more or opt-out please go to: https://docs.djl.ai/master/docs/telemetry.html for more information.
+[2026-12-17T05:49:11.787Z] 2026-12-17T05:49:11.652Z  INFO 1 --- [ai-service] [           main] ai.djl.util.Platform                     : Found matching platform from: jar:nested:/app/app.jar/!BOOT-INF/lib/tokenizers-0.36.0.jar!/native/lib/tokenizers.properties
+[2026-12-17T05:49:12.038Z] 2026-12-17T05:49:11.931Z  INFO 1 --- [ai-service] [           main] o.s.a.t.TransformersEmbeddingModel       : Model input names: input_ids, attention_mask, token_type_ids
+[2026-12-17T05:49:12.038Z] 2026-12-17T05:49:11.931Z  INFO 1 --- [ai-service] [           main] o.s.a.t.TransformersEmbeddingModel       : Model output names: last_hidden_state
+[2026-12-17T05:49:12.038Z] 2026-12-17T05:49:11.990Z  WARN 1 --- [ai-service] [           main] c.e.triage.ai.service.ClassifierService  : No model in /model: classification answers 503 until the model is trained
+[2026-12-17T05:49:12.289Z] 2026-12-17T05:49:12.131Z  INFO 1 --- [ai-service] [           main] c.e.triage.ai.AiServiceApplication       : Started AiServiceApplication in 1.948 seconds (process running for 2.381)
+[2026-12-17T05:49:12.539Z] 2026-12-17T05:49:12.483Z  INFO 1 --- [ai-service] [           main] ai.djl.pytorch.engine.PtEngine           : PyTorch graph executor optimizer is enabled, this may impact your inference latency and throughput. See: https://docs.djl.ai/master/docs/development/inference_performance_optimization.html#graph-executor-optimization
+[2026-12-17T05:49:12.539Z] 2026-12-17T05:49:12.484Z  INFO 1 --- [ai-service] [           main] ai.djl.pytorch.engine.PtEngine           : Number of inter-op threads is 2
+[2026-12-17T05:49:12.539Z] 2026-12-17T05:49:12.485Z  INFO 1 --- [ai-service] [           main] ai.djl.pytorch.engine.PtEngine           : Number of intra-op threads is 2
+[2026-12-17T05:49:13.883Z] 2026-12-17T05:49:13.471Z  INFO 1 --- [ai-service] [           main] c.e.triage.ai.service.TrainingService    : Model PR-1-2 trained: accuracy=0.98, trainSize=152, testSize=50, k=5, written to /model
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Quality gate)
+[Pipeline] sh
+[2026-12-17T05:49:14.167Z] + cat /opt/mlops/models/PR-1-2/metrics.json
+[2026-12-17T05:49:14.168Z] {
+[2026-12-17T05:49:14.168Z]   "modelVersion" : "PR-1-2",
+[2026-12-17T05:49:14.168Z]   "trainedAt" : "2026-12-17T05:49:13Z",
+[2026-12-17T05:49:14.168Z]   "accuracy" : 0.98,
+[2026-12-17T05:49:14.168Z]   "trainSize" : 152,
+[2026-12-17T05:49:14.168Z]   "testSize" : 50,
+[2026-12-17T05:49:14.168Z]   "k" : 5,
+[2026-12-17T05:49:14.168Z]   "perCategoryAccuracy" : {
+[2026-12-17T05:49:14.168Z]     "DATABASE" : 1.0,
+[2026-12-17T05:49:14.168Z]     "DEPLOYMENT" : 1.0,
+[2026-12-17T05:49:14.168Z]     "NETWORK" : 1.0,
+[2026-12-17T05:49:14.168Z]     "SECURITY" : 1.0,
+[2026-12-17T05:49:14.168Z]     "STORAGE" : 0.9
+[2026-12-17T05:49:14.168Z]   }
+[2026-12-17T05:49:14.168Z] }+ echo
+[2026-12-17T05:49:14.168Z] 
+[2026-12-17T05:49:14.168Z] + jq -e --argjson min 0.90 .accuracy >= $min /opt/mlops/models/PR-1-2/metrics.json
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (CD)
+[Pipeline] sh
+[2026-12-17T05:49:14.450Z] + docker compose -f compose.yaml up -d --wait
+[2026-12-17T05:49:14.450Z]  Container incident-triage-ai-service-1 Recreate 
+[2026-12-17T05:49:14.700Z]  Container incident-triage-ai-service-1 Recreated 
+[2026-12-17T05:49:14.700Z]  Container incident-triage-backend-1 Recreate 
+[2026-12-17T05:49:14.700Z]  Container incident-triage-backend-1 Recreated 
+[2026-12-17T05:49:14.700Z]  Container incident-triage-frontend-1 Recreate 
+[2026-12-17T05:49:14.951Z]  Container incident-triage-frontend-1 Recreated 
+[2026-12-17T05:49:14.951Z]  Container incident-triage-ai-service-1 Starting 
+[2026-12-17T05:49:14.951Z]  Container incident-triage-ai-service-1 Started 
+[2026-12-17T05:49:14.951Z]  Container incident-triage-ai-service-1 Waiting 
+[2026-12-17T05:49:21.433Z]  Container incident-triage-ai-service-1 Healthy 
+[2026-12-17T05:49:21.433Z]  Container incident-triage-backend-1 Starting 
+[2026-12-17T05:49:21.433Z]  Container incident-triage-backend-1 Started 
+[2026-12-17T05:49:21.433Z]  Container incident-triage-backend-1 Waiting 
+[2026-12-17T05:49:26.628Z]  Container incident-triage-backend-1 Healthy 
+[2026-12-17T05:49:26.628Z]  Container incident-triage-frontend-1 Starting 
+[2026-12-17T05:49:26.628Z]  Container incident-triage-frontend-1 Started 
+[2026-12-17T05:49:26.628Z]  Container incident-triage-ai-service-1 Waiting 
+[2026-12-17T05:49:26.628Z]  Container incident-triage-backend-1 Waiting 
+[2026-12-17T05:49:26.628Z]  Container incident-triage-frontend-1 Waiting 
+[2026-12-17T05:49:26.628Z]  Container incident-triage-backend-1 Healthy 
+[2026-12-17T05:49:26.628Z]  Container incident-triage-ai-service-1 Healthy 
+[2026-12-17T05:49:38.725Z]  Container incident-triage-frontend-1 Healthy 
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Smoke test)
+[Pipeline] sh
+[2026-12-17T05:49:39.009Z] + api -X POST -H Content-Type: application/json -d {"title":"Replica lag","description":"The read replica of the orders database is twenty minutes behind the primary"} http://127.0.0.1:8080/api/incidents
+[2026-12-17T05:49:39.009Z] + docker compose -f compose.yaml exec -T frontend curl -fsS -X POST -H Content-Type: application/json -d {"title":"Replica lag","description":"The read replica of the orders database is twenty minutes behind the primary"} http://127.0.0.1:8080/api/incidents
+[2026-12-17T05:49:39.259Z] + incident={"id":1,"title":"Replica lag","description":"The read replica of the orders database is twenty minutes behind the primary","category":"DATABASE","confidence":0.6378,"modelVersion":"PR-1-2","createdAt":"2026-12-17T05:49:39.216033373Z"}
+[2026-12-17T05:49:39.259Z] + api http://127.0.0.1:8080/api/model
+[2026-12-17T05:49:39.259Z] + docker compose -f compose.yaml exec -T frontend curl -fsS http://127.0.0.1:8080/api/model
+[2026-12-17T05:49:39.510Z] + model={"modelVersion":"PR-1-2","trainedAt":"2026-12-17T05:49:13Z","accuracy":0.98,"trainSize":152,"testSize":50}
+[2026-12-17T05:49:39.510Z] + echo {"id":1,"title":"Replica lag","description":"The read replica of the orders database is twenty minutes behind the primary","category":"DATABASE","confidence":0.6378,"modelVersion":"PR-1-2","createdAt":"2026-12-17T05:49:39.216033373Z"}
+[2026-12-17T05:49:39.510Z] {"id":1,"title":"Replica lag","description":"The read replica of the orders database is twenty minutes behind the primary","category":"DATABASE","confidence":0.6378,"modelVersion":"PR-1-2","createdAt":"2026-12-17T05:49:39.216033373Z"}
+[2026-12-17T05:49:39.510Z] + echo {"modelVersion":"PR-1-2","trainedAt":"2026-12-17T05:49:13Z","accuracy":0.98,"trainSize":152,"testSize":50}
+[2026-12-17T05:49:39.510Z] {"modelVersion":"PR-1-2","trainedAt":"2026-12-17T05:49:13Z","accuracy":0.98,"trainSize":152,"testSize":50}
+[2026-12-17T05:49:39.510Z] + echo {"id":1,"title":"Replica lag","description":"The read replica of the orders database is twenty minutes behind the primary","category":"DATABASE","confidence":0.6378,"modelVersion":"PR-1-2","createdAt":"2026-12-17T05:49:39.216033373Z"}
+[2026-12-17T05:49:39.510Z] + jq -e .category != "UNCLASSIFIED"
+[2026-12-17T05:49:39.510Z] + echo {"modelVersion":"PR-1-2","trainedAt":"2026-12-17T05:49:13Z","accuracy":0.98,"trainSize":152,"testSize":50}
+[2026-12-17T05:49:39.510Z] + jq -e --arg tag PR-1-2 .modelVersion == $tag
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+[Gitea] Notifying pull request build status: SUCCESS This commit looks good
+[Gitea] Notified
+Finished: SUCCESS
