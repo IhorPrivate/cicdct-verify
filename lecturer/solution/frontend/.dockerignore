@@ -1,0 +1,3 @@
+# Dependencies are installed inside the image (npm ci), never copied from the host
+node_modules/
+dist/

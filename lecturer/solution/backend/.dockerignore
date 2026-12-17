@@ -1,0 +1,4 @@
+# Keep the build context small and reproducible: sources come in, local build output does not
+target/
+.idea/
+*.iml

@@ -1,0 +1,21 @@
+category,text
+DEPLOYMENT,Our release train is blocked since the integration build keeps timing out on the packaging step.
+STORAGE,A full disk on the mail server stopped incoming messages from being written to the mailbox directory.
+STORAGE,The backup appliance ran out of capacity and the deduplication store refuses new jobs.
+DATABASE,The slow dashboard query joins five tables without an index and now scans two million rows each time.
+STORAGE,Object storage bucket versioning kept every old copy and the used capacity has tripled this month.
+STORAGE,Kubernetes node is evicting pods because the disk pressure threshold on the volume was crossed.
+DATABASE,Too many open cursors on the Oracle server, the app throws ORA-01000 under load.
+DEPLOYMENT,Deploy job to the production cluster failed with an image pull error for the new tag.
+SECURITY,Compromised credentials from a public leak were used to sign in to our staff mail account.
+SECURITY,Attackers tried to escalate privileges by abusing a misconfigured sudoers entry on the jump host.
+DATABASE,Failover to the secondary database took eleven minutes and the pool never reconnected on its own.
+NETWORK,Packets are being dropped at the firewall interface and the counters show growing error rates.
+DEPLOYMENT,Version 3.8 went live with the wrong API endpoint hard coded in the settings file.
+SECURITY,The audit log shows a user exporting the full client list shortly before resigning.
+NETWORK,Our DNS provider is having an outage and none of our domains resolve from outside.
+SECURITY,A laptop with unencrypted customer data was stolen from an employee's car and no remote wipe was issued.
+NETWORK,Calls between the web tier and the cache nodes show random connection timeouts and high latency.
+DEPLOYMENT,The rollback script restored the old binaries but kept the new configuration, so the service will not start.
+NETWORK,The VPN concentrator is dropping tunnels whenever more than two hundred users are connected.
+DATABASE,Rollback of the schema migration left the orders table without its new status column default.

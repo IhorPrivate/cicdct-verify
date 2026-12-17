@@ -1,0 +1,5 @@
+# Keep the build context small and reproducible. data/ is NOT ignored: the image needs it.
+target/
+model/
+.idea/
+*.iml
